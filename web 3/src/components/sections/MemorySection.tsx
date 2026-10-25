@@ -78,7 +78,7 @@ resetAllProgress,
               style={{ borderTopWidth: 8, borderTopColor: layer.color }}>
               <p className="font-pixel text-xl">{layer.label}</p>
               <h4 className="font-pixel text-2xl">{token.title}</h4>
-              <p>{unlocked ? MEMORY_COPY.collected : MEMORY_COPY.notCollected}</p>
+              <p className="font-pixel text-xl">{unlocked ? MEMORY_COPY.collected : MEMORY_COPY.notCollected}</p>
             </li>;
           })}
         </ol>
@@ -120,7 +120,7 @@ className="w-9 h-9 shrink-0 rounded-lg border-2 border-[#252B36] flex items-cent
         <h3 className="font-pixel text-[26px] sm:text-[32px] leading-[1.15] tracking-[0.03em] font-normal uppercase mb-4">
           {MEMORY_COPY.foodCollection} ({collectedFoods.length}/{FOODS_DATA.length})
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           {FOODS_DATA.map((f) => {
             const unlocked = collectedFoods.includes(f.id);
             return (

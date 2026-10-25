@@ -1,5 +1,5 @@
 'use client';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { QuestContext, QuestProvider } from '@/lib/quest-store';
 import { LotusBackground } from '@/components/pixel/LotusBackground';
 import { Header } from '@/components/ui/Header';
@@ -10,7 +10,7 @@ import { FoodMarketSection } from '@/components/sections/NightSection';
 import { StreetGameSection } from '@/components/sections/GameSection';
 import { MemoryCollectionSection } from '@/components/sections/MemorySection';
 import { LandmarkModal } from '@/components/ui/LandmarkModal';
-import { isNightSection, useStoryProgress } from '@/lib/story-progress';
+import { nightModeAfterSectionChange, useStoryProgress } from '@/lib/story-progress';
 import { STORY } from '@/content/story';
 import { SOURCE_PLACEHOLDER } from '@/content/sources';
 // ==========================================
@@ -19,12 +19,15 @@ import { SOURCE_PLACEHOLDER } from '@/content/sources';
 const MainContent = () => {
   const { isNightMode, setIsNightMode, toastMsg, toggleLandmark, showNotification } = useContext(QuestContext);
   const activeSection = useStoryProgress();
+  const previousSection = useRef(activeSection);
   const [selectedLandmark, setSelectedLandmark] = useState(null);
   const [highlightedMapId, setHighlightedMapId] = useState(null);
 
   useEffect(() => {
-    setIsNightMode(isNightSection(activeSection));
-  }, [activeSection, setIsNightMode]);
+    const nextMode = nightModeAfterSectionChange(isNightMode, previousSection.current, activeSection);
+    previousSection.current = activeSection;
+    if (nextMode !== isNightMode) setIsNightMode(nextMode);
+  }, [activeSection, isNightMode, setIsNightMode]);
 
   const handleJumpToMap = (landmark) => {
     toggleLandmark(landmark.id, landmark.viName);

@@ -219,12 +219,12 @@ toggleLandmark(lm.id, lm.viName);
                   onSelectLandmark(lm);
                 }}
                 style={{ left: `${lm.x}%`, top: `${lm.y}%` }}
-                className={`absolute min-h-11 min-w-11 -translate-x-1/2 -translate-y-1/2 group focus-visible:outline-4 focus-visible:outline-[#252B36] ${
+                className={`absolute min-h-11 min-w-11 -translate-y-1/2 group focus-visible:outline-4 focus-visible:outline-[#252B36] ${lm.x < 35 ? '' : lm.x > 60 ? '-translate-x-full' : '-translate-x-1/2'} ${
                   isHighlighted ? 'z-30 animate-bounce' : 'z-20'
                 }`}
               >
                 <div
-                  className={`min-h-11 px-3 py-1.5 rounded-2xl border-3 border-[#252B36] shadow-[4px_4px_0px_#252B36] flex items-center gap-2 transition-transform group-hover:scale-110 ${
+                  className={`w-max max-w-[140px] sm:max-w-[280px] min-h-11 px-2 sm:px-3 py-1.5 rounded-2xl border-3 border-[#252B36] shadow-[4px_4px_0px_#252B36] flex items-start gap-1 sm:gap-2 transition-transform group-hover:scale-110 ${
                     isHighlighted ? 'ring-4 ring-[#F4C95D] scale-110' : ''
                   }`}
                   style={{
@@ -232,10 +232,10 @@ toggleLandmark(lm.id, lm.viName);
                     color: '#252B36',
                   }}
                 >
-                  <span className="px-1.5 py-0.5 rounded-md bg-black/30 font-pixel text-[17px] leading-none">
+                  <span className="shrink-0 px-1.5 py-0.5 rounded-md bg-black/30 font-pixel text-[17px] leading-none">
                     {lm.code}
                   </span>
-                  <span className="font-pixel text-[19px] md:text-[21px] leading-none uppercase whitespace-nowrap">
+                  <span className="min-w-0 font-pixel text-[16px] sm:text-[19px] md:text-[21px] leading-none uppercase whitespace-normal break-words text-left">
                     {lm.viName}
                   </span>
                   {isVisited && <span>✓</span>}

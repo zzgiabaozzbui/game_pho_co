@@ -72,11 +72,12 @@ const next = Math.max(5, Math.min(92, prev + delta));
                 className="absolute bottom-14 -translate-x-1/2 flex flex-col items-center"
               >
                 <div
-                  className={`px-3 py-1 rounded-xl border-2 border-[#252B36] font-pixel text-[18px] leading-none uppercase mb-1 whitespace-nowrap ${
+                  className={`px-1 md:px-3 py-1 rounded-xl border-2 border-[#252B36] font-pixel text-[16px] md:text-[18px] leading-none uppercase mb-1 whitespace-nowrap ${
                     unlocked ? 'bg-[#4F8A62] text-white' : 'bg-[#F4C95D] text-[#252B36] animate-bounce'
                   }`}
                 >
-                  {unlocked ? `✓ ${st.title}` : `★ ${st.title}`}
+                  <span className="md:hidden">{unlocked ? '✓' : '★'} {st.shortLabel}</span>
+                  <span className="hidden md:inline">{unlocked ? `✓ ${st.title}` : `★ ${st.title}`}</span>
                 </div>
 <div className="w-5 h-5 rounded-full border-2 border-[#252B36]" style={{ backgroundColor: LAYERS.find((layer) => layer.id === st.layer)?.color }} />
               </div>

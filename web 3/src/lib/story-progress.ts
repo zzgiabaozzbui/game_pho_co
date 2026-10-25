@@ -8,6 +8,12 @@ export function isNightSection(index: number): boolean {
   return index >= 4;
 }
 
+export function nightModeAfterSectionChange(currentMode: boolean, previousSection: number, nextSection: number): boolean {
+  return isNightSection(previousSection) === isNightSection(nextSection)
+    ? currentMode
+    : isNightSection(nextSection);
+}
+
 export function useStoryProgress(): number {
   const [activeSection, setActiveSection] = useState(0);
 

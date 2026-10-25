@@ -15,9 +15,9 @@ export function SourcesPanel() {
       {open && (
         <div id="story-sources" className="mt-4 rounded-xl border-2 border-[#252B36] bg-[#FFFDF7] text-[#252B36] p-5">
           <h3 className="font-pixel text-2xl mb-4">{SOURCES_COPY.heading}</h3>
-          {SOURCES.length === 0 ? <p>{SOURCE_PLACEHOLDER}</p> : (
+          {SOURCES.length === 0 ? <p className="font-pixel text-xl">{SOURCE_PLACEHOLDER}</p> : (
             <ul className="space-y-4">
-              {SOURCES.map((source) => <li key={source.id}>
+              {SOURCES.map((source) => <li key={source.id} className="font-pixel text-xl">
                 <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline break-all">{source.title}</a>
                 <p>{SOURCES_COPY.author}: {source.author || SOURCE_PLACEHOLDER}</p>
                 <p>{SOURCES_COPY.license}: {source.license || SOURCE_PLACEHOLDER}</p>

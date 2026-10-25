@@ -57,9 +57,9 @@ export const MAP_COPY = {
 } as const;
 
 export const TOKENS = [
-  { id: 'token_pho_co', layer: 'co', x: 22, title: 'Kỷ vật Thăng Long cổ', fact: 'Một dấu nhớ của lớp Thăng Long cổ.' },
-  { id: 'token_xich_lo', layer: 'a_au', x: 52, title: 'Kỷ vật giao thoa Á–Âu', fact: 'Một dấu nhớ của lớp giao thoa Á–Âu.' },
-  { id: 'token_ganh_hoa', layer: 'nay', x: 82, title: 'Kỷ vật hôm nay', fact: 'Một dấu nhớ của nhịp sống hôm nay.' },
+  { id: 'token_pho_co', layer: 'co', x: 22, title: 'Kỷ vật Thăng Long cổ', shortLabel: 'Cổ', fact: 'Một dấu nhớ của lớp Thăng Long cổ.' },
+  { id: 'token_xich_lo', layer: 'a_au', x: 52, title: 'Kỷ vật giao thoa Á–Âu', shortLabel: 'Á–Âu', fact: 'Một dấu nhớ của lớp giao thoa Á–Âu.' },
+  { id: 'token_ganh_hoa', layer: 'nay', x: 82, title: 'Kỷ vật hôm nay', shortLabel: 'Hôm nay', fact: 'Một dấu nhớ của nhịp sống hôm nay.' },
 ] as const;
 
 export const GAME_COPY = {

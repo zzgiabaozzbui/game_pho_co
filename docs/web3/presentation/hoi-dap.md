@@ -1,0 +1,16 @@
+# Hỏi đáp gợi ý khi bảo vệ
+
+Trả lời theo phần đã dựng và tài liệu QA hiện có. Điền thông tin nhóm trước khi thuyết trình; không nhận phần đang chờ như đã hoàn tất.
+
+1. **Vì sao chọn tự code thay Canva/Framer/Vev?** Nhóm cần nối mạch cuộn, bộ lọc bản đồ, các trạng thái tương tác và sổ tay trong cùng một trải nghiệm nên đã dựng bằng Next.js/React. Hướng dẫn T04 nêu Canva/Framer/Vev; nhóm **chưa xác nhận** với giảng viên việc dùng web tự code được chấp nhận. [NHÓM ĐIỀN: kết quả hỏi giảng viên].
+2. **Câu chuyện chính là gì?** Một ngày dạo phố từ ban mai đến đêm để nhìn ba lớp thời gian cùng hiện diện: Thăng Long cổ, giao thoa Á–Âu và hôm nay. Câu kết mời người xem tự hỏi mình đang đứng trong lớp nào.
+3. **Vì sao cần tương tác thay vì chỉ cuộn xem?** Lọc lớp làm thay đổi địa danh hiện trên bản đồ; lật thẻ mới hiện nội dung; kéo so sánh đổi phần xưa/nay; nhặt kỷ vật đổi sổ tay. Mỗi thao tác đóng góp vào cách người xem khám phá và ghi nhớ.
+4. **Điểm nhấn kỹ thuật thể hiện ở đâu?** Ở trạng thái đổi theo hành động người xem: S2 lọc marker, S3 lật thẻ, S4 kéo so sánh và S5→S6 lưu kỷ vật. Cuộn vào S5 cũng chuyển không khí sang đêm; nút ngày/đêm cho phép chọn thủ công trong từng vùng.
+5. **Thời lượng có đạt yêu cầu không?** T11 ghi nhận một lượt đi thử khoảng **3 phút 45 giây**, nằm trong khoảng T04 yêu cầu khoảng 3–5 phút. Đây chưa phải số đo của người ngoài nhóm.
+6. **Đã kiểm thử trên màn hình nào?** T11 dùng bản production build, chụp 24 ảnh S1–S6 ở 360×800, 390×844, 768×1024 và 1440×900. Chưa có bằng chứng thử trên điện thoại thật; nhóm phải làm H5.
+7. **Lighthouse đo được gì?** [Báo cáo QA](../qa/lighthouse.md) ghi mobile T11 Performance **91**, Accessibility **94**; cột đo sau T12 ghi **98** và **100**. ISS-04 ghi CLS T11 **0.1181**, báo cáo sau sửa ghi **0.0000**. Các số này là đo Lighthouse trên cấu hình mô phỏng, không thay kết quả trên thiết bị thật.
+8. **Nhóm đã xử lý lỗi nào?** [Danh sách lỗi](../qa/issues.md) chia ISS-01..04 cho Antigravity và ISS-05..09 cho Codex. Những hàng `FIXED` là sửa code/chưa commit theo trạng thái ghi tại đó; chỉ khẳng định kết quả kiểm nghiệm cuối sau khi nhóm chạy lại build, test và trình duyệt.
+9. **Dữ kiện lịch sử được đảm bảo đúng thế nào?** Hiện nhiều mục trong `landmarks.ts` và `timeline.ts` vẫn `verified: false`, `sourceIds: []`; bảng nguồn S6 trống. Nhóm cần đối chiếu từng dữ kiện với nguồn có thể kiểm tra, ghi quyền sử dụng trong P05 rồi mới đánh dấu đã kiểm chứng. Không đọc dữ kiện chưa kiểm như một kết luận đã xác nhận.
+10. **Ảnh, âm thanh, video hiện là tư liệu thật chưa?** Chưa. S3/S4 đang là khung ảnh giữ chỗ, âm thanh S1 là mô phỏng khi thiếu file, S5 có poster và nút ở trạng thái mô phỏng. Nhóm cần chụp/quay/thu hoặc xin quyền tư liệu phù hợp rồi cập nhật asset.
+11. **Ai làm phần nào?** Phần code logic, nội dung và test do Codex thực hiện; phần hình ảnh, motion và QA do Antigravity thực hiện theo [kế hoạch](../../plans/web3-interactive-story.md). Đó là phân công tác vụ hỗ trợ. [NHÓM ĐIỀN: thành viên thật, vai trò P01, ai chịu trách nhiệm kiểm dữ kiện và thuyết trình].
+12. **Nếu web lỗi hoặc mất mạng khi trình bày?** Dùng bản local đã build/chạy thử theo [deploy.md](../deploy.md). Nếu thao tác hỏng, chuyển sang video dự phòng; nếu video chưa sẵn, dùng ảnh S1–S6 và nói rõ ảnh chỉ là minh họa giao diện. Video cuối 2–4 phút và URL công khai vẫn cần hoàn thiện.
