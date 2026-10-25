@@ -17,3 +17,6 @@ loot-images/
 
 # bind mount dữ liệu docker compose (phoco.db + uploads)
 /data/
+
+# web 3 (Next.js standalone) build output
+/web 3/.next/
