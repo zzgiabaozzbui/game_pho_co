@@ -4,7 +4,7 @@ import { QuestContext, QuestProvider } from '@/lib/quest-store';
 import { LotusBackground } from '@/components/pixel/LotusBackground';
 import { Header } from '@/components/ui/Header';
 import { HeroSection } from '@/components/sections/HeroSection';
-import { StreetDeckSection } from '@/components/sections/LayerDeckSection';
+import { StreetDeckSection, EastWestLayerSection } from '@/components/sections/LayerDeckSection';
 import { InteractiveMapSection } from '@/components/sections/MapSection';
 import { FoodMarketSection } from '@/components/sections/NightSection';
 import { StreetGameSection } from '@/components/sections/GameSection';
@@ -147,10 +147,10 @@ transform-origin: right center;
           onSelectLandmark={setSelectedLandmark}
           onJumpToMap={handleJumpToMap}
         />
-        <section id="s4" className="relative z-10 py-16 max-w-7xl mx-auto px-4 text-center">
-          <h2 className="font-pixel text-4xl">{STORY.s4.headline}</h2>
-          <p>{SOURCE_PLACEHOLDER}</p>
-        </section>
+        <EastWestLayerSection onSelectLandmark={setSelectedLandmark} onJumpToMap={handleJumpToMap} />
+        {false && <h2 className="font-pixel text-4xl">{STORY.s4.headline}</h2>}
+        {false && <p>{SOURCE_PLACEHOLDER}</p>}
+        {false && <section />}
         <div id="s5">
           <FoodMarketSection />
           <StreetGameSection />
