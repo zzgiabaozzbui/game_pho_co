@@ -1,7 +1,10 @@
 'use client';
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { QuestContext } from '@/lib/quest-store';
-import { LANDMARKS_DATA } from '@/content/landmarks';
+import { LANDMARKS_DATA, type StoryLayer } from '@/content/landmarks';
+import { LAYERS, MAP_COPY, STORY } from '@/content/story';
+import { TIMELINE } from '@/content/timeline';
+import { filterLandmarksByLayer } from '@/lib/layers';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 // ==========================================
 // 10. SECTION B — INTERACTIVE ILLUSTRATED PIXEL MAP
@@ -12,6 +15,17 @@ const { isNightMode, collectedLandmarks, toggleLandmark } = useContext(QuestCont
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const [activeLayer, setActiveLayer] = useState<StoryLayer>('co');
+  const [activeMoment, setActiveMoment] = useState<string>(TIMELINE[0].id);
+  const pinchDistance = useRef<number | null>(null);
+
+  useEffect(() => {
+    const highlighted = LANDMARKS_DATA.find((landmark) => landmark.id === highlightedMapId);
+    if (highlighted) {
+      setActiveLayer(highlighted.layer);
+      setActiveMoment(TIMELINE.find((moment) => moment.layer === highlighted.layer)?.id ?? TIMELINE[0].id);
+    }
+  }, [highlightedMapId]);
 
   const handleMouseDown = (e) => {
     setDragging(true);
@@ -29,7 +43,11 @@ const { isNightMode, collectedLandmarks, toggleLandmark } = useContext(QuestCont
   const handleMouseUp = () => setDragging(false);
 
   const handleTouchStart = (e) => {
-    if (e.touches.length === 1) {
+    if (e.touches.length === 2) {
+      pinchDistance.current = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      setDragging(false);
+    } else if (e.touches.length === 1) {
+      pinchDistance.current = null;
       const t = e.touches[0];
       setDragging(true);
       setDragStart({ x: t.clientX - pan.x, y: t.clientY - pan.y });
@@ -37,6 +55,12 @@ const { isNightMode, collectedLandmarks, toggleLandmark } = useContext(QuestCont
   };
 
   const handleTouchMove = (e) => {
+    if (e.touches.length === 2 && pinchDistance.current !== null) {
+      const distance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      setZoom((value) => Math.max(0.8, Math.min(1.6, value * distance / pinchDistance.current!)));
+      pinchDistance.current = distance;
+      return;
+    }
     if (!dragging || e.touches.length !== 1) return;
     const t = e.touches[0];
     setPan({
@@ -50,39 +74,69 @@ const { isNightMode, collectedLandmarks, toggleLandmark } = useContext(QuestCont
     setPan({ x: 0, y: 0 });
   };
 
+  const selectLayer = (layer: StoryLayer) => {
+    setActiveLayer(layer);
+    setActiveMoment(TIMELINE.find((moment) => moment.layer === layer)?.id ?? TIMELINE[0].id);
+  };
+
   return (
     <section id="map" className="relative z-10 py-16 max-w-7xl mx-auto px-4">
       <SectionHeading
-        badgeText="BẢN ĐỒ TƯƠNG TÁC 2D"
+        badgeText={MAP_COPY.badge}
         badgeBg="#C94C3A"
         badgeTextColor="#FFF1D0"
-        title="BẢN ĐỒ PHỐ CỔ HÀ NỘI"
-        subtitle="Kéo chuột hoặc chạm để di chuyển bản đồ, thu phóng và nhấn vào 10 địa danh lịch sử."
+        title={MAP_COPY.title}
+        subtitle={MAP_COPY.subtitle}
         align="left"
         isNightMode={isNightMode}
         rightSlot={
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setZoom((z) => Math.min(1.6, +(z + 0.2).toFixed(1)))}
-              className="px-4 py-2 rounded-xl bg-[#FFF1D0] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[20px] leading-none uppercase hover:bg-[#F4C95D]"
+              className="min-h-11 px-4 py-2 rounded-xl bg-[#FFF1D0] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[20px] leading-none uppercase hover:bg-[#F4C95D]"
             >
-              + PHÓNG TO
+              + {MAP_COPY.zoomIn}
             </button>
             <button
               onClick={() => setZoom((z) => Math.max(0.8, +(z - 0.2).toFixed(1)))}
-              className="px-4 py-2 rounded-xl bg-[#FFF1D0] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[20px] leading-none uppercase hover:bg-[#F4C95D]"
+              className="min-h-11 px-4 py-2 rounded-xl bg-[#FFF1D0] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[20px] leading-none uppercase hover:bg-[#F4C95D]"
             >
-              - THU NHỎ
+              - {MAP_COPY.zoomOut}
             </button>
             <button
               onClick={resetMap}
-              className="px-4 py-2 rounded-xl bg-[#C94C3A] text-[#FFF1D0] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[20px] leading-none uppercase"
+              className="min-h-11 px-4 py-2 rounded-xl bg-[#C94C3A] text-[#FFF1D0] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[20px] leading-none uppercase"
             >
-              ĐẶT LẠI GÓC NHÌN
+              {MAP_COPY.resetView}
             </button>
           </div>
         }
       />
+
+      <p className="mb-3 font-pixel text-xl">{STORY.s2.instruction}</p>
+      <div role="group" aria-label={MAP_COPY.layersLabel} className="flex flex-wrap gap-3 mb-4">
+        {LAYERS.map((layer) => (
+          <button key={layer.id} type="button" aria-pressed={activeLayer === layer.id}
+            onClick={() => selectLayer(layer.id)}
+            className={`min-h-11 px-4 py-2 rounded-xl border-3 border-[#252B36] font-pixel text-xl focus-visible:outline-4 focus-visible:outline-[#252B36] ${activeLayer === layer.id ? 'ring-4 ring-[#252B36] font-bold' : ''}`}
+            style={{ backgroundColor: layer.color, color: '#252B36' }}>
+            {layer.label}
+          </button>
+        ))}
+      </div>
+      <div aria-label={MAP_COPY.legendLabel} className="flex flex-wrap gap-4 mb-5 font-pixel text-lg">
+        {LAYERS.map((layer) => <span key={layer.id} className="flex items-center gap-2"><span aria-hidden="true" className="w-5 h-5 rounded-full border-2 border-[#252B36]" style={{ backgroundColor: layer.color }} />{layer.label}</span>)}
+      </div>
+      <div role="group" aria-label={MAP_COPY.timelineLabel} className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
+        {TIMELINE.map((moment) => (
+          <button key={moment.id} type="button" aria-pressed={activeMoment === moment.id}
+            onClick={() => { setActiveMoment(moment.id); setActiveLayer(moment.layer); }}
+            className={`min-h-11 p-2 rounded-xl border-2 border-[#252B36] font-pixel text-xl focus-visible:outline-4 focus-visible:outline-[#252B36] ${activeMoment === moment.id ? 'ring-2 ring-[#252B36]' : ''}`}
+            style={{ backgroundColor: LAYERS.find((layer) => layer.id === moment.layer)?.color }}>
+            {moment.label}{process.env.NODE_ENV === 'development' && !moment.verified && <span className="block text-sm">{MAP_COPY.unverified}</span>}
+          </button>
+        ))}
+      </div>
 
       {/* Illustrated Map Viewport */}
       <div
@@ -92,10 +146,10 @@ const { isNightMode, collectedLandmarks, toggleLandmark } = useContext(QuestCont
 onMouseLeave={handleMouseUp}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
-        onTouchEnd={handleMouseUp}
+        onTouchEnd={() => { pinchDistance.current = null; handleMouseUp(); }}
         className="relative w-full h-[540px] rounded-3xl border-4 border-[#252B36] shadow-[8px_8px_0px_#252B36] overflow-hidden cursor-grab active:cursor-grabbing select-none"
         style={{
-          backgroundColor: isNightMode ? '#1E2D3D' : '#E9DEC5',
+          backgroundColor: isNightMode ? '#1E2D3D' : '#E9DEC5', touchAction: 'none',
         }}
       >
         <div
@@ -153,7 +207,7 @@ onMouseLeave={handleMouseUp}
           </svg>
 
           {/* Interactive Landmark Hotspots */}
-          {LANDMARKS_DATA.map((lm) => {
+          {filterLandmarksByLayer(LANDMARKS_DATA, activeLayer).map((lm) => {
             const isVisited = collectedLandmarks.includes(lm.id);
             const isHighlighted = highlightedMapId === lm.id;
             return (
@@ -165,17 +219,17 @@ toggleLandmark(lm.id, lm.viName);
                   onSelectLandmark(lm);
                 }}
                 style={{ left: `${lm.x}%`, top: `${lm.y}%` }}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 group focus:outline-none ${
+                className={`absolute min-h-11 min-w-11 -translate-x-1/2 -translate-y-1/2 group focus-visible:outline-4 focus-visible:outline-[#252B36] ${
                   isHighlighted ? 'z-30 animate-bounce' : 'z-20'
                 }`}
               >
                 <div
-                  className={`px-3 py-1.5 rounded-2xl border-3 border-[#252B36] shadow-[4px_4px_0px_#252B36] flex items-center gap-2 transition-transform group-hover:scale-110 ${
+                  className={`min-h-11 px-3 py-1.5 rounded-2xl border-3 border-[#252B36] shadow-[4px_4px_0px_#252B36] flex items-center gap-2 transition-transform group-hover:scale-110 ${
                     isHighlighted ? 'ring-4 ring-[#F4C95D] scale-110' : ''
                   }`}
                   style={{
-                    backgroundColor: isVisited ? '#4F8A62' : lm.cardColor,
-                    color: '#FFF1D0',
+                    backgroundColor: LAYERS.find((layer) => layer.id === lm.layer)?.color,
+                    color: '#252B36',
                   }}
                 >
                   <span className="px-1.5 py-0.5 rounded-md bg-black/30 font-pixel text-[17px] leading-none">
@@ -185,6 +239,7 @@ toggleLandmark(lm.id, lm.viName);
                     {lm.viName}
                   </span>
                   {isVisited && <span>✓</span>}
+                  {process.env.NODE_ENV === 'development' && !lm.verified && <span className="text-sm">{MAP_COPY.unverified}</span>}
                 </div>
               </button>
             );

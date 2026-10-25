@@ -5,6 +5,8 @@ import { LANDMARKS_DATA } from '@/content/landmarks';
 import { FOODS_DATA } from '@/content/foods';
 import { FoodPixelSprite } from '@/components/pixel/FoodPixelSprite';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { LAYERS, MEMORY_COPY, STORY, TOKENS } from '@/content/story';
+import { SourcesPanel } from './SourcesPanel';
 // ==========================================
 // 13. SECTION E — SỔ TAY KÝ ỨC (MEMORY COLLECTION)
 // ==========================================
@@ -13,6 +15,7 @@ const MemoryCollectionSection = () => {
     isNightMode,
     collectedLandmarks,
     collectedFoods,
+    collectedTokens,
 resetAllProgress,
     completionPct,
   } = useContext(QuestContext);
@@ -21,35 +24,36 @@ resetAllProgress,
   return (
     <section id="memories" className="relative z-10 py-16 max-w-7xl mx-auto px-4">
       <SectionHeading
-        badgeText="HÀNH TRANG KÝ ỨC"
+        badgeText={MEMORY_COPY.badge}
         badgeBg="#F4C95D"
         badgeTextColor="#252B36"
-        title="SỔ TAY KÝ ỨC HÀ NỘI"
-        subtitle="Bộ sưu tập các địa danh, món ăn và kỷ vật phố cổ bạn đã mở khóa (lưu tự động trên trình duyệt)."
+        title={MEMORY_COPY.title}
+        subtitle={MEMORY_COPY.subtitle}
         align="left"
         isNightMode={isNightMode}
         rightSlot={
           <div className="flex flex-wrap items-center gap-3">
             <span className="px-4 py-2 rounded-2xl bg-[#F4C95D] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[22px] leading-none uppercase">
-              HOÀN THÀNH: {completionPct}%
+              {MEMORY_COPY.progress}: {completionPct}%
             </span>
             <button
               onClick={() => {
                 if (confirmReset) {
                   resetAllProgress();
                   setConfirmReset(false);
+                  document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' });
                 } else {
                   setConfirmReset(true);
                   setTimeout(() => setConfirmReset(false), 3500);
                 }
               }}
-              className={`px-4 py-2 rounded-2xl border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[20px] leading-none uppercase transition-colors ${
+              className={`min-h-11 px-4 py-2 rounded-2xl border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[20px] leading-none uppercase transition-colors ${
                 confirmReset
                   ? 'bg-[#C94C3A] text-[#FFF1D0]'
                   : 'bg-[#FFFDF7] text-[#252B36] hover:bg-gray-200'
               }`}
             >
-              {confirmReset ? 'NHẤN LẦN NỮA ĐỂ XÁC NHẬN XÓA!' : 'ĐẶT LẠI TIẾN TRÌNH'}
+              {confirmReset ? MEMORY_COPY.confirmReset : MEMORY_COPY.reset}
             </button>
           </div>
         }
@@ -64,7 +68,22 @@ resetAllProgress,
         </div>
 
         <h3 className="font-pixel text-[26px] sm:text-[32px] leading-[1.15] tracking-[0.03em] font-normal uppercase mb-4">
-          1. BỘ SƯU TẬP KÝ ỨC ĐỊA DANH ({collectedLandmarks.length}/{LANDMARKS_DATA.length})
+          {MEMORY_COPY.tokenTimeline} ({collectedTokens.length}/{TOKENS.length})
+        </h3>
+        <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+          {TOKENS.map((token) => {
+            const layer = LAYERS.find((item) => item.id === token.layer)!;
+            const unlocked = collectedTokens.includes(token.id);
+            return <li key={token.id} className={`rounded-2xl border-2 border-[#252B36] p-4 ${unlocked ? '' : 'opacity-55'}`}
+              style={{ borderTopWidth: 8, borderTopColor: layer.color }}>
+              <p className="font-pixel text-xl">{layer.label}</p>
+              <h4 className="font-pixel text-2xl">{token.title}</h4>
+              <p>{unlocked ? MEMORY_COPY.collected : MEMORY_COPY.notCollected}</p>
+            </li>;
+          })}
+        </ol>
+        <h3 className="font-pixel text-[26px] sm:text-[32px] leading-[1.15] tracking-[0.03em] font-normal uppercase mb-4">
+          {MEMORY_COPY.landmarkCollection} ({collectedLandmarks.length}/{LANDMARKS_DATA.length})
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 mb-8">
           {LANDMARKS_DATA.map((lm) => {
@@ -99,7 +118,7 @@ className="w-9 h-9 shrink-0 rounded-lg border-2 border-[#252B36] flex items-cent
         </div>
 
         <h3 className="font-pixel text-[26px] sm:text-[32px] leading-[1.15] tracking-[0.03em] font-normal uppercase mb-4">
-          2. BỘ SƯU TẬP ẨM THỰC HÀ NỘI ({collectedFoods.length}/{FOODS_DATA.length})
+          {MEMORY_COPY.foodCollection} ({collectedFoods.length}/{FOODS_DATA.length})
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {FOODS_DATA.map((f) => {
@@ -122,13 +141,15 @@ className="w-9 h-9 shrink-0 rounded-lg border-2 border-[#252B36] flex items-cent
                     {f.viName}
                   </h4>
                   <div className="font-pixel text-[17px] leading-none opacity-75 mt-0.5">
-                    {unlocked ? '✓ ĐÃ THƯỞNG THỨC' : 'CHƯA LƯU'}
+                    {unlocked ? MEMORY_COPY.tasted : MEMORY_COPY.notSaved}
                   </div>
                 </div>
               </div>
             );
           })}
         </div>
+        <p className="mt-8 font-pixel text-2xl leading-snug">{STORY.s6.closing}</p>
+        <SourcesPanel />
       </div>
     </section>
   );

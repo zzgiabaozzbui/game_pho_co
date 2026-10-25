@@ -3,6 +3,9 @@ import { createContext, useEffect, useState, type ReactNode } from 'react';
 import { LANDMARKS_DATA } from '@/content/landmarks';
 import { FOODS_DATA } from '@/content/foods';
 import { currentFoods } from '@/lib/food-progress';
+import { NOTIFICATION_COPY, TOKENS } from '@/content/story';
+import { addToken, currentTokens } from '@/lib/quest-state';
+import { progressPercent } from '@/lib/layers';
 // ==========================================
 // 2. CONTEXT & PERSISTENT STATE
 // ==========================================
@@ -36,7 +39,7 @@ const QuestProvider = ({ children }: { children: ReactNode }) => {
       const savedT = localStorage.getItem('hpq_tokens_v3');
       if (savedL) setCollectedLandmarks(JSON.parse(savedL));
       if (savedF) setCollectedFoods(currentFoods(JSON.parse(savedF)));
-      if (savedT) setCollectedTokens(JSON.parse(savedT));
+      if (savedT) setCollectedTokens(currentTokens(JSON.parse(savedT)));
     } catch (e) {
       console.error(e);
     }
@@ -60,24 +63,24 @@ console.error(e);
   const toggleLandmark = (id, name) => {
     if (!collectedLandmarks.includes(id)) {
       setCollectedLandmarks((prev) => [...prev, id]);
-      showNotification(`+1 Ký ức địa danh: ${name}!`);
+      showNotification(NOTIFICATION_COPY.landmark(name));
     }
   };
 
   const toggleFood = (id, name) => {
     if (collectedFoods.includes(id)) {
       setCollectedFoods((prev) => prev.filter((item) => item !== id));
-      showNotification(`Đã gỡ "${name}" khỏi sổ tay ẩm thực.`);
+      showNotification(NOTIFICATION_COPY.foodRemoved(name));
     } else {
       setCollectedFoods((prev) => [...prev, id]);
-      showNotification(`+1 Món ngon Hà Nội: ${name}!`);
+      showNotification(NOTIFICATION_COPY.foodAdded(name));
     }
   };
 
   const unlockToken = (id, name) => {
     if (!collectedTokens.includes(id)) {
-      setCollectedTokens((prev) => [...prev, id]);
-      showNotification(`★ Mở khóa kỷ vật phố cổ: ${name}!`);
+      setCollectedTokens((prev) => addToken(prev, id));
+      showNotification(NOTIFICATION_COPY.token(name));
     }
   };
 
@@ -88,12 +91,15 @@ console.error(e);
     localStorage.removeItem('hpq_landmarks_v3');
     localStorage.removeItem('hpq_foods_v3');
     localStorage.removeItem('hpq_tokens_v3');
-    showNotification('Đã đặt lại toàn bộ sổ tay hành trình!');
+    showNotification(NOTIFICATION_COPY.reset);
   };
 
-  const totalPossible = LANDMARKS_DATA.length + FOODS_DATA.length + 3;
-  const totalCollected = collectedLandmarks.length + collectedFoods.length + collectedTokens.length;
-  const completionPct = Math.round((totalCollected / totalPossible) * 100);
+  const availableIds = [
+    ...LANDMARKS_DATA.map((landmark) => landmark.id),
+    ...FOODS_DATA.map((food) => food.id),
+    ...TOKENS.map((token) => token.id),
+  ];
+  const completionPct = progressPercent([...collectedLandmarks, ...collectedFoods, ...collectedTokens], availableIds);
 
   return (
     <QuestContext.Provider

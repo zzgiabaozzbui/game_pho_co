@@ -3,6 +3,7 @@ import { useContext, useEffect, useState } from 'react';
 import { QuestContext } from '@/lib/quest-store';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { BackpackerAndCatSprite } from '@/components/pixel/BackpackerAndCatSprite';
+import { GAME_COPY, LAYERS, TOKENS } from '@/content/story';
 // ==========================================
 // 12. SECTION D — 2D STREET EXPLORATION GAME
 // ==========================================
@@ -11,26 +12,7 @@ const StreetGameSection = () => {
   const [playerX, setPlayerX] = useState(14);
   const [activePrompt, setActivePrompt] = useState(null);
 
-  const stops = [
-    {
-      id: 'token_pho_co',
-      x: 22,
-      title: 'Quầy Phở Gia Truyền',
-      fact: 'Bạn ghé quán phở sáng bên vỉa hè phố cổ, hương quế hồi thơm nức mũi!',
-    },
-    {
-      id: 'token_xich_lo',
-      x: 52,
-      title: 'Bác Xích Lô Hồ Gươm',
-      fact: 'Xích lô dạo quanh 36 phố phường là trải nghiệm thanh bình bậc nhất Hà Nội.',
-    },
-    {
-      id: 'token_ganh_hoa',
-      x: 82,
-      title: 'Xe Hoa Mùa Thu Hà Nội',
-      fact: 'Những chiếc xe đạp chở đầy cúc họa mi và sen hồng đi qua phố Phan Đình Phùng.',
-    },
-  ];
+  const stops = TOKENS;
 
   const movePlayer = (delta) => {
     setPlayerX((prev) => {
@@ -52,21 +34,21 @@ const next = Math.max(5, Math.min(92, prev + delta));
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activePrompt]);
+  });
 
   return (
     <section id="game" className="relative z-10 py-16 max-w-7xl mx-auto px-4">
       <SectionHeading
-        badgeText="MINIGAME DẠO PHỐ 2D"
+        badgeText={GAME_COPY.badge}
         badgeBg="#75C9C3"
         badgeTextColor="#252B36"
-        title="DẠO BƯỚC PHỐ CỔ"
-        subtitle="Dùng phím A / D, Mũi tên Trái / Phải hoặc nút điều khiển bên dưới để đi dạo và thu thập 3 Kỷ Vật Phố Cổ."
+        title={GAME_COPY.title}
+        subtitle={GAME_COPY.subtitle}
         align="left"
         isNightMode={isNightMode}
         rightSlot={
           <div className="px-5 py-2.5 rounded-2xl bg-[#FFF1D0] text-[#252B36] border-3 border-[#252B36] shadow-[4px_4px_0px_#252B36] font-pixel text-[22px] leading-none uppercase">
-            KỶ VẬT ĐÃ TÌM: {collectedTokens.length} / 3
+            {GAME_COPY.count}: {collectedTokens.length} / {TOKENS.length}
           </div>
         }
       />
@@ -96,7 +78,7 @@ const next = Math.max(5, Math.min(92, prev + delta));
                 >
                   {unlocked ? `✓ ${st.title}` : `★ ${st.title}`}
                 </div>
-<div className="w-5 h-5 rounded-full bg-[#F4C95D] border-2 border-[#252B36]" />
+<div className="w-5 h-5 rounded-full border-2 border-[#252B36]" style={{ backgroundColor: LAYERS.find((layer) => layer.id === st.layer)?.color }} />
               </div>
             );
           })}
@@ -119,15 +101,15 @@ const next = Math.max(5, Math.min(92, prev + delta));
           <div className="flex items-center gap-3">
             <button
               onClick={() => movePlayer(-6)}
-              className="px-6 py-2.5 rounded-2xl bg-[#F4C95D] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[22px] leading-none font-normal uppercase active:translate-y-0.5"
+              className="min-h-11 px-6 py-2.5 rounded-2xl bg-[#F4C95D] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[22px] leading-none font-normal uppercase active:translate-y-0.5"
             >
-              ◄ TRÁI
+              ◄ {GAME_COPY.left}
             </button>
             <button
               onClick={() => movePlayer(6)}
-              className="px-6 py-2.5 rounded-2xl bg-[#F4C95D] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[22px] leading-none font-normal uppercase active:translate-y-0.5"
+              className="min-h-11 px-6 py-2.5 rounded-2xl bg-[#F4C95D] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[22px] leading-none font-normal uppercase active:translate-y-0.5"
             >
-              PHẢI ►
+              {GAME_COPY.right} ►
             </button>
           </div>
 
@@ -141,16 +123,16 @@ const next = Math.max(5, Math.min(92, prev + delta));
               </div>
               <button
                 onClick={() => unlockToken(activePrompt.id, activePrompt.title)}
-                className="px-5 py-2.5 rounded-xl bg-[#C94C3A] text-[#FFF1D0] border-2 border-[#252B36] font-pixel text-[20px] leading-none font-normal uppercase"
+                className="min-h-11 px-5 py-2.5 rounded-xl bg-[#C94C3A] text-[#FFF1D0] border-2 border-[#252B36] font-pixel text-[20px] leading-none font-normal uppercase"
               >
                 {collectedTokens.includes(activePrompt.id)
-                  ? '✓ ĐÃ THU THẬP'
-                  : 'THU THẬP KỶ VẬT (SPACE)'}
+                  ? GAME_COPY.collected
+                  : GAME_COPY.collect}
               </button>
             </div>
           ) : (
             <div className="font-pixel text-[20px] opacity-80">
-              Di chuyển nhân vật đến gần các ngôi sao vàng trên phố để khám phá!
+              {GAME_COPY.moveHint}
             </div>
           )}
         </div>
