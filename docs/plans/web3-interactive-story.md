@@ -111,9 +111,9 @@ Trạng thái: `TODO` / `DOING` / `DONE`. Task cùng giai đoạn mà khác ch�
 | # | Task | Chủ | Phụ thuộc | Trạng thái | Commit |
 |---|---|---|---|---|---|
 | T1 | Baseline: commit `web 3/` nguyên trạng; thêm `/web 3/.next/` vào `.gitignore`; `npm install`; sửa `name` trong package-lock; thêm script `typecheck` (`tsc --noEmit`), `lint` (eslint flat config next), `test` (vitest) | Codex | — | DONE | 494becb, c2a0806 |
-| T2 | Tách `page.jsx` thành cấu trúc mục 4, chuyển sang `.tsx`. **Giữ nguyên giao diện và hành vi** (so screenshot trước/sau) | Codex | T1 | DONE | SHA_T24 |
-| T3 | Data model: thêm `layer`/`verified`/`sourceIds`, `story.ts` (chữ S1–S6 lấy từ P03), `timeline.ts`, `sources.ts` (khung rỗng + placeholder), `assets.ts`; rút ẩm thực còn 3 món, bỏ giá | Codex | T2 | DONE | SHA_T24 |
-| T4 | Sắp lại thứ tự S1→S6 trong `page.tsx`; `story-progress.ts`: cuộn tới S5 thì tự chuyển đêm, cuộn lên thì về ngày (nút ngày/đêm vẫn giữ để ghi đè); thanh tiến độ "Sáng · Trưa · Chiều · Đêm" ở header | Codex | T3 | DONE | SHA_T24 |
+| T2 | Tách `page.jsx` thành cấu trúc mục 4, chuyển sang `.tsx`. **Giữ nguyên giao diện và hành vi** (so screenshot trước/sau) | Codex | T1 | DONE | 254f77a |
+| T3 | Data model: thêm `layer`/`verified`/`sourceIds`, `story.ts` (chữ S1–S6 lấy từ P03), `timeline.ts`, `sources.ts` (khung rỗng + placeholder), `assets.ts`; rút ẩm thực còn 3 món, bỏ giá | Codex | T2 | DONE | 254f77a |
+| T4 | Sắp lại thứ tự S1→S6 trong `page.tsx`; `story-progress.ts`: cuộn tới S5 thì tự chuyển đêm, cuộn lên thì về ngày (nút ngày/đêm vẫn giữ để ghi đè); thanh tiến độ "Sáng · Trưa · Chiều · Đêm" ở header | Codex | T3 | DONE | 254f77a |
 | T5 | **S2 Map:** 3 nút lớp (Thăng Long cổ / Á–Âu / Hôm nay) lọc và tô sáng marker (tương tác đổi trạng thái); chú giải màu; dòng thời gian 4 mốc chạm được; trên điện thoại kéo/thu phóng bằng touch, nút lớp to | Codex | T4 | TODO | |
 | T6 | **S5 Game + S6 Memory + Sources:** 3 kỷ vật minigame = 3 lớp; sổ tay xếp kỷ vật theo dòng thời gian; câu kết; `SourcesPanel` mở/đóng; nút "Dạo lại từ đầu"; test vitest cho `layers.ts` và store | Codex | T4 | TODO | |
 | T7 | **S1 Hero:** intro ban mai (mặt trời lên, sương tan), Mèo dẫn chuyện với lời thoại mới, câu hỏi mở, `ScrollCue` "Cuộn để bắt đầu ngày dạo phố", `AudioToggle` cho AUD_S1_01 | Antigravity | T4 | TODO | |
