@@ -1,0 +1,152 @@
+# Kế hoạch hoàn thiện `web 3` — Interactive Story T04 "Một ngày, ba lớp thời gian"
+
+> File này là **nguồn duy nhất** để nối lại công việc: phiên mới chỉ cần đọc file này, không cần lịch sử chat.
+> Người thực thi: **Codex** và **Antigravity**, cùng một checkout. Mỗi agent chỉ sửa các file mình sở hữu (cột *File*).
+> Xong mỗi task: cập nhật cột *Trạng thái* và *Commit* trong bảng dưới, rồi commit file này cùng code của task.
+
+## 0. Bối cảnh (đọc trước khi làm)
+
+- Đây là bài tập môn **LEM3025 — T04 Interactive Story Telling**. Người dùng sẽ thuyết trình sản phẩm trước giảng viên.
+- Tài liệu tham chiếu, bắt buộc đọc:
+  - [`docs/T04-interactive-story-tom-tat.md`](../T04-interactive-story-tom-tat.md): yêu cầu môn, bài nộp, tiêu chí.
+  - [`docs/T04-P02-P03-web2.md`](../T04-P02-P03-web2.md): **thông điệp + mạch S1–S6 + bản đồ câu chuyện 5 cột**. Đây là spec nội dung của web 3.
+- `web 3/` được clone từ `web 2/` (2026-10-25). Lúc clone, toàn bộ trang nằm trong một file `web 3/src/app/page.jsx` (~2.800 dòng): pixel-art SVG, 6 section, state lưu localStorage.
+- **KHÔNG sửa** `web 2/`, `web/` (app game chính) hoặc `web/src/app/web-2/`.
+- Stack: **Next.js 16.3** (App Router, Turbopack), React 19, Tailwind v4. Next 16 có breaking changes: đọc `web 3/node_modules/next/dist/docs/` trước khi dùng API lạ (ví dụ `params` là Promise).
+- Lệnh (chạy trong `web 3/`): `npm install` · `npm run dev` (port **3003**) · `npm run build` · `npm run start`. T1 sẽ thêm `typecheck`, `lint`, `test`.
+- Máy Windows. Đường dẫn có dấu cách nên luôn đặt trong ngoặc kép: `cd "web 3"`.
+
+## 1. Mục tiêu sản phẩm
+
+Biến trang hiện tại từ "website giới thiệu nhiều tính năng" thành **một câu chuyện tương tác**:
+
+- **Thông điệp:** người xem cảm nhận mỗi góc phố Hà Nội là nhiều lớp thời gian chồng lên nhau (Thăng Long cổ → giao thoa Á–Âu → hôm nay), qua một ngày dạo phố từ ban mai đến đêm cùng Phượt thủ và Mèo.
+- **Mạch kể:** S1 Mở (ban mai) → S2 Bối cảnh (bản đồ 3 lớp + dòng thời gian) → S3 Lớp Thăng Long cổ → S4 Lớp Á–Âu (so sánh ảnh xưa/nay) → S5 Đêm phố cổ (minigame nhặt 3 kỷ vật + ẩm thực + video) → S6 Sổ tay ký ức thành dòng thời gian + nguồn.
+
+**Tiêu chí "xong" của toàn dự án (Definition of Done):**
+
+1. Đạt mọi dòng của bảng yêu cầu tối thiểu T04:
+   - 6 đoạn, trải nghiệm hết trong 3–5 phút.
+   - Chữ + ảnh thật + video + audio + đồ họa.
+   - Ít nhất 4 hành động chủ động, trong đó có tương tác đổi trạng thái.
+2. Chạy mượt trên desktop và trên điện thoại thật (iOS Safari + Android Chrome):
+   - Không tràn ngang.
+   - Vùng chạm ≥ 44px.
+   - Không tương tác nào chỉ dùng được bằng hover.
+3. Đã xuất bản lên một URL công khai; có video dự phòng chạy offline.
+4. Lighthouse mobile: Performance ≥ 80, Accessibility ≥ 90. Có `prefers-reduced-motion`.
+5. Mọi dữ kiện lịch sử đều có nguồn trong bảng nguồn (S6). Dữ kiện chưa có nguồn hiển thị `[CHƯA CÓ NỘI DUNG]`, không được bịa.
+6. `npm run build`, `typecheck`, `lint`, `test` đều xanh.
+7. Có bộ tài liệu thuyết trình (mục 6).
+
+## 2. Quy tắc bắt buộc cho agent
+
+- **CONTENT LOCK:**
+  - Không tự tạo tên người, số liệu, ngày tháng, trích dẫn hay nguồn.
+  - Mọi chữ hiển thị nằm trong `src/content/*.ts`.
+  - Dữ kiện có `verified: false` thì hiển thị bình thường nhưng có badge "đang kiểm chứng" ở chế độ dev, và phải nằm trong danh sách mục 5.
+  - Thiếu nội dung thì ghi `[CHƯA CÓ NỘI DUNG]`.
+- **Asset chưa có thì dùng placeholder.** Ảnh, video, audio thật do nhóm người dùng tự sản xuất. Component phải render placeholder có nhãn (ví dụ "ẢNH S3_01 — chờ nhóm chụp") khi file thiếu; build không được fail vì thiếu asset. Danh sách asset nằm ở `src/content/assets.ts` (mục 4).
+- **Một task = một commit** (hoặc vài commit nhỏ), message dạng `feat(web3): T7 hero intro animation`.
+  - Chỉ `git add` các file mình sở hữu.
+  - Không `git add -A`: repo có nhiều file untracked của người dùng.
+- Nếu task chạm vào file của agent kia, **dừng lại** và ghi vào mục 7 "Vướng mắc", không tự sửa.
+- Tương tác phải có chức năng kể chuyện. Hiệu ứng nào bỏ đi mà người xem vẫn hiểu như cũ thì giảm hoặc bỏ.
+- Nhãn hành động phải rõ ("LẬT THẺ ĐỂ ĐỌC CHUYỆN"), không viết "Click here".
+- Có fallback: tương tác nào lỗi trên điện thoại thì đổi sang dạng tĩnh (ví dụ: so sánh ảnh → hai ảnh xếp dọc).
+- Hiệu năng: ảnh WebP ≤ 300KB, video MP4 H.264 ≤ 8MB có `poster` + `playsInline` + `muted` khi tự chạy. Audio chỉ phát khi người xem bấm.
+
+## 3. Phân vai
+
+| Agent | Mạnh ở | Sở hữu |
+|---|---|---|
+| **Codex** | Refactor, logic/state, dữ liệu, test, build, deploy | `src/content/**`, `src/lib/**`, `src/components/sections/MapSection*`, `GameSection*`, `MemorySection*`, `SourcesPanel*`, cấu hình (`package.json`, `tsconfig`, eslint, vitest), `.gitignore` |
+| **Antigravity** | Thiết kế hình ảnh, animation, kiểm bằng trình duyệt, chụp màn hình, responsive | `src/components/sections/HeroSection*`, `LayerDeckSection*`, `NightSection*`, `src/components/ui/**` (ImageCompare, VideoBlock, AudioToggle, ScrollCue…), `src/components/pixel/**`, `src/styles/**`, `public/assets/**` (placeholder), `docs/web3/qa/**`, `docs/web3/presentation/**` |
+| **Người dùng / nhóm** | Tư liệu thật, nguồn, quyết định, thử với người thật | Task H1–H6 |
+
+File dùng chung `src/app/page.tsx` (thứ tự section) **chỉ Codex sửa**. Antigravity cần đổi gì ở file này thì ghi vào mục 7.
+
+## 4. Kiến trúc đích (sau T2)
+
+```
+web 3/src/
+  app/layout.tsx, page.tsx        # page.tsx chỉ ghép S1–S6 theo thứ tự
+  content/
+    landmarks.ts                  # 10 địa danh + field layer: 'co' | 'a_au' | 'nay', verified, sourceIds
+    foods.ts                      # rút còn 3 món: pho_bo, cha_ca, ca_phe_trung (bỏ priceTag)
+    story.ts                      # toàn bộ chữ S1–S6: headline, lead, chỉ dẫn, câu kết, lời thoại Mèo
+    timeline.ts                   # các mốc của dòng thời gian S2
+    sources.ts                    # bảng nguồn (id, title, author, url, license, usedIn)
+    assets.ts                     # asset manifest: id, path, section, kind, status
+  lib/
+    quest-store.tsx               # context + localStorage (key v4), có reset
+    story-progress.ts             # hook theo dõi section đang xem (IntersectionObserver) → time-of-day
+    layers.ts                     # hàm thuần: lọc địa danh theo lớp, tính tiến độ (có test)
+  components/
+    pixel/                        # các sprite SVG tách từ page.jsx cũ
+    ui/                           # ImageCompare, VideoBlock, AudioToggle, ScrollCue, Placeholder, Modal
+    sections/                     # HeroSection, MapSection, LayerDeckSection, NightSection, GameSection, MemorySection, SourcesPanel
+public/assets/s1..s6/             # asset thật/placeholder, tên file theo ID trong assets.ts
+```
+
+**Asset manifest ban đầu** (status `missing` cho tới khi nhóm nộp file):
+
+| ID | Đoạn | Loại | Mô tả |
+|---|---|---|---|
+| AUD_S1_01 | S1 | audio 10–15s | Tiếng sáng sớm Hồ Gươm (nhóm tự thu) |
+| IMG_S3_01..03 | S3 | ảnh | Đền Bạch Mã, Cột Cờ, Cầu Thê Húc (nhóm tự chụp) |
+| IMG_S4_01_old / _new | S4 | cặp ảnh cùng góc | Nhà Thờ Lớn xưa (nguồn CC/public domain) / nay (nhóm chụp) |
+| IMG_S4_02_old / _new | S4 | cặp ảnh cùng góc | Tràng Tiền (Godard) xưa / nay |
+| VID_S5_01 | S5 | video 30–45s + phụ đề | Phố đêm Tạ Hiện (nhóm tự quay) |
+| IMG_S6_01 | S6 | ảnh | Ảnh kết (nhóm tự chụp) |
+
+## 5. Dữ kiện cần kiểm nguồn (verified = false cho tới khi H2 xong)
+
+Cột Cờ 1805–1812 · Nhà Thờ Lớn khánh thành 1886 · Tháp Rùa cuối thế kỷ 19 · nhà Godard 1901 · Chợ Đồng Xuân 1889 · Cầu Thê Húc 1865 do Nguyễn Văn Siêu · Đền Bạch Mã thế kỷ 9 & truyền thuyết ngựa trắng · "14 nhà cổ" và 87 Mã Mây · cà phê trứng của cụ Nguyễn Văn Giảng (thập niên 1940) · Lăng Chủ tịch HCM khánh thành 1975 (nếu giữ, xem H3) · các mốc dòng thời gian S2 (1010, 1805, 1886–1901, nay).
+
+## 6. Bảng task
+
+Trạng thái: `TODO` / `DOING` / `DONE`. Task cùng giai đoạn mà khác chủ sở hữu thì chạy song song được.
+
+| # | Task | Chủ | Phụ thuộc | Trạng thái | Commit |
+|---|---|---|---|---|---|
+| T1 | Baseline: commit `web 3/` nguyên trạng; thêm `/web 3/.next/` vào `.gitignore`; `npm install`; sửa `name` trong package-lock; thêm script `typecheck` (`tsc --noEmit`), `lint` (eslint flat config next), `test` (vitest) | Codex | — | TODO | |
+| T2 | Tách `page.jsx` thành cấu trúc mục 4, chuyển sang `.tsx`. **Giữ nguyên giao diện và hành vi** (so screenshot trước/sau) | Codex | T1 | TODO | |
+| T3 | Data model: thêm `layer`/`verified`/`sourceIds`, `story.ts` (chữ S1–S6 lấy từ P03), `timeline.ts`, `sources.ts` (khung rỗng + placeholder), `assets.ts`; rút ẩm thực còn 3 món, bỏ giá | Codex | T2 | TODO | |
+| T4 | Sắp lại thứ tự S1→S6 trong `page.tsx`; `story-progress.ts`: cuộn tới S5 thì tự chuyển đêm, cuộn lên thì về ngày (nút ngày/đêm vẫn giữ để ghi đè); thanh tiến độ "Sáng · Trưa · Chiều · Đêm" ở header | Codex | T3 | TODO | |
+| T5 | **S2 Map:** 3 nút lớp (Thăng Long cổ / Á–Âu / Hôm nay) lọc và tô sáng marker (tương tác đổi trạng thái); chú giải màu; dòng thời gian 4 mốc chạm được; trên điện thoại kéo/thu phóng bằng touch, nút lớp to | Codex | T4 | TODO | |
+| T6 | **S5 Game + S6 Memory + Sources:** 3 kỷ vật minigame = 3 lớp; sổ tay xếp kỷ vật theo dòng thời gian; câu kết; `SourcesPanel` mở/đóng; nút "Dạo lại từ đầu"; test vitest cho `layers.ts` và store | Codex | T4 | TODO | |
+| T7 | **S1 Hero:** intro ban mai (mặt trời lên, sương tan), Mèo dẫn chuyện với lời thoại mới, câu hỏi mở, `ScrollCue` "Cuộn để bắt đầu ngày dạo phố", `AudioToggle` cho AUD_S1_01 | Antigravity | T4 | TODO | |
+| T8 | **S3/S4 LayerDeck:** S3 thẻ lật 3D (lớp cổ, kèm ảnh thật/placeholder); S4 bố cục khác S3 với `ImageCompare` kéo xưa↔nay (chuột + touch + bàn phím; fallback xếp dọc) và thẻ 5 địa danh Á–Âu | Antigravity | T4 | TODO | |
+| T9 | **S5 Night (khung không khí):** chuyển cảnh hoàng hôn → đêm, đèn lồng/cửa sổ sáng dần, `VideoBlock` VID_S5_01 (poster, phụ đề, nút phát rõ), khối 3 món ăn gắn câu chuyện phố. Khung bao quanh GameSection, không sửa logic game | Antigravity | T4 | TODO | |
+| T10 | **Motion system:** token thời lượng/easing trong `src/styles`; reveal khi vào viewport cho mọi section; chuyển cảnh giữa các lớp; `prefers-reduced-motion` tắt mọi chuyển động không thiết yếu; kiểm không còn hiệu ứng lặp vô ích | Antigravity | T7, T8, T9 | TODO | |
+| T11 | **QA trình duyệt:** chạy 360×800, 390×844, 768×1024, 1440×900; chụp màn hình mỗi section vào `docs/web3/qa/`; Lighthouse mobile; lập danh sách lỗi P0/P1/P2 vào `docs/web3/qa/issues.md` (P0 của Codex ghi tên file) | Antigravity | T5, T6, T10 | TODO | |
+| T12 | **Sửa P0/P1** theo `issues.md`, mỗi agent sửa file của mình; chạy lại build/typecheck/lint/test | Cả hai | T11 | TODO | |
+| T13 | **Deploy:** cấu hình build sạch cho Vercel (hoặc `output: 'standalone'` + Dockerfile nếu người dùng chọn Docker); viết `docs/web3/deploy.md` gồm các bước người dùng tự bấm. **Không tự đăng nhập hay publish thay người dùng** | Codex | T12 | TODO | |
+| T14 | **Bộ thuyết trình** `docs/web3/presentation/`: kịch bản 7–10 phút (mục 6.1), đường demo từng bước, ảnh chụp từng section, bảng "yêu cầu T04 → bằng chứng trong web", câu hỏi thầy có thể hỏi kèm câu trả lời, phương án dự phòng (video offline, ảnh chụp) | Antigravity | T12 | TODO | |
+| T15 | Cập nhật `docs/T04-P02-P03-web2.md` → `docs/web3/P02-P03.md` khớp bản cuối (spec phải theo code); điền P07 checklist | Codex | T12 | TODO | |
+| H1 | Nhóm quay/chụp/thu toàn bộ asset mục 4, đặt đúng tên vào `public/assets/sX/`, đổi status trong `assets.ts` | Người dùng | T3 | TODO | |
+| H2 | Tìm nguồn cho từng dữ kiện mục 5 → điền `sources.ts` + phiếu P05, đặt `verified: true` | Người dùng | T3 | TODO | |
+| H3 | Quyết định: giữ Lăng Bác làm mốc 1945/1975 ở S2 hay bỏ khỏi tuyến | Người dùng | — | TODO | |
+| H4 | Hỏi giảng viên có chấp nhận web tự code (Next.js) thay Canva/Framer/Vev không | Người dùng | — | TODO | |
+| H5 | Thử với ≥ 2 người ngoài nhóm (phiếu P06), thử trên điện thoại thật; chuyển lỗi vào `issues.md` | Người dùng | T13 | TODO | |
+| H6 | Quay video trải nghiệm cuối 2–4 phút; lập thư mục nộp 01_Web … 05_Video | Người dùng | H5 | TODO | |
+
+### 6.1 Khung kịch bản thuyết trình (T14 hoàn thiện)
+
+1. **Vấn đề (30s):** du khách trẻ biết Hà Nội qua vài biểu tượng nhưng không thấy các lớp lịch sử.
+2. **Thông điệp + người xem (30s).**
+3. **Mạch S1–S6 và bản đồ câu chuyện (1 phút):** chiếu bảng 5 cột.
+4. **Demo trực tiếp (3–4 phút):** đi S1→S6 trên điện thoại chiếu màn hình hoặc trên desktop, dừng ở 4 điểm tương tác (lọc lớp, lật thẻ, so sánh xưa/nay, nhặt kỷ vật).
+5. **Lựa chọn công nghệ (1 phút):**
+   - Vì sao mỗi tương tác phục vụ câu chuyện.
+   - Đặc trưng cấp độ: tương tác đổi trạng thái.
+   - Chuyển ngày/đêm theo cuộn.
+6. **Kiểm thử (1 phút):** 2 người ngoài nhóm nói gì, nhóm đã sửa gì (P0/P1).
+7. **Tư liệu & nguồn, phân công, bài học (1 phút).**
+
+## 7. Vướng mắc / ghi chú giữa các agent
+
+_(Ghi theo dạng: ngày · agent · task · vấn đề · cần ai quyết định)_
+
+-
