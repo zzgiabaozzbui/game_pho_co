@@ -230,6 +230,22 @@ const EastWestLayerSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
       id="s4"
       className="relative z-10 py-16 max-w-7xl mx-auto px-4 border-t-4 border-dashed border-[#252B36]/30"
     >
+      {/* Layer Transition Band: Ancient Thang Long (Layer 1) → East-West Crossroads (Layer 2) */}
+      <div className="layer-transition-band mb-10 rounded-2xl border-3 border-[#252B36] bg-[#FFFDF7] p-3.5 sm:p-4 shadow-[4px_4px_0px_#252B36] flex flex-wrap items-center justify-center gap-2 sm:gap-4 font-pixel text-lg sm:text-xl text-[#252B36]">
+        <span className="px-3 py-1 rounded-full border-2 border-[#252B36] bg-[#C94C3A] text-[#FFF1D0] uppercase">
+          Lớp 1 · Thăng Long cổ
+        </span>
+        <span aria-hidden="true" className="text-2xl font-bold">
+          ⟶
+        </span>
+        <span className="px-3 py-1 rounded-full border-2 border-[#252B36] bg-[#E5A93C] text-[#252B36] font-bold uppercase">
+          Lớp 2 · Giao thoa Á–Âu
+        </span>
+        <span className="opacity-80">
+          (Đi dọc cùng một con phố, bước sang thế kỷ 19–20)
+        </span>
+      </div>
+
       <SectionHeading
         badgeText={`S4 · LỚP 2 — ${layerMeta.label.toUpperCase()}`}
         badgeBg={layerMeta.color}

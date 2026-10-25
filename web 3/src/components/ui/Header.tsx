@@ -3,6 +3,7 @@ import { useContext } from 'react';
 import { QuestContext } from '@/lib/quest-store';
 import { useStoryProgress } from '@/lib/story-progress';
 import { DAY_PHASES, PROGRESS_LABEL } from '@/content/story';
+import { SectionRevealController } from './SectionRevealController';
 
 const PHASE_SECTIONS = ['hero', 'map', 's4', 's5'] as const;
 const PHASE_THRESHOLDS = [0, 1, 3, 4] as const;
@@ -26,6 +27,7 @@ const Header = () => {
         color: isNightMode ? '#FFF1D0' : '#252B36',
       }}
     >
+      <SectionRevealController />
       <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
         <a href="#hero" className="flex items-center gap-2.5 group min-w-0">
           <div className="w-10 h-10 shrink-0 rounded-xl bg-[#4F8A62] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] flex items-center justify-center text-[#FFF1D0] font-pixel text-[24px] leading-none font-normal group-hover:scale-105 transition-transform">

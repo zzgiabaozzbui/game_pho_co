@@ -1,0 +1,62 @@
+/* Motion & Typography Tokens for Hanoi Pixel Quest (web 3) */
+
+:root {
+  --motion-duration-fast: 220ms;
+  --motion-duration-normal: 420ms;
+  --motion-duration-slow: 680ms;
+  --motion-duration-atmosphere: 900ms;
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Section Reveal on Viewport Entry */
+.story-section-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--motion-duration-slow) var(--motion-ease-out),
+    transform var(--motion-duration-slow) var(--motion-ease-out);
+}
+
+.story-section-reveal[data-revealed="false"] {
+  opacity: 0.08;
+  transform: translateY(20px);
+}
+
+/* Layer transition banner */
+.layer-transition-band {
+  transition:
+    background-color var(--motion-duration-atmosphere) var(--motion-ease-in-out),
+    border-color var(--motion-duration-normal) var(--motion-ease-out),
+    transform var(--motion-duration-normal) var(--motion-ease-out);
+}
+
+/* Respect prefers-reduced-motion: disable all non-essential animations & transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .story-section-reveal,
+  .story-section-reveal[data-revealed="false"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .lotus-particle,
+  .walker-bob,
+  .step-leg-a,
+  .step-leg-b,
+  .cat-tail-anim,
+  .hero-sun-rise,
+  .hero-mist-left,
+  .hero-mist-right {
+    animation: none !important;
+  }
+}
