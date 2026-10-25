@@ -289,6 +289,23 @@ const HeroSection = ({
           })}
         </div>
 
+        {/* Walking Backpacker & Cat (restored from web 2); tap to hear the next line */}
+        <div className="absolute bottom-6 left-0 w-full h-32 overflow-hidden pointer-events-none z-30">
+          <div className="hero-walker-track absolute bottom-0 inline-flex flex-col items-center">
+            <button
+              type="button"
+              onClick={nextDialogue}
+              aria-label="Trò chuyện cùng Phượt thủ và Mèo dẫn chuyện"
+              className="pointer-events-auto flex flex-col items-center bg-transparent border-0 p-0 cursor-pointer"
+            >
+              <span className="mb-1 max-w-[220px] px-3 py-1 rounded-xl bg-[#FFF1D0] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-base md:text-lg leading-tight text-center hover:bg-[#F4C95D]">
+                {dialogues[dialogueIdx]}
+              </span>
+              <BackpackerAndCatSprite size={54} />
+            </button>
+          </div>
+        </div>
+
         {/* Grass Strip */}
         <div className="relative w-full h-12 bg-[#4F8A62] border-t-4 border-[#252B36] overflow-hidden flex items-center">
           <div className="w-full flex justify-around opacity-50 pointer-events-none">
