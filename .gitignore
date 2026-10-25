@@ -20,3 +20,4 @@ loot-images/
 
 # web 3 (Next.js standalone) build output
 /web 3/.next/
+/web 3/tsconfig.tsbuildinfo

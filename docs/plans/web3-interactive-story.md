@@ -110,7 +110,7 @@ Trạng thái: `TODO` / `DOING` / `DONE`. Task cùng giai đoạn mà khác ch�
 
 | # | Task | Chủ | Phụ thuộc | Trạng thái | Commit |
 |---|---|---|---|---|---|
-| T1 | Baseline: commit `web 3/` nguyên trạng; thêm `/web 3/.next/` vào `.gitignore`; `npm install`; sửa `name` trong package-lock; thêm script `typecheck` (`tsc --noEmit`), `lint` (eslint flat config next), `test` (vitest) | Codex | — | TODO | |
+| T1 | Baseline: commit `web 3/` nguyên trạng; thêm `/web 3/.next/` vào `.gitignore`; `npm install`; sửa `name` trong package-lock; thêm script `typecheck` (`tsc --noEmit`), `lint` (eslint flat config next), `test` (vitest) | Codex | — | DONE | 494becb + (commit T1) |
 | T2 | Tách `page.jsx` thành cấu trúc mục 4, chuyển sang `.tsx`. **Giữ nguyên giao diện và hành vi** (so screenshot trước/sau) | Codex | T1 | TODO | |
 | T3 | Data model: thêm `layer`/`verified`/`sourceIds`, `story.ts` (chữ S1–S6 lấy từ P03), `timeline.ts`, `sources.ts` (khung rỗng + placeholder), `assets.ts`; rút ẩm thực còn 3 món, bỏ giá | Codex | T2 | TODO | |
 | T4 | Sắp lại thứ tự S1→S6 trong `page.tsx`; `story-progress.ts`: cuộn tới S5 thì tự chuyển đêm, cuộn lên thì về ngày (nút ngày/đêm vẫn giữ để ghi đè); thanh tiến độ "Sáng · Trưa · Chiều · Đêm" ở header | Codex | T3 | TODO | |
@@ -149,4 +149,5 @@ Trạng thái: `TODO` / `DOING` / `DONE`. Task cùng giai đoạn mà khác ch�
 
 _(Ghi theo dạng: ngày · agent · task · vấn đề · cần ai quyết định)_
 
--
+- 2026-10-25 · Claude · T1 · `npm install` trong sandbox của Codex quá chậm (>30 phút), nên T1 được làm xong ngoài sandbox. **Đừng chạy lại `npm install` trong sandbox.** `web 3/node_modules` đã đủ (gồm eslint, vitest). Chỉ cài thêm gói khi thật cần, và ghi lý do vào đây.
+- 2026-10-25 · Claude · T1 · Lint tắt `react-hooks/set-state-in-effect` (theo quy ước của `web/`: sync localStorage sau hydration là có chủ ý). `test` chạy với `--passWithNoTests` cho tới khi có test đầu tiên (T6).

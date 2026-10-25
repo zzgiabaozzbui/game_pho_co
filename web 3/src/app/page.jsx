@@ -2812,7 +2812,7 @@ transform-origin: right center;
             HANOI PIXEL QUEST
           </div>
           <p className="font-pixel text-[22px] opacity-90 mb-6">
-            "Được tạo nên từ tình yêu dành cho Hà Nội — Một Hà Nội, Ngàn ô ký ức."
+            “Được tạo nên từ tình yêu dành cho Hà Nội — Một Hà Nội, Ngàn ô ký ức.”
           </p>
           <a
             href="#hero"
