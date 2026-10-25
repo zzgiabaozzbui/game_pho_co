@@ -11,7 +11,7 @@ import { StreetGameSection } from '@/components/sections/GameSection';
 import { MemoryCollectionSection } from '@/components/sections/MemorySection';
 import { LandmarkModal } from '@/components/ui/LandmarkModal';
 import { isNightSection, useStoryProgress } from '@/lib/story-progress';
-import { DAY_PHASES, PROGRESS_LABEL, STORY } from '@/content/story';
+import { STORY } from '@/content/story';
 import { SOURCE_PLACEHOLDER } from '@/content/sources';
 // ==========================================
 // 15. MAIN APPLICATION SHELL
@@ -125,10 +125,10 @@ transform-origin: right center;
 
       <LotusBackground />
       <Header />
-      <div className="fixed top-[68px] left-0 right-0 z-50 bg-[#FFF1D0] text-[#252B36] border-b-2 border-[#252B36] px-4 py-1 flex justify-center gap-4 font-pixel text-base" aria-label={PROGRESS_LABEL}>
-        {DAY_PHASES.map((label, index) => (
-          <span key={label} className={activeSection >= [0, 1, 3, 4][index] ? 'font-bold' : 'opacity-50'}>{label}</span>
-        ))}
+      <div className="hidden">
+        {false && (
+          <span />
+        )}
       </div>
 
       {toastMsg && (

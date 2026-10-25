@@ -1,55 +1,68 @@
 'use client';
+
 import { useContext, useState } from 'react';
 import { QuestContext } from '@/lib/quest-store';
 import { LANDMARKS_DATA } from '@/content/landmarks';
-import { PixelCotCoHaNoi, PixelLangBac, PixelThapRua, PixelNhaThoLon, PixelTrangTienPlaza } from '@/components/pixel/LandmarkSprites';
+import { LAYERS, STORY } from '@/content/story';
+import {
+  PixelCotCoHaNoi,
+  PixelLangBac,
+  PixelThapRua,
+  PixelNhaThoLon,
+  PixelTrangTienPlaza,
+} from '@/components/pixel/LandmarkSprites';
 import { BackpackerAndCatSprite } from '@/components/pixel/BackpackerAndCatSprite';
-// 8. SECTION A — HERO: PIXEL OLD QUARTER SKYLINE
-// ==========================================
-const HeroSection = ({ onSelectLandmark }) => {
+import { AudioToggle } from '@/components/ui/AudioToggle';
+import { ScrollCue } from '@/components/ui/ScrollCue';
+
+const HeroSection = ({
+  onSelectLandmark,
+}: {
+  onSelectLandmark: (landmark: (typeof LANDMARKS_DATA)[number]) => void;
+}) => {
   const { isNightMode, toggleLandmark } = useContext(QuestContext);
   const [dialogueIdx, setDialogueIdx] = useState(0);
 
   const dialogues = [
-    'Đợi xí Phượt thủ mí Mèo dẫn đi dạo Hà Nội nha ♥',
-    'Chạm vào Cột Cờ, Lăng Bác, Tháp Rùa hay Nhà Thờ Lớn để mở khóa ký ức!',
-    'Cuộn xuống dưới để ngắm bầu trời hoa sen và thưởng thức Phở bò, Bún chả nhé!',
+    STORY.s1.catDialogue,
+    `${STORY.s1.headline} — ${STORY.s2.lead}`,
+    STORY.s1.instruction,
   ];
 
   const heroLandmarks = [
     {
       id: 'cot_co',
       name: 'Cột Cờ Hà Nội',
-      widthClass: 'w-[17%] min-w-[95px] max-w-[195px]',
+      widthClass: 'w-[18%] max-w-[185px]',
       Component: PixelCotCoHaNoi,
     },
     {
       id: 'lang_bac',
       name: 'Lăng Chủ Tịch Hồ Chí Minh',
-      widthClass: 'w-[22%] min-w-[125px] max-w-[260px]',
+      widthClass: 'w-[22%] max-w-[240px]',
       Component: PixelLangBac,
     },
     {
       id: 'hoan_kiem',
       name: 'Tháp Rùa Hồ Gươm',
-      widthClass: 'w-[24%] min-w-[135px] max-w-[280px] z-20',
+      widthClass: 'w-[24%] max-w-[260px] z-20',
       Component: PixelThapRua,
     },
     {
       id: 'nha_tho_lon',
       name: 'Nhà Thờ Lớn Hà Nội',
-      widthClass: 'w-[19%] min-w-[110px] max-w-[230px]',
+      widthClass: 'w-[19%] max-w-[215px]',
       Component: PixelNhaThoLon,
     },
     {
       id: 'trang_tien',
       name: 'Tràng Tiền Plaza',
-      widthClass: 'w-[19%] min-w-[110px] max-w-[230px]',
+      widthClass: 'w-[19%] max-w-[215px]',
       Component: PixelTrangTienPlaza,
     },
   ];
 
-  const handleHeroBuildingClick = (id) => {
+  const handleHeroBuildingClick = (id: string) => {
     const found = LANDMARKS_DATA.find((l) => l.id === id);
     if (found) {
       toggleLandmark(found.id, found.viName);
@@ -57,165 +70,236 @@ const HeroSection = ({ onSelectLandmark }) => {
     }
   };
 
+  const nextDialogue = () => {
+    setDialogueIdx((prev) => (prev + 1) % dialogues.length);
+  };
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen pt-20 flex flex-col justify-between overflow-hidden transition-colors duration-700 select-none"
+      className="relative min-h-screen pt-28 sm:pt-32 flex flex-col justify-between overflow-hidden transition-colors duration-700 select-none"
       style={{
-        backgroundColor: isNightMode ? '#212946' : '#D5D0C5',
+        background: isNightMode
+          ? 'linear-gradient(180deg, #12192E 0%, #212946 58%, #2E3856 100%)'
+          : 'linear-gradient(180deg, #FCE3A6 0%, #F7C97E 38%, #E5D6BE 78%, #D5D0C5 100%)',
       }}
     >
-      {/* Sky Twinkles & Pixel Clouds + Moon/Sun */}
+      {/* Morning Sun Rising & Morning Mist Clearing Intro */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-{[
-          { top: '14%', left: '8%' },
-          { top: '22%', left: '22%' },
-          { top: '12%', left: '45%' },
-          { top: '26%', left: '72%' },
-          { top: '16%', left: '88%' },
-          { top: '38%', left: '12%' },
-          { top: '36%', left: '84%' },
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+              @keyframes heroSunRise {
+                0% {
+                  transform: translateY(44px) scale(0.92);
+                  opacity: 0.45;
+                }
+                100% {
+                  transform: translateY(0px) scale(1);
+                  opacity: 1;
+                }
+              }
+              @keyframes heroMistClearLeft {
+                0% {
+                  transform: translateX(0px);
+                  opacity: 0.78;
+                }
+                100% {
+                  transform: translateX(-48px);
+                  opacity: 0.18;
+                }
+              }
+              @keyframes heroMistClearRight {
+                0% {
+                  transform: translateX(0px);
+                  opacity: 0.72;
+                }
+                100% {
+                  transform: translateX(48px);
+                  opacity: 0.15;
+                }
+              }
+              @media (prefers-reduced-motion: no-preference) {
+                .hero-sun-rise {
+                  animation: heroSunRise 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                }
+                .hero-mist-left {
+                  animation: heroMistClearLeft 3.6s ease-out forwards;
+                }
+                .hero-mist-right {
+                  animation: heroMistClearRight 3.8s ease-out forwards;
+                }
+              }
+            `,
+          }}
+        />
+
+        {/* Twinkles */}
+        {[
+          { top: '16%', left: '8%' },
+          { top: '22%', left: '24%' },
+          { top: '14%', left: '48%' },
+          { top: '26%', left: '74%' },
+          { top: '18%', left: '88%' },
         ].map((pos, idx) => (
           <div
             key={idx}
-            className="absolute font-pixel text-2xl animate-pulse"
+            className="absolute font-pixel text-2xl opacity-75"
             style={{
               top: pos.top,
               left: pos.left,
-              color: isNightMode ? '#F4C95D' : '#8C857B',
+              color: isNightMode ? '#F4C95D' : '#8C6239',
             }}
           >
             +
           </div>
         ))}
 
-        {/* Golden Pixel Moon / Sun with Clouds */}
-        <div className="absolute top-16 right-[8%] md:right-[12%]">
+        {/* Rising Golden Pixel Sun / Moon */}
+        <div className="hero-sun-rise absolute top-28 sm:top-24 right-[6%] sm:right-[11%]">
           <svg
             viewBox="0 0 48 48"
-            width="110"
-            height="110"
+            width="104"
+            height="104"
             style={{ imageRendering: 'pixelated', shapeRendering: 'crispEdges' }}
           >
             <rect x="14" y="6" width="20" height="4" fill="#F4C95D" />
             <rect x="10" y="10" width="28" height="6" fill="#F4C95D" />
             <rect x="8" y="16" width="32" height="16" fill="#F4C95D" />
             <rect x="10" y="32" width="28" height="6" fill="#E5A93C" />
-            <rect x="14" y="38" width="20" height="4" fill="#E5A93C" />
-            <rect x="16" y="14" width="6" height="4" fill="#E5A93C" />
+            <rect x="14" y="38" width="20" height="4" fill="#C94C3A" />
+            <rect x="16" y="14" width="6" height="4" fill="#FFF1D0" />
             <rect x="26" y="22" width="8" height="6" fill="#E5A93C" />
-            <rect x="2" y="26" width="26" height="8" fill={isNightMode ? '#17213B' : '#FFF1D0'} />
-            <rect x="6" y="22" width="16" height="4" fill={isNightMode ? '#17213B' : '#FFF1D0'} />
+            <rect x="2" y="28" width="26" height="6" fill={isNightMode ? '#17213B' : '#FFF1D0'} opacity="0.85" />
           </svg>
         </div>
 
-        {/* Floating Pixel Lantern Mascot above title */}
-        <div className="absolute top-20 left-[44%] animate-bounce">
-          <svg
-            viewBox="0 0 16 16"
-            width="38"
-            height="38"
-            style={{ imageRendering: 'pixelated', shapeRendering: 'crispEdges' }}
-          >
-            <rect x="5" y="2" width="6" height="2" fill="#252B36" />
-            <rect x="4" y="4" width="8" height="8" fill="#C94C3A" />
-            <rect x="6" y="5" width="4" height="6" fill="#F4C95D" />
-            <rect x="6" y="12" width="4" height="2" fill="#252B36" />
-          </svg>
-        </div>
+        {/* Clearing Morning Mist Bands over Hoan Kiem Lake */}
+        {!isNightMode && (
+          <>
+            <div
+              aria-hidden="true"
+              className="hero-mist-left absolute top-[44%] left-[4%] w-64 sm:w-96 h-10 rounded-full bg-[#FFFDF7]/70 border-2 border-[#252B36]/20"
+            />
+            <div
+              aria-hidden="true"
+              className="hero-mist-right absolute top-[54%] right-[4%] w-72 sm:w-[420px] h-12 rounded-full bg-[#FFFDF7]/65 border-2 border-[#252B36]/20"
+            />
+          </>
+        )}
       </div>
 
-      {/* HERO CENTER HEADING */}
-      <div className="relative z-30 max-w-5xl mx-auto px-4 pt-6 md:pt-10 text-center flex flex-col items-center">
-        <div className="inline-block -rotate-2 mb-3 px-5 py-1.5 rounded-full bg-[#C94C3A] text-[#FFF1D0] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[18px] sm:text-[22px] leading-none tracking-[0.04em] font-normal uppercase">
-          ★ HANOI OLD QUARTER INTERACTIVE HUB ★
+      {/* HERO CENTER STORYTELLING BLOCK */}
+      <div className="relative z-30 max-w-4xl mx-auto px-3 sm:px-4 pt-3 sm:pt-6 text-center flex flex-col items-center">
+        <div className="inline-flex items-center gap-2 mb-3 px-4 py-1.5 rounded-full bg-[#C94C3A] text-[#FFF1D0] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[17px] sm:text-[20px] leading-none tracking-[0.04em] uppercase">
+          <span>🌅 S1 · BAN MAI BÊN HỒ GƯƠM</span>
         </div>
 
         <h1
-          className="font-pixel text-[44px] sm:text-[60px] md:text-[76px] leading-[1.05] tracking-[0.04em] font-normal uppercase mb-4"
+          className="font-pixel text-[36px] sm:text-[54px] md:text-[68px] leading-[1.05] tracking-[0.03em] font-normal uppercase mb-3"
           style={{
             color: '#FFF1D0',
-textShadow:
-              '4px 4px 0px #252B36, -2px -2px 0px #252B36, 2px -2px 0px #252B36, -2px 2px 0px #252B36, 0px 7px 0px #C94C3A',
+            textShadow:
+              '4px 4px 0px #252B36, -2px -2px 0px #252B36, 2px -2px 0px #252B36, -2px 2px 0px #252B36, 0px 6px 0px #C94C3A',
           }}
         >
-          HANOI PIXEL QUEST
+          {STORY.s1.headline}
         </h1>
 
+        {/* Open Question Banner */}
         <p
-          className="font-pixel text-[20px] sm:text-[26px] leading-[1.2] font-normal max-w-3xl mx-auto mb-6 px-5 py-2 rounded-2xl border-2 border-[#252B36] shadow-[4px_4px_0px_#252B36]"
+          className="font-pixel text-[22px] sm:text-[30px] leading-[1.2] font-normal max-w-2xl mx-auto mb-4 px-5 py-2.5 rounded-2xl border-3 border-[#252B36] shadow-[4px_4px_0px_#252B36]"
           style={{
             backgroundColor: isNightMode ? '#17213B' : '#FFF1D0',
-            color: isNightMode ? '#FFF1D0' : '#252B36',
+            color: isNightMode ? '#F4C95D' : '#252B36',
           }}
         >
-          Chạm vào từng góc phố, khám phá ngàn câu chuyện văn hóa & ẩm thực Hà Nội
+          “{STORY.s1.lead}”
         </p>
 
-        <div className="flex flex-wrap justify-center gap-4 mb-4">
-          <a
-            href="#deck"
-            className="px-7 py-2.5 rounded-2xl bg-[#C94C3A] text-[#FFF1D0] border-4 border-[#252B36] shadow-[5px_5px_0px_#252B36] font-pixel text-[22px] sm:text-[26px] leading-none tracking-[0.02em] font-normal uppercase hover:-translate-y-1 active:translate-y-0.5 transition-all"
+        {/* 3 Layers Preview Chips */}
+        <div className="flex flex-wrap justify-center gap-2 mb-5">
+          {LAYERS.map((layer) => (
+            <span
+              key={layer.id}
+              className="px-3 py-1 rounded-full border-2 border-[#252B36] font-pixel text-base sm:text-lg leading-none text-[#252B36] shadow-[2px_2px_0px_#252B36]"
+              style={{ backgroundColor: layer.color }}
+            >
+              {layer.label}
+            </span>
+          ))}
+        </div>
+
+        {/* Interactive Narrator Card: Backpacker & Cat */}
+        <div className="w-full max-w-2xl mb-5 rounded-3xl bg-[#FFFDF7] text-[#252B36] border-4 border-[#252B36] shadow-[6px_6px_0px_#252B36] p-3.5 sm:p-4 flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-left">
+          <button
+            type="button"
+            onClick={nextDialogue}
+            aria-label="Trò chuyện cùng Phượt thủ và Mèo dẫn chuyện"
+            className="min-h-11 min-w-11 shrink-0 px-3 py-1.5 rounded-2xl bg-[#FFF1D0] border-2 border-[#252B36] hover:bg-[#F4C95D] transition-colors flex items-center justify-center cursor-pointer"
           >
-            BẮT ĐẦU KHÁM PHÁ ►
-          </a>
-          <a
-            href="#map"
-            className="px-7 py-2.5 rounded-2xl bg-[#F4C95D] text-[#252B36] border-4 border-[#252B36] shadow-[5px_5px_0px_#252B36] font-pixel text-[22px] sm:text-[26px] leading-none tracking-[0.02em] font-normal uppercase hover:-translate-y-1 active:translate-y-0.5 transition-all"
-          >
-            KHÁM PHÁ BẢN ĐỒ
-          </a>
+            <BackpackerAndCatSprite size={50} />
+          </button>
+
+          <div className="flex-1 min-w-0 text-center sm:text-left">
+            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-1">
+              <span className="font-pixel text-base sm:text-lg uppercase px-2.5 py-0.5 rounded-md bg-[#F4C95D] border border-[#252B36] font-bold">
+                🐾 Mèo & Phượt Thủ dẫn chuyện ({dialogueIdx + 1}/{dialogues.length})
+              </span>
+              <button
+                type="button"
+                onClick={nextDialogue}
+                className="min-h-11 px-3 py-1 rounded-xl bg-[#252B36] text-[#FFF1D0] hover:bg-[#C94C3A] font-pixel text-base sm:text-lg uppercase transition-colors cursor-pointer"
+              >
+                CHẠM MÈO NGHE TIẾP ►
+              </button>
+            </div>
+            <p className="font-pixel text-xl sm:text-2xl leading-snug text-[#252B36]">
+              “{dialogues[dialogueIdx]}”
+            </p>
+          </div>
+        </div>
+
+        {/* Actions: ScrollCue + AudioToggle */}
+        <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 mb-2">
+          <ScrollCue targetId="map" label={STORY.s1.instruction} isNightMode={isNightMode} />
+          <AudioToggle assetId="AUD_S1_01" isNightMode={isNightMode} />
         </div>
       </div>
 
-      {/* HERO SKYLINE: 5 ULTRA-DETAILED PIXEL LANDMARKS SIDE-BY-SIDE */}
-      <div className="relative z-20 w-full mt-auto pt-6">
-        <div className="max-w-7xl mx-auto px-2 flex items-end justify-center gap-0">
+      {/* HERO SKYLINE: 5 PIXEL LANDMARKS SIDE-BY-SIDE (Responsive, no horizontal overflow at 360px) */}
+      <div className="relative z-20 w-full mt-auto pt-4">
+        <div className="max-w-7xl mx-auto px-1 sm:px-2 flex items-end justify-center gap-0">
           {heroLandmarks.map((item) => {
             const BuildingSvg = item.Component;
             return (
-              <div
+              <button
                 key={item.id}
+                type="button"
                 onClick={() => handleHeroBuildingClick(item.id)}
-                className={`${item.widthClass} -mx-1 sm:-mx-1.5 relative group cursor-pointer transition-transform duration-200 hover:-translate-y-2`}
+                aria-label={`Khám phá ${item.name}`}
+                className={`${item.widthClass} -mx-0.5 sm:-mx-1 relative group cursor-pointer transition-transform duration-200 hover:-translate-y-1.5 focus-visible:outline-4 focus-visible:outline-[#F4C95D] bg-transparent border-0 p-0`}
               >
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-11 left-1/2 -translate-x-1/2 z-40 whitespace-nowrap px-3.5 py-1 rounded-xl bg-[#FFF1D0] text-[#252B36] border-2 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[18px] sm:text-[20px] leading-none font-normal uppercase pointer-events-none">
+                <div className="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity absolute -top-10 left-1/2 -translate-x-1/2 z-40 whitespace-nowrap px-3 py-1 rounded-xl bg-[#FFF1D0] text-[#252B36] border-2 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[16px] sm:text-[19px] leading-none uppercase pointer-events-none">
                   🔍 {item.name}
                 </div>
                 <BuildingSvg isNightMode={isNightMode} />
-              </div>
+              </button>
             );
           })}
         </div>
 
         {/* Grass Strip */}
-        <div className="relative w-full h-14 bg-[#4F8A62] border-t-4 border-[#252B36] overflow-hidden flex items-center">
+        <div className="relative w-full h-12 bg-[#4F8A62] border-t-4 border-[#252B36] overflow-hidden flex items-center">
           <div className="w-full flex justify-around opacity-50 pointer-events-none">
-            {Array.from({ length: 18 }).map((_, i) => (
-<div key={i} className="w-4 h-1.5 bg-[#FFF1D0]" />
+            {Array.from({ length: 16 }).map((_, i) => (
+              <div key={i} className="w-3 sm:w-4 h-1.5 bg-[#FFF1D0]" />
             ))}
-          </div>
-        </div>
-
-        {/* Animated Backpacker & Chubby Cat with Speech Bubble */}
-        <div className="absolute bottom-4 left-0 w-full pointer-events-none overflow-hidden h-36 z-30">
-          <div className="hero-walker-track pointer-events-auto inline-flex flex-col items-center">
-            <div
-              onClick={() => setDialogueIdx((prev) => (prev + 1) % dialogues.length)}
-              className="mb-1 px-3.5 py-1 rounded-xl bg-[#FFF1D0] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-lg md:text-xl whitespace-nowrap cursor-pointer hover:bg-[#F4C95D]"
-            >
-              {dialogues[dialogueIdx]}
-            </div>
-            <BackpackerAndCatSprite
-              size={54}
-              onClick={() => setDialogueIdx((prev) => (prev + 1) % dialogues.length)}
-            />
           </div>
         </div>
       </div>
     </section>
   );
 };
-
 
 export { HeroSection };
