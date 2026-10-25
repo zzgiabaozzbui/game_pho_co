@@ -13,7 +13,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi">
-      <body className="antialiased">{children}</body>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=VT323&subset=vietnamese&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="antialiased font-pixel">{children}</body>
     </html>
   );
 }

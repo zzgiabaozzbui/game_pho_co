@@ -9,6 +9,14 @@
   --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+.font-pixel,
+.font-pixel-title {
+  font-family: 'VT323', 'Courier New', monospace !important;
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: none;
+  text-rendering: geometricPrecision;
+}
+
 /* Section Reveal on Viewport Entry */
 .story-section-reveal {
   opacity: 1;

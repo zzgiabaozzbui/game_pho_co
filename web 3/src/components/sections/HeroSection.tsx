@@ -33,30 +33,35 @@ const HeroSection = ({
     {
       id: 'cot_co',
       name: 'Cột Cờ Hà Nội',
+      shortLabel: 'Cột Cờ',
       widthClass: 'w-[18%] max-w-[185px]',
       Component: PixelCotCoHaNoi,
     },
     {
       id: 'lang_bac',
       name: 'Lăng Chủ Tịch Hồ Chí Minh',
+      shortLabel: 'Lăng Bác',
       widthClass: 'w-[22%] max-w-[240px]',
       Component: PixelLangBac,
     },
     {
       id: 'hoan_kiem',
       name: 'Tháp Rùa Hồ Gươm',
+      shortLabel: 'Tháp Rùa',
       widthClass: 'w-[24%] max-w-[260px] z-20',
       Component: PixelThapRua,
     },
     {
       id: 'nha_tho_lon',
       name: 'Nhà Thờ Lớn Hà Nội',
+      shortLabel: 'Nhà Thờ',
       widthClass: 'w-[19%] max-w-[215px]',
       Component: PixelNhaThoLon,
     },
     {
       id: 'trang_tien',
       name: 'Tràng Tiền Plaza',
+      shortLabel: 'Tràng Tiền',
       widthClass: 'w-[19%] max-w-[215px]',
       Component: PixelTrangTienPlaza,
     },
@@ -134,17 +139,17 @@ const HeroSection = ({
           }}
         />
 
-        {/* Twinkles */}
+        {/* Twinkles (hidden on compact mobile screens so they never overlap H1) */}
         {[
-          { top: '16%', left: '8%' },
-          { top: '22%', left: '24%' },
-          { top: '14%', left: '48%' },
-          { top: '26%', left: '74%' },
-          { top: '18%', left: '88%' },
+          { top: '18%', left: '6%' },
+          { top: '26%', left: '16%' },
+          { top: '28%', left: '84%' },
+          { top: '18%', left: '92%' },
         ].map((pos, idx) => (
           <div
             key={idx}
-            className="absolute font-pixel text-2xl opacity-75"
+            aria-hidden="true"
+            className="hidden sm:block absolute font-pixel text-2xl opacity-75"
             style={{
               top: pos.top,
               left: pos.left,
@@ -236,9 +241,9 @@ const HeroSection = ({
             type="button"
             onClick={nextDialogue}
             aria-label="Trò chuyện cùng Phượt thủ và Mèo dẫn chuyện"
-            className="min-h-11 min-w-11 shrink-0 px-3 py-1.5 rounded-2xl bg-[#FFF1D0] border-2 border-[#252B36] hover:bg-[#F4C95D] transition-colors flex items-center justify-center cursor-pointer"
+            className="min-h-14 min-w-28 shrink-0 px-3.5 py-2 rounded-2xl bg-[#FFF1D0] border-2 border-[#252B36] hover:bg-[#F4C95D] transition-colors flex items-center justify-center cursor-pointer"
           >
-            <BackpackerAndCatSprite size={50} />
+            <BackpackerAndCatSprite size={56} />
           </button>
 
           <div className="flex-1 min-w-0 text-center sm:text-left">
@@ -278,12 +283,15 @@ const HeroSection = ({
                 type="button"
                 onClick={() => handleHeroBuildingClick(item.id)}
                 aria-label={`Khám phá ${item.name}`}
-                className={`${item.widthClass} -mx-0.5 sm:-mx-1 relative group cursor-pointer transition-transform duration-200 hover:-translate-y-1.5 focus-visible:outline-4 focus-visible:outline-[#F4C95D] bg-transparent border-0 p-0`}
+                className={`${item.widthClass} -mx-0.5 sm:-mx-1 relative group cursor-pointer transition-transform duration-200 hover:-translate-y-1.5 focus-visible:outline-4 focus-visible:outline-[#F4C95D] bg-transparent border-0 p-0 flex flex-col items-center`}
               >
-                <div className="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity absolute -top-10 left-1/2 -translate-x-1/2 z-40 whitespace-nowrap px-3 py-1 rounded-xl bg-[#FFF1D0] text-[#252B36] border-2 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-[16px] sm:text-[19px] leading-none uppercase pointer-events-none">
-                  🔍 {item.name}
+                <span className="mb-1 px-1.5 sm:px-2.5 py-0.5 rounded-lg bg-[#FFF1D0]/95 text-[#252B36] border border-[#252B36] shadow-[2px_2px_0px_#252B36] font-pixel text-[12px] sm:text-[16px] leading-none uppercase whitespace-nowrap group-hover:bg-[#F4C95D] transition-colors">
+                  <span className="sm:hidden">{item.shortLabel}</span>
+                  <span className="hidden sm:inline">🔍 {item.name}</span>
+                </span>
+                <div className="w-full">
+                  <BuildingSvg isNightMode={isNightMode} />
                 </div>
-                <BuildingSvg isNightMode={isNightMode} />
               </button>
             );
           })}

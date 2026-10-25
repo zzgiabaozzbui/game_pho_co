@@ -28,9 +28,9 @@ const Header = () => {
       }}
     >
       <SectionRevealController />
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
-        <a href="#hero" className="flex items-center gap-2.5 group min-w-0">
-          <div className="w-10 h-10 shrink-0 rounded-xl bg-[#4F8A62] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] flex items-center justify-center text-[#FFF1D0] font-pixel text-[24px] leading-none font-normal group-hover:scale-105 transition-transform">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2">
+        <a href="#hero" className="min-h-11 flex items-center gap-2.5 group min-w-0 py-0.5">
+          <div className="w-11 h-11 shrink-0 rounded-xl bg-[#4F8A62] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] flex items-center justify-center text-[#FFF1D0] font-pixel text-[24px] leading-none font-normal group-hover:scale-105 transition-transform">
             H
           </div>
           <div className="min-w-0">
@@ -108,7 +108,7 @@ const Header = () => {
               type="button"
               onClick={() => jumpToSection(PHASE_SECTIONS[index])}
               aria-current={isCurrent ? 'step' : undefined}
-              className={`min-h-9 px-2.5 py-0.5 rounded-full border transition-all inline-flex items-center gap-1 cursor-pointer ${
+              className={`min-h-11 px-3 py-1 rounded-full border transition-all inline-flex items-center gap-1 cursor-pointer ${
                 isCurrent
                   ? 'border-[#252B36] bg-[#F4C95D] text-[#252B36] font-bold shadow-[2px_2px_0px_#252B36]'
                   : isReached

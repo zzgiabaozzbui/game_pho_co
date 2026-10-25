@@ -72,8 +72,12 @@ export function ImageCompare({
             : undefined
         }
       >
-        {/* Top corner badge */}
-        <div className="w-full flex items-center justify-between gap-2 z-10">
+        {/* Top corner badge: OLD pinned left, NEW pinned right so they never collide in split mode */}
+        <div
+          className={`w-full flex items-center gap-2 z-10 ${
+            isOld ? 'justify-start' : 'justify-end'
+          }`}
+        >
           <span
             className={`px-3 py-1 rounded-full border-2 border-[#252B36] font-pixel text-base sm:text-lg leading-none uppercase shadow-[2px_2px_0px_#252B36] ${
               isOld
@@ -83,13 +87,13 @@ export function ImageCompare({
           >
             {eraLabel}
           </span>
-          <span className="px-2.5 py-0.5 rounded-md bg-white/80 border border-[#252B36] font-pixel text-sm sm:text-base">
+          <span className="px-2 py-0.5 rounded-md bg-white/90 border border-[#252B36] font-pixel text-xs sm:text-sm">
             {asset?.id ?? shortId}
           </span>
         </div>
 
         {/* Center visual or real image */}
-        <div className="my-auto flex flex-col items-center justify-center text-center z-10 py-2">
+        <div className="my-auto flex flex-col items-center justify-center text-center z-10 py-1">
           {isReady && asset?.path ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -101,29 +105,28 @@ export function ImageCompare({
             <>
               {customGraphic && (
                 <div
-                  className={`mb-2 ${
+                  className={`mb-1 ${
                     isOld ? 'sepia contrast-125 opacity-85' : ''
                   }`}
                 >
                   {customGraphic()}
                 </div>
               )}
-              <div className="px-3 py-1.5 rounded-xl bg-white/90 border-2 border-dashed border-[#252B36] max-w-xs">
-                <p className="font-pixel text-lg sm:text-xl font-bold text-[#C94C3A] leading-tight">
-                  ẢNH {shortId} — {caption}
-                </p>
-                {asset?.path && (
-                  <code className="block font-mono text-[11px] opacity-75 break-all">
-                    {asset.path}
-                  </code>
-                )}
-              </div>
             </>
           )}
         </div>
 
-        <div className="w-full text-center font-pixel text-base opacity-80 z-10">
-          {title} ({eraLabel})
+        {/* Bottom corner placeholder notice: OLD pinned bottom-left, NEW pinned bottom-right */}
+        <div
+          className={`w-full flex z-10 ${
+            isOld ? 'justify-start text-left' : 'justify-end text-right'
+          }`}
+        >
+          <div className="px-2.5 py-1 rounded-xl bg-white/95 border-2 border-dashed border-[#252B36] max-w-[46%]">
+            <p className="font-pixel text-sm sm:text-base font-bold text-[#C94C3A] leading-tight">
+              ẢNH {shortId} — {caption}
+            </p>
+          </div>
         </div>
       </div>
     );
