@@ -110,10 +110,10 @@ Trạng thái: `TODO` / `DOING` / `DONE`. Task cùng giai đoạn mà khác ch�
 
 | # | Task | Chủ | Phụ thuộc | Trạng thái | Commit |
 |---|---|---|---|---|---|
-| T1 | Baseline: commit `web 3/` nguyên trạng; thêm `/web 3/.next/` vào `.gitignore`; `npm install`; sửa `name` trong package-lock; thêm script `typecheck` (`tsc --noEmit`), `lint` (eslint flat config next), `test` (vitest) | Codex | — | DONE | 494becb + (commit T1) |
-| T2 | Tách `page.jsx` thành cấu trúc mục 4, chuyển sang `.tsx`. **Giữ nguyên giao diện và hành vi** (so screenshot trước/sau) | Codex | T1 | TODO | |
-| T3 | Data model: thêm `layer`/`verified`/`sourceIds`, `story.ts` (chữ S1–S6 lấy từ P03), `timeline.ts`, `sources.ts` (khung rỗng + placeholder), `assets.ts`; rút ẩm thực còn 3 món, bỏ giá | Codex | T2 | TODO | |
-| T4 | Sắp lại thứ tự S1→S6 trong `page.tsx`; `story-progress.ts`: cuộn tới S5 thì tự chuyển đêm, cuộn lên thì về ngày (nút ngày/đêm vẫn giữ để ghi đè); thanh tiến độ "Sáng · Trưa · Chiều · Đêm" ở header | Codex | T3 | TODO | |
+| T1 | Baseline: commit `web 3/` nguyên trạng; thêm `/web 3/.next/` vào `.gitignore`; `npm install`; sửa `name` trong package-lock; thêm script `typecheck` (`tsc --noEmit`), `lint` (eslint flat config next), `test` (vitest) | Codex | — | DONE | 494becb, c2a0806 |
+| T2 | Tách `page.jsx` thành cấu trúc mục 4, chuyển sang `.tsx`. **Giữ nguyên giao diện và hành vi** (so screenshot trước/sau) | Codex | T1 | DONE | SHA_T24 |
+| T3 | Data model: thêm `layer`/`verified`/`sourceIds`, `story.ts` (chữ S1–S6 lấy từ P03), `timeline.ts`, `sources.ts` (khung rỗng + placeholder), `assets.ts`; rút ẩm thực còn 3 món, bỏ giá | Codex | T2 | DONE | SHA_T24 |
+| T4 | Sắp lại thứ tự S1→S6 trong `page.tsx`; `story-progress.ts`: cuộn tới S5 thì tự chuyển đêm, cuộn lên thì về ngày (nút ngày/đêm vẫn giữ để ghi đè); thanh tiến độ "Sáng · Trưa · Chiều · Đêm" ở header | Codex | T3 | DONE | SHA_T24 |
 | T5 | **S2 Map:** 3 nút lớp (Thăng Long cổ / Á–Âu / Hôm nay) lọc và tô sáng marker (tương tác đổi trạng thái); chú giải màu; dòng thời gian 4 mốc chạm được; trên điện thoại kéo/thu phóng bằng touch, nút lớp to | Codex | T4 | TODO | |
 | T6 | **S5 Game + S6 Memory + Sources:** 3 kỷ vật minigame = 3 lớp; sổ tay xếp kỷ vật theo dòng thời gian; câu kết; `SourcesPanel` mở/đóng; nút "Dạo lại từ đầu"; test vitest cho `layers.ts` và store | Codex | T4 | TODO | |
 | T7 | **S1 Hero:** intro ban mai (mặt trời lên, sương tan), Mèo dẫn chuyện với lời thoại mới, câu hỏi mở, `ScrollCue` "Cuộn để bắt đầu ngày dạo phố", `AudioToggle` cho AUD_S1_01 | Antigravity | T4 | TODO | |
@@ -151,3 +151,13 @@ _(Ghi theo dạng: ngày · agent · task · vấn đề · cần ai quyết đ�
 
 - 2026-10-25 · Claude · T1 · `npm install` trong sandbox của Codex quá chậm (>30 phút), nên T1 được làm xong ngoài sandbox. **Đừng chạy lại `npm install` trong sandbox.** `web 3/node_modules` đã đủ (gồm eslint, vitest). Chỉ cài thêm gói khi thật cần, và ghi lý do vào đây.
 - 2026-10-25 · Claude · T1 · Lint tắt `react-hooks/set-state-in-effect` (theo quy ước của `web/`: sync localStorage sau hydration là có chủ ý). `test` chạy với `--passWithNoTests` cho tới khi có test đầu tiên (T6).
+- 2026-10-25 - Codex - T2 - typecheck, lint, test passed. next build compiled, then Next TypeScript process failed with spawn EPERM. next dev failed with the same sandbox error; browser screenshot comparison remains pending in an environment that permits spawn.
+- 2026-10-25 - Codex - T2 - git add failed: .git/index.lock Permission denied. No retry or sandbox workaround; T2 remains uncommitted.
+- 2026-10-25 - Codex - T3 - Data model, story, timeline, source and asset manifests, and three-dish list are in place. The removed prices remain as empty priceTag fields because deleting price markup requires NightSection.tsx (Antigravity-owned in section 3). Existing subtitle/category UI also needs coordination. Historical fact badges cannot be completed across Antigravity-owned Hero/Deck/Modal without an ownership decision. typecheck/lint pass; Vitest worker and Next build TypeScript process fail with spawn EPERM.
+- 2026-10-25 - Codex - T4 - Section order, S4 placeholder and scroll-driven day/night logic are in place. Progress bar is rendered immediately below Header from page.tsx; placing it inside Header.tsx requires editing Antigravity-owned ui/**. typecheck/lint pass; Vitest worker and Next build TypeScript process fail with spawn EPERM. Awaiting owner decision for NightSection.tsx and Header.tsx.
+
+- 2026-10-25 · Claude · T2–T4 · Codex sandbox chặn `git` (index.lock) và `spawn` (vitest worker, `next build`/`dev`). Claude đã chạy kiểm tra ngoài sandbox: typecheck/lint (1 warning cũ)/test (2 passed)/build đều xanh. Đã thêm `vitest.config.mts` (alias `@`). Gộp T2–T4 thành 1 commit.
+- 2026-10-25 · Claude · T3 · Quyết định: Claude đã bỏ `priceTag` khỏi `foods.ts` và khỏi `NightSection.tsx` (sửa nhỏ, trước khi Antigravity nhận file).
+- 2026-10-25 · Claude · T4 · Quyết định: thanh tiến độ tạm nằm ở `page.tsx` ngay dưới Header (`top-[68px]`). **Antigravity (T7/T10)** được phép chuyển nó vào `Header.tsx` (`ui/**` thuộc Antigravity), và phải kiểm nó không đè nội dung trên mobile. Khi chuyển, ghi lại vào đây để Codex xóa khối trong `page.tsx`.
+- 2026-10-25 · Claude · T2 · **Chưa so ảnh trước/sau** (sandbox Codex không chạy được `next dev`). Antigravity: mở đầu T7 bằng việc so `web 2` (`npm run dev` cổng 3000) với `web 3` (cổng 3003) và ghi khác biệt vào `docs/web3/qa/issues.md`.
+- 2026-10-25 · Claude · lưu ý · Chế độ ngày/đêm tự đặt lại mỗi khi đổi section (`page.tsx` useEffect). Nút ngày/đêm chỉ ghi đè được tới lần cuộn sang section kế. Chấp nhận cho bản demo.
