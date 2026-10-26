@@ -36,7 +36,7 @@ Bảng màu: đỏ son `#C0392B`, vàng đồng `#D4AC0D`, nền giấy dó `#FD
 
 - Đánh giá thật + ảnh thành viên cho S6 (`REVIEWS` trong `tour.ts`).
 - Điểm đánh giá Google, ảnh/3D món ăn cho từng điểm S4 (đang `[CHƯA CÓ NỘI DUNG]`).
-- Kiểm nguồn các thẻ S5 (`verified: false`); tài liệu ghi Đình Kim Ngân lúc "42", lúc "44 Hàng Bạc" — đang dùng 42, nhóm xác nhận.
+- Kiểm nguồn các thẻ S5 (`verified: false`). Địa chỉ Đình Kim Ngân: OpenStreetMap ghi 42–44 Hàng Bạc, web dùng "42–44".
 - Tài liệu ghi "đầu phao", "tào đống" (Hàng Mã) — nghi gõ nhầm, đã bỏ khỏi web; nhóm xác nhận từ đúng.
 - Ảnh/video theo danh sách mục 2.B; URL game thật đặt ở `NEXT_PUBLIC_GAME_URL`.
 
@@ -54,7 +54,13 @@ Manifest: `web 3/src/content/media.ts`; file: `web 3/public/media/**` (WebP ≤ 
 
 | # | Task | Chủ | Trạng thái | Commit |
 |---|---|---|---|---|
-| M1 | Schema `media.ts` + điểm Google vào `tour.ts` + mục kế hoạch này | Claude | DONE | (commit này) |
-| M2 | Tải/tối ưu ảnh nhóm + Commons, âm thanh; điền `IMAGES`/`AUDIO`/`STOP_MEDIA`/`CARD_MEDIA` | Claude | TODO | |
-| M3 | Component `MediaImage`, `YouTubeEmbed` (facade, bấm mới tải iframe), `AudioButton`; gắn vào S1, S3, S4, S5; nguồn media trong `SourcesPanel` | Codex | TODO | |
-| M4 | Build/lint/typecheck, kiểm trình duyệt mobile + desktop, cập nhật file này | Claude | TODO | |
+| M1 | Schema `media.ts` + điểm Google vào `tour.ts` + mục kế hoạch này | Claude | DONE | c1eb2db |
+| M2 | Tải/tối ưu ảnh nhóm + Commons, âm thanh; điền `IMAGES`/`AUDIO`/`STOP_MEDIA`/`CARD_MEDIA` | Claude | DONE | 2526f52 |
+| M3 | Component `MediaImage`, `YouTubeEmbed` (facade, bấm mới tải iframe), `AudioButton`; gắn vào S1, S3, S4, S5; nguồn media trong `SourcesPanel` | Codex | DONE | 2526f52 |
+| M4 | Build/lint/typecheck, kiểm trình duyệt mobile + desktop, cập nhật file này | Claude | DONE | (commit này) |
+| M5 | Bản đồ S4 làm lại theo chuẩn bản đồ tuyến: nền SVG từ OpenStreetMap (`public/media/map/old-quarter.svg`, ODbL), tọa độ thật (Nominatim), `MAP_GEO` trong `tour.ts` | Claude | DONE | (commit này) |
+| M6 | Lớp tương tác bản đồ: chặng có hướng, tô sáng chặng đang chọn, nút Toàn tuyến/Phố cổ, trước/sau, la bàn, thước 200 m, chú giải | Codex | DONE | (commit này) |
+
+Ghi chú M2: điểm Google của quán cà phê trứng (17.238) và bún chả (5.330) suy từ nội dung ảnh chụp vì ô tìm kiếm trong ảnh còn ghi "Nhà cổ, 87 Mã Mây" — nhóm xác nhận. Điểm 3, 8, 9, 10, 12 chưa có ảnh chụp điểm Google.
+
+Ghi chú M6: trên điện thoại (<640px) khung bản đồ dọc, camera bám điểm đang chọn ("Phóng to điểm đang chọn"); marker giữ ~30px trên màn hình ở mọi mức phóng. Ảnh kiểm: `docs/web3/qa/23gt2-map-desktop.jpg`.

@@ -84,26 +84,41 @@ export type TourStop = {
   mapsQuery: string; // Google Maps place label from the doc
   note: string;
   kind: StopKind;
-  x: number; // position on the illustrated map, % of width (illustrative, not to scale)
+  x: number; // position in MAP_GEO viewBox units, projected from OpenStreetMap coordinates
   y: number;
   rating?: { score: string; count: string }; // Google Maps, from the team's screenshots (Drive "ảnh tour 1 ngày", 15–17/10/2026)
 };
 
 // "Lịch trình 1 ngày" table from the doc.
 export const TOUR_STOPS: TourStop[] = [
-  { n: 1, time: '08:30 – 09:45', name: 'Hoàng Thành Thăng Long', address: '19C Hoàng Diệu, Điện Biên, Ba Đình', mapsQuery: 'Imperial Citadel of Thang Long', note: 'Điểm khởi đầu', kind: 'heritage', x: 8, y: 70, rating: { score: '4,4', count: '19.556' } },
-  { n: 2, time: '10:00 – 10:30', name: 'Đình Kim Ngân (Nghề Kim Hoàn)', address: '42 Hàng Bạc, Hoàn Kiếm', mapsQuery: 'Đình Kim Ngân', note: 'Di chuyển 2,2 km từ Hoàng Thành', kind: 'craft', x: 62, y: 52, rating: { score: '4,5', count: '149' } },
-  { n: 3, time: '10:30 – 11:00', name: 'Phố nghề Hàng Đồng', address: 'Phố Hàng Đồng, P. Hàng Bồ', mapsQuery: 'Phố Hàng Đồng Hà Nội', note: 'Đi bộ 650 m (5 phút)', kind: 'craft', x: 45, y: 40 },
-  { n: 4, time: '11:00 – 11:45', name: 'Giảng Cà Phê (cà phê trứng gốc)', address: '39 Nguyễn Hữu Huân, P. Lý Thái Tổ', mapsQuery: 'Café Giảng', note: 'Đi bộ 400 m (5 phút)', kind: 'rest', x: 72, y: 64, rating: { score: '4,4', count: '17.238' } },
-  { n: 5, time: '11:45 – 13:00', name: 'Bún Chả Ta Hà Nội (ăn trưa)', address: '21 Nguyễn Hữu Huân, Hoàn Kiếm', mapsQuery: 'Bun Cha Ta Hanoi', note: 'Đi bộ 100 m (2 phút)', kind: 'food', x: 86, y: 52, rating: { score: '4,4', count: '5.330' } },
-  { n: 6, time: '13:00 – 13:30', name: 'Hội quán Quảng Đông (TT Nghệ thuật 22 Hàng Buồm)', address: '22 Hàng Buồm, P. Hàng Buồm', mapsQuery: '22 Hang Buom Culture and Arts Center', note: 'Đi bộ 350 m (7–10 phút)', kind: 'heritage', x: 80, y: 38, rating: { score: '4,6', count: '406' } },
-  { n: 7, time: '13:30 – 14:45', name: 'Đền Bạch Mã (Trấn Đông)', address: '76 Hàng Buồm, P. Hàng Buồm', mapsQuery: 'Bach Ma Temple', note: 'Đi bộ 150 m (2 phút)', kind: 'heritage', x: 62, y: 30, rating: { score: '4,5', count: '1.445' } },
-  { n: 8, time: '14:45 – 15:45', name: 'Nhà cổ 87 Mã Mây', address: '87 Mã Mây, P. Hàng Buồm', mapsQuery: '87 Ma May Old House', note: 'Đi bộ 180 m (2 phút)', kind: 'heritage', x: 72, y: 20 },
-  { n: 9, time: '15:45 – 16:30', name: 'Cửa Ô Quan Chưởng', address: 'Đầu phố Hàng Chiếu, P. Đồng Xuân', mapsQuery: 'Ô Quan Chưởng', note: 'Đi bộ 300 m (4 phút)', kind: 'heritage', x: 90, y: 8 },
-  { n: 10, time: '16:30 – 17:00', name: 'Phố sắc màu Hàng Mã', address: 'Phố Hàng Mã, P. Hàng Bồ', mapsQuery: 'Phố Hàng Mã Hà Nội', note: 'Đi bộ 400 m (5 phút)', kind: 'craft', x: 48, y: 14 },
-  { n: 11, time: '17:00 – 18:00', name: 'Cà Phê Đinh (báo công & nghỉ chiều)', address: '13 Đinh Tiên Hoàng, tầng 2, P. Hàng Trống', mapsQuery: 'Cafe Dinh Hanoi', note: 'Đi bộ 800 m (10 phút)', kind: 'rest', x: 66, y: 76, rating: { score: '4,6', count: '4.845' } },
-  { n: 12, time: '18:00 – 19:30', name: 'Phố đi bộ Hồ Hoàn Kiếm', address: 'Quanh Hồ Gươm, Hoàn Kiếm', mapsQuery: 'Phố đi bộ Hồ Gươm', note: 'Ngay dưới chân Cà Phê Đinh', kind: 'heritage', x: 58, y: 88 },
+  { n: 1, time: '08:30 – 09:45', name: 'Hoàng Thành Thăng Long', address: '19C Hoàng Diệu, Điện Biên, Ba Đình', mapsQuery: 'Imperial Citadel of Thang Long', note: 'Điểm khởi đầu', kind: 'heritage', x: 156, y: 191, rating: { score: '4,4', count: '19.556' } },
+  { n: 2, time: '10:00 – 10:30', name: 'Đình Kim Ngân (Nghề Kim Hoàn)', address: '42–44 Hàng Bạc, Hoàn Kiếm', mapsQuery: 'Đình Kim Ngân', note: 'Di chuyển 2,2 km từ Hoàng Thành', kind: 'craft', x: 757, y: 300, rating: { score: '4,5', count: '149' } },
+  { n: 3, time: '10:30 – 11:00', name: 'Phố nghề Hàng Đồng', address: 'Phố Hàng Đồng, P. Hàng Bồ', mapsQuery: 'Phố Hàng Đồng Hà Nội', note: 'Đi bộ 650 m (5 phút)', kind: 'craft', x: 509, y: 201 },
+  { n: 4, time: '11:00 – 11:45', name: 'Giảng Cà Phê (cà phê trứng gốc)', address: '39 Nguyễn Hữu Huân, P. Lý Thái Tổ', mapsQuery: 'Café Giảng', note: 'Đi bộ 400 m (5 phút)', kind: 'rest', x: 839, y: 326, rating: { score: '4,4', count: '17.238' } },
+  { n: 5, time: '11:45 – 13:00', name: 'Bún Chả Ta Hà Nội (ăn trưa)', address: '21 Nguyễn Hữu Huân, Hoàn Kiếm', mapsQuery: 'Bun Cha Ta Hanoi', note: 'Đi bộ 100 m (2 phút)', kind: 'food', x: 833, y: 288, rating: { score: '4,4', count: '5.330' } },
+  { n: 6, time: '13:00 – 13:30', name: 'Hội quán Quảng Đông (TT Nghệ thuật 22 Hàng Buồm)', address: '22 Hàng Buồm, P. Hàng Buồm', mapsQuery: '22 Hang Buom Culture and Arts Center', note: 'Đi bộ 350 m (7–10 phút)', kind: 'heritage', x: 719, y: 180, rating: { score: '4,6', count: '406' } },
+  { n: 7, time: '13:30 – 14:45', name: 'Đền Bạch Mã (Trấn Đông)', address: '76 Hàng Buồm, P. Hàng Buồm', mapsQuery: 'Bach Ma Temple', note: 'Đi bộ 150 m (2 phút)', kind: 'heritage', x: 666, y: 208, rating: { score: '4,5', count: '1.445' } },
+  { n: 8, time: '14:45 – 15:45', name: 'Nhà cổ 87 Mã Mây', address: '87 Mã Mây, P. Hàng Buồm', mapsQuery: '87 Ma May Old House', note: 'Đi bộ 180 m (2 phút)', kind: 'heritage', x: 790, y: 288 },
+  { n: 9, time: '15:45 – 16:30', name: 'Cửa Ô Quan Chưởng', address: 'Đầu phố Hàng Chiếu, P. Đồng Xuân', mapsQuery: 'Ô Quan Chưởng', note: 'Đi bộ 300 m (4 phút)', kind: 'heritage', x: 724, y: 136 },
+  { n: 10, time: '16:30 – 17:00', name: 'Phố sắc màu Hàng Mã', address: 'Phố Hàng Mã, P. Hàng Bồ', mapsQuery: 'Phố Hàng Mã Hà Nội', note: 'Đi bộ 400 m (5 phút)', kind: 'craft', x: 458, y: 173 },
+  { n: 11, time: '17:00 – 18:00', name: 'Cà Phê Đinh (báo công & nghỉ chiều)', address: '13 Đinh Tiên Hoàng, tầng 2, P. Hàng Trống', mapsQuery: 'Cafe Dinh Hanoi', note: 'Đi bộ 800 m (10 phút)', kind: 'rest', x: 733, y: 408, rating: { score: '4,6', count: '4.845' } },
+  { n: 12, time: '18:00 – 19:30', name: 'Phố đi bộ Hồ Hoàn Kiếm', address: 'Quanh Hồ Gươm, Hoàn Kiếm', mapsQuery: 'Phố đi bộ Hồ Gươm', note: 'Ngay dưới chân Cà Phê Đinh', kind: 'heritage', x: 733, y: 521 },
 ];
+
+// Base map: web 3/public/media/map/old-quarter.svg, generated from OpenStreetMap (ODbL) for bbox
+// 21.0265–21.0400 N, 105.8370–105.8580 E, equirectangular projection, 1000 × 689 units.
+export const MAP_GEO = {
+  src: '/media/map/old-quarter.svg',
+  width: 1000,
+  height: 689,
+  metersPerUnit: 2.18,
+  views: {
+    all: { x: 55, y: 90, w: 870, h: 480 }, // toàn tuyến
+    core: { x: 630, y: 110, w: 240, h: 320 }, // cụm phố cổ quanh Hàng Buồm – Mã Mây – Hồ Gươm
+  },
+  credit: '© OpenStreetMap contributors (ODbL)',
+  creditUrl: 'https://www.openstreetmap.org/copyright',
+} as const;
 
 export const mapsUrl = (stop: TourStop) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${stop.mapsQuery}, ${stop.address}`)}`;
@@ -122,6 +137,14 @@ export const MAP_SECTION = {
   openMaps: 'Mở Google Maps',
   ratingLabel: 'Google Maps',
   ratingReviews: 'đánh giá',
+  viewAll: 'Toàn tuyến',
+  viewCore: 'Phóng vào phố cổ',
+  viewFollow: 'Phóng to điểm đang chọn',
+  prevStop: 'Điểm trước',
+  nextStop: 'Điểm tiếp theo',
+  legTo: 'Chặng tới điểm',
+  legend: 'Chú giải',
+  routeLegend: 'Tuyến đi theo thứ tự',
   ratingPending: 'Điểm Google: nhóm đang cập nhật',
   ratingNote: 'Điểm chụp từ Google Maps ngày 15–17/10/2026.',
 } as const;
@@ -144,7 +167,7 @@ export const PLACE_CARDS: PlaceCard[] = [
     title: 'Phố Hàng Bạc',
     kicker: 'Nghề kim hoàn',
     history: 'Thời Lê (thế kỷ XV), Thượng thư Bộ Binh Lưu Xuân Tín được giao đúc tiền bạc, đưa thợ làng Châu Khê (Hưng Yên) về Thăng Long lập xưởng; sau đó thợ kim hoàn Đồng Xâm (Thái Bình) và Định Công (Hà Nội) cũng quy tụ về đây.',
-    highlights: ['Kỹ nghệ chạm, đậu, đúc, dát', 'Đình Kim Ngân (42 Hàng Bạc) thờ tổ nghề đúc bạc'],
+    highlights: ['Kỹ nghệ chạm, đậu, đúc, dát', 'Đình Kim Ngân (42–44 Hàng Bạc) thờ tổ nghề đúc bạc'],
     gameIdea: 'Giải đố ý nghĩa hoa văn rồng, phụng, hoa sen; tìm biểu tượng chiếc đe, lò đúc bạc cổ.',
     sourceIds: [],
     verified: false,
