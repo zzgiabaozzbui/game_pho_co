@@ -1,0 +1,41 @@
+# Kế hoạch cập nhật `web 3` theo tài liệu nhóm 23GT2 ("Ký hoạ phố nghề, giải mã Hà Thành")
+
+> Nguồn duy nhất để nối lại công việc. Nguồn nội dung: `C:\Users\Admins\Downloads\23GT2-Công nghệ.docx`
+> (đã chép vào `web 3/src/content/tour.ts`; KHÔNG thêm dữ kiện ngoài file Word).
+> Thay thế mạch "Một ngày, ba lớp thời gian" (`docs/plans/web3-interactive-story.md`) bằng mạch mới.
+
+## Mạch mới (giữ concept game pixel — mục 2.A của tài liệu)
+
+| Đoạn | id | Nội dung | Component |
+|---|---|---|---|
+| S1 Hero | `hero` | H1 "Lịch trình trải nghiệm di sản thông minh", đoạn dẫn, 2 nút: Bắt đầu khám phá / Xem lịch trình gợi ý | `HeroSection` (sửa) |
+| S2 Vấn đề | `problem` | Mock nhóm chat bối rối + 3 nỗi trăn trở | `ProblemSection` (mới) |
+| S3 Giải pháp | `solution` | Lịch trình trọn gói + game giải đố; 3 câu hỏi thực tế (chơi thế nào / có vất vả / nhận gì) | `SolutionSection` (mới) |
+| S4 Bản đồ + cách chơi | `tour` | Bản đồ minh họa 12 điểm đánh số, đường nét đứt, chạm điểm → panel giờ/địa chỉ/ghi chú/Google Maps; 4 bước Passport giải đố; nút Bắt đầu | `TourMapSection` (mới) |
+| S5 Thẻ địa danh | `cards` | Carousel thẻ dọc 8 địa danh (mục 1A), nút trái/phải, vuốt | `PlaceCardsSection` (mới) |
+| S6 CTA | `cta` | Đánh giá chạy trái→phải (placeholder, nhóm tự điền + ảnh), thông điệp, nút Bắt đầu game / Nhận lịch trình, nguồn | `ReviewsCtaSection` (mới) |
+
+Bảng màu: đỏ son `#C0392B`, vàng đồng `#D4AC0D`, nền giấy dó `#FDFEFE`, rêu `#273746` (`PALETTE` trong `tour.ts`).
+
+## Phân vai
+
+- **Claude**: `tour.ts`, `sources.ts`, S1 `HeroSection`, S2, S3, S6.
+- **Codex**: S4 `TourMapSection`, S5 `PlaceCardsSection`, `page.tsx`, `Header` nav, xóa section/content/test cũ không còn dùng, typecheck/lint/test/build.
+
+## Task
+
+| # | Task | Chủ | Trạng thái | Commit |
+|---|---|---|---|---|
+| U1 | Content `tour.ts` + `sources.ts` + file kế hoạch | Claude | DONE | (commit này) |
+| U2 | S1 Hero copy/CTA, S2 Problem, S3 Solution, S6 Reviews/CTA | Claude | TODO | |
+| U3 | S4 TourMap, S5 PlaceCards | Codex | TODO | |
+| U4 | `page.tsx` ghép S1–S6, Header nav, dọn code cũ, build/lint/typecheck/test xanh | Codex | TODO | |
+| U5 | Rà diff + kiểm bằng trình duyệt (desktop + mobile 390px) | Claude | TODO | |
+
+## Việc của nhóm (chưa làm được bằng code)
+
+- Đánh giá thật + ảnh thành viên cho S6 (`REVIEWS` trong `tour.ts`).
+- Điểm đánh giá Google, ảnh/3D món ăn cho từng điểm S4 (đang `[CHƯA CÓ NỘI DUNG]`).
+- Kiểm nguồn các thẻ S5 (`verified: false`); tài liệu ghi Đình Kim Ngân lúc "42", lúc "44 Hàng Bạc" — đang dùng 42, nhóm xác nhận.
+- Tài liệu ghi "đầu phao", "tào đống" (Hàng Mã) — nghi gõ nhầm, đã bỏ khỏi web; nhóm xác nhận từ đúng.
+- Ảnh/video theo danh sách mục 2.B; URL game thật đặt ở `NEXT_PUBLIC_GAME_URL`.
