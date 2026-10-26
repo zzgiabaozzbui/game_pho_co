@@ -111,3 +111,10 @@ Lệch dữ kiện cần nhóm xác nhận (Wikipedia tiếng Việt đối chi�
 | E3 | Sửa dữ kiện 12 điểm theo báo/cổng chính thống (Lưu Xuân Tín Bộ Lại, Châu Khê Hải Dương, Hàng Đồng Đại Bái/Cầu Nôm, Hoàng thành 2010, Ô Quan Chưởng 1817…); `sourceIds` → "Nguồn: [n]" trên thẻ; 17 nguồn mới trong `sources.ts`; `verified: true` | DONE | 6216dcb |
 
 Chưa xác minh được (giữ nguyên hoặc đã bỏ): Google Maps điểm/khoảng cách (dữ liệu nhóm chụp 10/2026); "tiến sĩ giấy, mặt nạ bồi" (đã bỏ); "Hàng Bát Đĩa" (đã bỏ). Bưu ảnh Dieulefils 1903 trên Commons ghi là phố Lý Thường Kiệt nên không dùng.
+
+## Đợt 6 — Mạch kể vấn đề → giải pháp → mời vào tour game (2026-10-26)
+
+| # | Task | Trạng thái | Commit |
+|---|---|---|---|
+| F1 | Viết lại chữ `story.ts`: mở đầu = vấn đề; bản đồ / phố nghề / di sản / đêm phố cổ = Giải pháp 1–4 (miễn phí); minigame = chơi thử Passport | DONE | (commit này) |
+| F2 | Khối `CTA_COPY` cuối trang (tính năng tour game theo web 1: check-in ảnh, giải đố + gợi ý, hòm thưởng, kho báu) + nút mở web 1 tab mới (`GAME_URL` = `NEXT_PUBLIC_GAME_URL`, mặc định `http://localhost:3000`) | DONE | (commit này) |

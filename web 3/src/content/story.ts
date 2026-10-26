@@ -1,49 +1,50 @@
 // Chữ theo kịch bản "Ký hoạ phố nghề – Giải mã Hà Thành" (tài liệu 23GT2), đặt vào bố cục 6 đoạn của bản cũ.
+// Mạch kể: vấn đề (mở đầu) → mỗi đoạn là một giải pháp miễn phí của trang này → lời mời vào tour game (web 1).
 export const STORY = {
   s1: {
     badge: '✦ KÝ HOẠ PHỐ NGHỀ · GIẢI MÃ HÀ THÀNH',
     headline: 'Lịch trình trải nghiệm di sản thông minh',
-    lead: 'Chơi hết mình, hiểu hết nấc: Để mỗi bước chân đều tới di sản.',
-    instruction: 'Xem lịch trình gợi ý trong ngày',
+    lead: 'Đi qua phố cổ cả ngày, về nhà vẫn chưa hiểu phố cổ có gì?',
+    instruction: 'Xem giải pháp đầu tiên: lịch trình 1 ngày',
     catDialogue: 'Rủ nhau thì hào hứng, nhưng đến ngày lại không biết đi đâu?',
     dialogues: [
       'Rủ nhau thì hào hứng, nhưng đến ngày lại không biết đi đâu?',
       'Người thích cà phê chụp ảnh, người muốn ăn vặt, người thích dạo mát… tìm cả tiếng vẫn chưa chốt được lộ trình.',
-      'Bạn muốn một ngày cuối tuần thật vui cùng nhóm bạn nhưng ngại loay hoay tìm chỗ ăn, chọn chỗ chơi hay đi lại mỏi chân?',
-      'Hãy để chúng tôi lo trọn vẹn lộ trình tối ưu nhất trong ngày. Việc của bạn chỉ là xỏ giày lên phố!',
-      'Vừa có chỗ ăn ngon, góc chụp đẹp, lại vừa cùng nhau giải đố những câu chuyện nghìn năm chưa được kể.',
+      'Đến nơi thì đi qua Hàng Bạc, Hàng Đồng, chụp vội một kiểu ảnh rồi lướt qua, chẳng kịp hiểu con phố ấy có gì.',
+      'Trang này giải từng nỗi lo một: lịch trình sắp sẵn, chuyện phố nghề, di sản và chỗ ăn ngon — tất cả miễn phí.',
+      'Còn thử thách giải đố tại từng trạm và phần quà đặc biệt? Chúng đang chờ bạn trong tour game ở cuối trang.',
     ],
   },
   s2: {
     badge: 'BẢN ĐỒ TOUR MẪU',
     headline: 'Bản đồ tour mẫu: 1 ngày giải mã di sản phố cổ',
-    lead: 'Phố nghề · Di sản · Ăn uống & dạo phố',
+    lead: 'Giải pháp 1: lịch trình 1 ngày đã sắp sẵn',
     instruction: 'Chạm một nhóm để xem các điểm dừng trên bản đồ',
   },
   s3: {
     badge: 'PHỐ NGHỀ',
     headline: 'Phố nghề',
-    lead: 'Ba con phố nghề trên tuyến: kim hoàn, đúc đồng, đồ giấy',
+    lead: 'Giải pháp 2: hiểu con phố trước khi đi qua nó — kim hoàn, gò đồng, đồ giấy',
     instruction: 'Lật thẻ để đọc chuyện',
   },
   s4: {
     badge: 'DI SẢN',
     headline: 'Di sản trên tuyến',
-    lead: 'Kiến trúc phố cổ hơn một thế kỷ trước và hôm nay',
+    lead: 'Giải pháp 3: nhìn ra di sản đã đổi thay thế nào qua hơn một thế kỷ',
     instruction: 'Kéo thanh để so sánh xưa và nay',
   },
   s5: {
     badge: 'ĐÊM PHỐ CỔ',
     headline: 'Khám phá đêm phố cổ',
-    lead: 'Phố cổ lên đèn: cà phê, bún chả và phố đi bộ Hồ Gươm',
-    instruction: 'Bấm xem video và dạo phố nhận con dấu',
+    lead: 'Giải pháp 4: chỗ ăn ngon, chỗ nghỉ chân và một tối dạo phố đi bộ Hồ Gươm',
+    instruction: 'Bấm xem video phố cổ về đêm',
   },
   s6: {
     badge: 'PASSPORT',
     headline: 'Passport của bạn',
     lead: 'Đừng chỉ đi qua Hà Nội. Hãy khám phá những câu chuyện đang chờ được giải mã.',
     instruction: 'Xem bảng kết quả và nguồn tư liệu',
-    closing: 'Đừng chỉ đi qua Hà Nội. Hãy khám phá những câu chuyện đang chờ được giải mã.',
+    closing: 'Bạn vừa đi hết bản miễn phí: lịch trình, câu chuyện phố nghề, di sản và chỗ ăn ngon. Đừng chỉ đi qua Hà Nội — hãy giải mã nó.',
   },
 } as const;
 
@@ -77,7 +78,7 @@ export const LAYERS = [
 export const MAP_COPY = {
   badge: 'Bản đồ tour mẫu',
   title: 'Bản đồ tour mẫu: 1 ngày giải mã di sản phố cổ',
-  subtitle: '12 điểm dừng từ 08:30 đến 19:30.',
+  subtitle: 'Giải pháp 1, miễn phí: 12 điểm dừng từ 08:30 đến 19:30, không còn phải tự chốt lộ trình.',
   zoomIn: 'Phóng to',
   zoomOut: 'Thu nhỏ',
   resetView: 'Đặt lại góc nhìn',
@@ -97,7 +98,7 @@ export const TOKENS = [
 export const GAME_COPY = {
   badge: 'Passport giải đố',
   title: 'Dạo bước, nhận con dấu',
-  subtitle: 'Dùng A / D, phím mũi tên hoặc nút điều khiển để nhận ba con dấu Passport, mỗi con dấu là một nhóm điểm dừng.',
+  subtitle: 'Chơi thử Passport: dùng A / D, phím mũi tên hoặc nút điều khiển để nhận ba con dấu. Trong tour game, mỗi con dấu là một thử thách thật tại trạm.',
   count: 'Con dấu đã nhận',
   left: 'Trái',
   right: 'Phải',
@@ -109,7 +110,7 @@ export const GAME_COPY = {
 export const MEMORY_COPY = {
   badge: 'Bảng kết quả',
   title: 'Passport Ký hoạ phố nghề',
-  subtitle: 'Ba con dấu bạn đã nhận, xếp theo lịch trình trong ngày. Chụp màn hình để chia sẻ lên Threads, Instagram, TikTok, Facebook.',
+  subtitle: 'Bảng kết quả bản chơi thử, xếp theo lịch trình trong ngày. Chụp màn hình để chia sẻ lên Threads, Instagram, TikTok, Facebook.',
   progress: 'Hoàn thành',
   reset: 'Đi lại từ đầu',
   confirmReset: 'Chạm lần nữa để đi lại từ đầu',
@@ -121,6 +122,23 @@ export const MEMORY_COPY = {
   notCollected: 'Chưa nhận',
   tokenTimeline: 'Con dấu theo lịch trình',
 } as const;
+
+// Lời mời cuối trang: tính năng của tour game lấy theo web 1 (game truy tìm kho báu phố cổ).
+export const CTA_COPY = {
+  badge: 'Tour game',
+  title: 'Sẵn sàng giải mã phố cổ thật sự?',
+  free: 'Miễn phí trên trang này: lịch trình 1 ngày, câu chuyện phố nghề, di sản và chỗ ăn ngon.',
+  game: [
+    'Check-in bằng ảnh tại từng trạm phố để mở câu đố',
+    'Giải đố văn hoá – lịch sử, nhận gợi ý sang trạm kế tiếp',
+    'Mở hòm thưởng và tìm tới kho báu văn hoá cuối hành trình',
+  ],
+  gift: 'Thử thách và phần quà đặc biệt đang chờ bạn khám phá.',
+  button: 'Tham gia tour game ↗',
+} as const;
+
+// Web 1 (tour game). Đặt NEXT_PUBLIC_GAME_URL khi deploy; mặc định là bản chạy local.
+export const GAME_URL = process.env.NEXT_PUBLIC_GAME_URL ?? 'http://localhost:3000';
 
 export const SOURCES_COPY = {
   open: 'Xem nguồn tư liệu',

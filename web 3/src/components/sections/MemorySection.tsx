@@ -5,7 +5,7 @@ import { LANDMARKS_DATA } from '@/content/landmarks';
 import { FOODS_DATA } from '@/content/foods';
 import { FoodPixelSprite } from '@/components/pixel/FoodPixelSprite';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { LAYERS, MEMORY_COPY, STORY, TOKENS } from '@/content/story';
+import { CTA_COPY, GAME_URL, LAYERS, MEMORY_COPY, STORY, TOKENS } from '@/content/story';
 import { SourcesPanel } from './SourcesPanel';
 // ==========================================
 // 13. SECTION E — SỔ TAY KÝ ỨC (MEMORY COLLECTION)
@@ -149,6 +149,27 @@ className="w-9 h-9 shrink-0 rounded-lg border-2 border-[#252B36] flex items-cent
           })}
         </div>
         <p className="mt-8 font-pixel text-2xl leading-snug">{STORY.s6.closing}</p>
+
+        <div className="mt-6 rounded-3xl bg-[#17213B] text-[#FFF1D0] border-4 border-[#252B36] shadow-[8px_8px_0px_#252B36] p-5 sm:p-6">
+          <span className="inline-block px-3 py-1 rounded-full border-2 border-[#252B36] bg-[#F4C95D] text-[#252B36] font-pixel text-lg uppercase">
+            ★ {CTA_COPY.badge}
+          </span>
+          <h3 className="mt-3 font-pixel text-3xl sm:text-4xl uppercase">{CTA_COPY.title}</h3>
+          <p className="mt-2 font-pixel text-xl opacity-85">{CTA_COPY.free}</p>
+          <ul className="mt-3 space-y-1 font-pixel text-xl">
+            {CTA_COPY.game.map((item) => <li key={item}>▸ {item}</li>)}
+          </ul>
+          <p className="mt-3 font-pixel text-xl text-[#F4C95D]">{CTA_COPY.gift}</p>
+          <a
+            href={GAME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex min-h-12 items-center px-6 py-3 rounded-2xl bg-[#C94C3A] text-[#FFF1D0] border-3 border-[#252B36] shadow-[4px_4px_0px_#FFF1D0] font-pixel text-2xl uppercase hover:bg-[#F4C95D] hover:text-[#252B36]"
+          >
+            {CTA_COPY.button}
+          </a>
+        </div>
+
         <SourcesPanel />
       </div>
     </section>
