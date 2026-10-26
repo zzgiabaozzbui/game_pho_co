@@ -3,6 +3,8 @@
 import { GAME_URL, HERO, PALETTE, SITE } from '@/content/tour';
 import { PixelCotCoHaNoi, PixelThapRua } from '@/components/pixel/LandmarkSprites';
 import { BackpackerAndCatSprite } from '@/components/pixel/BackpackerAndCatSprite';
+import { SECTION_MEDIA } from '@/content/media';
+import { AudioButton } from '@/components/ui/AudioButton';
 
 // S1 — Hero: mở đầu hành trình (tài liệu 23GT2, mục 1B).
 export function HeroSection() {
@@ -80,6 +82,7 @@ export function HeroSection() {
             {HERO.secondaryCta} <span aria-hidden="true" className="motion-safe:animate-bounce">▼</span>
           </a>
         </div>
+        <AudioButton mediaKey={SECTION_MEDIA.heroAudio} />
       </div>
 
       {/* Skyline: Cột Cờ (Hoàng Thành, điểm 1) và Tháp Rùa (Hồ Gươm, điểm 12) — đầu và cuối tuyến. */}

@@ -2,6 +2,10 @@
 
 import { useState } from 'react';
 import { GAME_URL, HOW_TO_PLAY, MAP_SECTION, PALETTE, STOP_KIND_LABEL, TOUR_STOPS, mapsUrl } from '@/content/tour';
+import { SECTION_MEDIA, STOP_MEDIA } from '@/content/media';
+import { MediaImage } from '@/components/ui/MediaImage';
+import { AudioButton } from '@/components/ui/AudioButton';
+import { YouTubeEmbed } from '@/components/ui/YouTubeEmbed';
 
 export function TourMapSection() {
   const [selected, setSelected] = useState(TOUR_STOPS[0]);
@@ -35,6 +39,7 @@ export function TourMapSection() {
           </div>
 
           <div className="min-w-0 border-4 p-5 shadow-[6px_6px_0px_#273746]" style={{ borderColor: PALETTE.moss, backgroundColor: PALETTE.paper }} aria-live="polite">
+            <MediaImage mediaKey={STOP_MEDIA[selected.n]?.image} />
             <span className="inline-block border-2 px-3 py-1 font-pixel text-xl" style={{ borderColor: PALETTE.moss, backgroundColor: PALETTE.gold }}>{selected.n} · {STOP_KIND_LABEL[selected.kind]}</span>
             <h3 className="mt-4 font-pixel text-3xl leading-tight">{selected.name}</h3>
             <dl className="mt-4 space-y-3 font-pixel text-xl leading-snug">
@@ -42,7 +47,14 @@ export function TourMapSection() {
               <div><dt className="font-bold">Địa chỉ</dt><dd>{selected.address}</dd></div>
               <div><dt className="font-bold">Ghi chú</dt><dd>{selected.note}</dd></div>
             </dl>
-            <p className="mt-5 font-pixel text-lg">{MAP_SECTION.ratingPending}</p>
+            <p className="mt-5 font-pixel text-lg">{selected.rating
+              ? `★ ${selected.rating.score} · ${selected.rating.count} ${MAP_SECTION.ratingReviews} · ${MAP_SECTION.ratingLabel}`
+              : MAP_SECTION.ratingPending}</p>
+            {selected.rating && <p className="font-pixel text-base">{MAP_SECTION.ratingNote}</p>}
+            <div className="mt-4 space-y-4">
+              <AudioButton key={`audio-${selected.n}`} mediaKey={STOP_MEDIA[selected.n]?.audio} />
+              <YouTubeEmbed key={`video-${selected.n}`} mediaKey={STOP_MEDIA[selected.n]?.video} />
+            </div>
             <a href={mapsUrl(selected)} target="_blank" rel="noopener noreferrer"
               className="mt-4 inline-flex min-h-11 items-center border-3 px-4 py-2 font-pixel text-xl shadow-[3px_3px_0px_#273746] focus-visible:outline-4"
               style={{ borderColor: PALETTE.moss, backgroundColor: PALETTE.gold }}>{MAP_SECTION.openMaps}</a>
@@ -61,6 +73,8 @@ export function TourMapSection() {
             </li>
           ))}
         </ol>
+
+        <div className="mt-8 max-w-3xl mx-auto"><MediaImage mediaKey={SECTION_MEDIA.map36} /></div>
 
         <h3 className="mt-16 mb-5 font-pixel text-3xl sm:text-4xl">{HOW_TO_PLAY.title}</h3>
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

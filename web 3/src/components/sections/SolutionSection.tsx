@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { PALETTE, SOLUTION, TOUR_STOPS } from '@/content/tour';
+import { IMAGES, SECTION_MEDIA } from '@/content/media';
+import { MediaImage } from '@/components/ui/MediaImage';
 
 // S3 — Giải pháp: lịch trình trọn gói + game giải đố; 3 câu hỏi thực tế mở/đóng được.
 export function SolutionSection() {
@@ -27,6 +29,14 @@ export function SolutionSection() {
           ))}
         </ol>
 
+        {SECTION_MEDIA.passport.some((key) => IMAGES[key]) && (
+          <div className="mt-10 text-left">
+            <p className="mb-3 font-pixel text-xl">Ảnh mô phỏng trải nghiệm</p>
+            <div className="grid gap-4 md:grid-cols-2">
+              {SECTION_MEDIA.passport.map((key) => <MediaImage key={key} mediaKey={key} />)}
+            </div>
+          </div>
+        )}
         <div className="mt-10 grid gap-4 md:grid-cols-3 text-left">
           {SOLUTION.facts.map((f, i) => (
             <div key={f.q} className="rounded-2xl border-3 shadow-[4px_4px_0px_#273746]" style={{ borderColor: PALETTE.moss }}>
