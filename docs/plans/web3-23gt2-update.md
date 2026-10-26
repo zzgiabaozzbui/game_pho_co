@@ -124,3 +124,4 @@ Chưa xác minh được (giữ nguyên hoặc đã bỏ): Google Maps điểm/k
 | F6 | Framer: `framer/push.mjs` (Server API `framer-api`) tải media lên asset Framer, tạo code file `KyHoaPhoNghe.tsx`, thay instance trên trang chủ, publish. `framer/build.mjs` xuất 1 file HTML dự phòng. Token chỉ qua env, không lưu file | DONE | 42e4f39 |
 
 Framer: project "Daring Daisy", trang chủ = code component `KyHoaPhoNghe.tsx` (thay `HanoiPixelQuest`, file cũ vẫn còn trong project). Site: https://daring-daisy-278589.framer.app — nút Tour Game hiện "Coming soon", không liên kết web 1 (yêu cầu người dùng 2026-10-27).
+Google Analytics 4 `G-5F3XNW6QQ0` gắn vào Custom Code (cuối <head>) của site Framer qua `framer/analytics.mjs` (2026-10-27), đã thấy hit `g/collect`.
