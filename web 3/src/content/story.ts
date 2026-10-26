@@ -12,7 +12,7 @@ export const STORY = {
       'Người muốn cà phê chụp ảnh, người muốn ăn vặt, người thích dạo mát… tìm cả tiếng vẫn chưa chốt được lộ trình.',
       'Đến nơi thì đi qua Hàng Bạc, Hàng Đồng, chụp vội một kiểu ảnh rồi lướt qua, chẳng kịp hiểu con phố ấy có gì.',
       'Vì thế chúng tôi mang đến cho bạn những trải nghiệm miễn phí: không còn đắn đo về lịch trình, và hiểu được nơi mình sắp đến.',
-      'Đi cùng Mèo nhé! Mỗi phần phía dưới sẽ giúp bạn một việc cho chuyến đi của mình.',
+      'Đi cùng Mèo nhé! Mình sẽ cùng nhau đi trọn một ngày ở phố cổ.',
     ],
   },
   s2: {
@@ -24,19 +24,19 @@ export const STORY = {
   s3: {
     badge: 'PHỐ NGHỀ',
     headline: 'Phố nghề',
-    lead: 'Qua phần này, bạn hiểu con phố trước khi đi qua nó: nghề kim hoàn, gò đồng, đồ giấy và những người thợ đã làm nên tên phố',
+    lead: 'Có lịch trình rồi, hãy chậm lại một chút. Mỗi con phố bạn đi qua đều mang một câu chuyện riêng, và khi hiểu nó, bước chân của bạn sẽ khác đi.',
     instruction: 'Lật thẻ để đọc chuyện',
   },
   s4: {
     badge: 'DI SẢN',
     headline: 'Di sản trên tuyến',
-    lead: 'Qua phần này, bạn thấy di sản đã đổi thay thế nào qua hơn một thế kỷ, để khi đứng trước nó, bạn biết mình đang nhìn gì',
+    lead: 'Rời phố nghề, hành trình đưa bạn đến với di sản. Dấu thời gian vẫn còn đó, chỉ chờ bạn nhận ra những gì đã đổi thay và những gì còn ở lại.',
     instruction: 'Kéo thanh để so sánh xưa và nay',
   },
   s5: {
     badge: 'ĐÊM PHỐ CỔ',
     headline: 'Khám phá đêm phố cổ',
-    lead: 'Qua phần này, bạn biết nên nghỉ chân ở đâu, ăn gì cho bữa trưa và đón đêm phố cổ bên Hồ Gươm',
+    lead: 'Khi phố lên đèn cũng là lúc dừng chân: một chỗ ngồi nghỉ, một món ngon và một buổi tối thong thả để cảm nhận nhịp sống phố cổ.',
     instruction: 'Bấm xem video phố cổ về đêm',
   },
   s6: {
@@ -44,7 +44,7 @@ export const STORY = {
     headline: 'Passport của bạn',
     lead: 'Đừng chỉ đi qua Hà Nội. Hãy khám phá những câu chuyện đang chờ được giải mã.',
     instruction: 'Xem bảng kết quả và nguồn tư liệu',
-    closing: 'Vậy là bạn đã có một lịch trình trọn ngày, hiểu thêm về phố nghề, di sản và những quán quen của người Hà Nội — tất cả đều miễn phí. Đừng chỉ đi qua Hà Nội, hãy khám phá những câu chuyện đang chờ được giải mã.',
+    closing: 'Một ngày ở phố cổ khép lại. Bạn đã có lịch trình cho riêng mình, hiểu thêm về những con phố, những di sản và hương vị nơi đây — tất cả đều miễn phí. Đừng chỉ đi qua Hà Nội, hãy khám phá những câu chuyện đang chờ được giải mã.',
   },
 } as const;
 
@@ -78,7 +78,7 @@ export const LAYERS = [
 export const MAP_COPY = {
   badge: 'Bản đồ tour mẫu',
   title: 'Bản đồ tour mẫu: 1 ngày giải mã di sản phố cổ',
-  subtitle: 'Không còn đắn đo đi đâu trước: qua phần này, bạn có sẵn 12 điểm dừng từ 08:30 đến 19:30 và biết giờ nào nên ở đâu.',
+  subtitle: 'Chẳng phải đắn đo nữa: bạn hoàn toàn có thể tự mình trải nghiệm và lên lịch trình cho một ngày ý nghĩa ở phố cổ Hà Nội.',
   zoomIn: 'Phóng to',
   zoomOut: 'Thu nhỏ',
   resetView: 'Đặt lại góc nhìn',
@@ -98,7 +98,7 @@ export const TOKENS = [
 export const GAME_COPY = {
   badge: 'Passport giải đố',
   title: 'Dạo bước, nhận con dấu',
-  subtitle: 'Thử dạo một vòng phố pixel: dùng A / D, phím mũi tên hoặc nút điều khiển để nhận ba con dấu Passport.',
+  subtitle: 'Trước khi khép lại một ngày, hãy dạo thêm một vòng phố pixel và nhận ba con dấu Passport bằng A / D, phím mũi tên hoặc nút điều khiển.',
   count: 'Con dấu đã nhận',
   left: 'Trái',
   right: 'Phải',
@@ -110,7 +110,7 @@ export const GAME_COPY = {
 export const MEMORY_COPY = {
   badge: 'Bảng kết quả',
   title: 'Passport Ký hoạ phố nghề',
-  subtitle: 'Những điểm bạn đã xem và con dấu đã nhận, xếp theo lịch trình trong ngày. Chụp màn hình để chia sẻ lên Threads, Instagram, TikTok, Facebook.',
+  subtitle: 'Mọi nơi bạn đã ghé đều được giữ lại ở đây, như một cuốn sổ nhỏ của chuyến đi. Chụp màn hình để chia sẻ lên Threads, Instagram, TikTok, Facebook.',
   progress: 'Hoàn thành',
   reset: 'Đi lại từ đầu',
   confirmReset: 'Chạm lần nữa để đi lại từ đầu',
@@ -127,7 +127,7 @@ export const MEMORY_COPY = {
 export const CTA_COPY = {
   badge: 'Tour Game Hà Nội',
   title: 'Ngoài ra, chúng tôi còn mang đến một trải nghiệm thú vị khác: Tour Game Hà Nội',
-  free: 'Nếu những trải nghiệm miễn phí giúp bạn hiểu phố cổ, Tour Game Hà Nội sẽ đưa bạn bước hẳn vào câu chuyện ấy:',
+  free: 'Và nếu bạn muốn bước hẳn vào câu chuyện ấy, Tour Game Hà Nội đang chờ bạn:',
   game: [
     'Check-in bằng ảnh tại từng trạm phố để mở câu đố',
     'Giải đố văn hoá – lịch sử, nhận gợi ý sang trạm kế tiếp',

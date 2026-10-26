@@ -2,7 +2,7 @@
 // 3B. STANDARDIZED SECTION HEADING COMPONENT
 // ==========================================
 const SectionHeading = ({
-  badgeText,
+  badgeText = '',
   badgeBg = '#C94C3A',
   badgeTextColor = '#FFF1D0',
   title,

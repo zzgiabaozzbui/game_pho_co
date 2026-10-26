@@ -54,11 +54,10 @@ const StreetDeckSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
   return (
     <section id="deck" className="relative z-10 py-16 max-w-7xl mx-auto px-4">
       <SectionHeading
-        badgeText={layerMeta.label.toUpperCase()}
         badgeBg={layerMeta.color}
         badgeTextColor="#FFF1D0"
         title={STORY.s3.headline}
-        subtitle={`${STORY.s3.lead} — ${STORY.s3.instruction}.`}
+        subtitle={STORY.s3.lead}
         align="center"
         isNightMode={isNightMode}
       />
@@ -244,11 +243,10 @@ const EastWestLayerSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
     >
 
       <SectionHeading
-        badgeText={layerMeta.label.toUpperCase()}
         badgeBg={layerMeta.color}
         badgeTextColor="#252B36"
         title={STORY.s4.headline}
-        subtitle={`${STORY.s4.lead} — ${STORY.s4.instruction}.`}
+        subtitle={STORY.s4.lead}
         align="left"
         isNightMode={isNightMode}
       />

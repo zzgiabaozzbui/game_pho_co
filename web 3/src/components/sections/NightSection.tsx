@@ -50,11 +50,11 @@ const FoodMarketSection = () => {
           </div>
 
           <SectionHeading
-            badgeText="ĐÊM PHỐ CỔ · 17:00 → 19:30"
+            badgeText="17:00 → 19:30"
             badgeBg="#F4C95D"
             badgeTextColor="#252B36"
             title={STORY.s5.headline}
-            subtitle={`${STORY.s5.lead}. ${STORY.s5.instruction}.`}
+            subtitle={STORY.s5.lead}
             align="center"
             isNightMode={true}
           />

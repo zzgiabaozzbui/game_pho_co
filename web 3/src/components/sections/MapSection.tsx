@@ -82,7 +82,6 @@ const { isNightMode, collectedLandmarks, toggleLandmark } = useContext(QuestCont
   return (
     <section id="map" className="relative z-10 py-16 max-w-7xl mx-auto px-4">
       <SectionHeading
-        badgeText={MAP_COPY.badge}
         badgeBg="#C94C3A"
         badgeTextColor="#FFF1D0"
         title={MAP_COPY.title}
