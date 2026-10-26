@@ -1,27 +1,131 @@
-import { PALETTE, SITE } from '@/content/tour';
+'use client';
+import { useContext } from 'react';
+import { QuestContext } from '@/lib/quest-store';
+import { useStoryProgress } from '@/lib/story-progress';
+import { DAY_PHASES, PROGRESS_LABEL } from '@/content/story';
+import { SectionRevealController } from './SectionRevealController';
 
-const links = [
-  { href: '#problem', label: 'Vấn đề' },
-  { href: '#solution', label: 'Giải pháp' },
-  { href: '#tour', label: 'Bản đồ' },
-  { href: '#cards', label: 'Địa danh' },
-  { href: '#cta', label: 'Tham gia' },
-];
+const PHASE_SECTIONS = ['hero', 'map', 's4', 's5'] as const;
+const PHASE_THRESHOLDS = [0, 1, 3, 4] as const;
 
-export function Header() {
+const Header = () => {
+  const { isNightMode, setIsNightMode, completionPct } = useContext(QuestContext);
+  const activeSection = useStoryProgress();
+
+  const jumpToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <header className="sticky top-0 z-50 border-b-4" style={{ backgroundColor: PALETTE.paper, color: PALETTE.moss, borderColor: PALETTE.moss }}>
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2">
-        <a href="#hero" className="flex min-h-11 min-w-0 items-center gap-2 font-pixel">
-          <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center border-3 text-2xl shadow-[3px_3px_0px_#273746]" style={{ backgroundColor: PALETTE.gold, borderColor: PALETTE.moss }}>✦</span>
-          <span className="min-w-0"><span className="block text-2xl leading-none">{SITE.name}</span><span className="block text-lg leading-none">{SITE.tagline}</span></span>
+    <header
+      className="fixed top-0 left-0 right-0 z-50 border-b-4 border-[#252B36] transition-colors duration-500"
+      style={{
+        backgroundColor: isNightMode ? '#17213B' : '#FFF1D0',
+        color: isNightMode ? '#FFF1D0' : '#252B36',
+      }}
+    >
+      <SectionRevealController />
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2">
+        <a href="#hero" className="min-h-11 flex items-center gap-2.5 group min-w-0 py-0.5">
+          <div className="w-11 h-11 shrink-0 rounded-xl bg-[#4F8A62] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] flex items-center justify-center text-[#FFF1D0] font-pixel text-[24px] leading-none font-normal group-hover:scale-105 transition-transform">
+            H
+          </div>
+          <div className="min-w-0">
+            <div className="font-pixel text-[20px] sm:text-[24px] md:text-[28px] leading-none tracking-[0.03em] font-normal uppercase truncate">
+              KÝ HOẠ PHỐ NGHỀ
+            </div>
+            <div className="font-pixel text-[14px] sm:text-[16px] opacity-80 leading-none mt-0.5 truncate">
+              Giải mã Hà Thành
+            </div>
+          </div>
         </a>
-        <nav aria-label="Điều hướng" className="flex w-full gap-2 overflow-x-auto pb-1 lg:w-auto">
-          {links.map(({ href, label }) => (
-            <a key={href} href={href} className="inline-flex min-h-11 shrink-0 items-center border-2 px-3 font-pixel text-xl shadow-[2px_2px_0px_#273746] focus-visible:outline-4" style={{ borderColor: PALETTE.moss, backgroundColor: PALETTE.paper }}>{label}</a>
+
+        <nav className="hidden lg:flex items-center gap-2" aria-label="Điều hướng câu chuyện">
+          {[
+            { href: '#map', label: 'S2 · Bản Đồ Tour' },
+            { href: '#deck', label: 'S3 · Phố Nghề' },
+            { href: '#s4', label: 'S4 · Di Sản' },
+            { href: '#s5', label: 'S5 · Ăn & Passport' },
+            { href: '#memories', label: 'S6 · Passport' },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="min-h-11 px-3.5 py-1.5 rounded-full border-2 border-[#252B36] bg-white/95 text-[#252B36] font-pixel text-[19px] leading-none font-normal hover:bg-[#F4C95D] hover:-translate-y-0.5 transition-all shadow-[2px_2px_0px_#252B36] inline-flex items-center"
+            >
+              {item.label}
+            </a>
           ))}
         </nav>
+
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a
+            href="#memories"
+            className="min-h-11 px-3 py-1.5 rounded-full border-2 border-[#252B36] bg-[#F4C95D] text-[#252B36] font-pixel text-[16px] sm:text-[19px] leading-none font-normal shadow-[2px_2px_0px_#252B36] inline-flex items-center gap-1"
+          >
+            <span>★</span>
+            <span>{completionPct}% HÀNH TRÌNH</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setIsNightMode(!isNightMode)}
+            className="min-h-11 px-3 py-1.5 rounded-full border-2 border-[#252B36] font-pixel text-[16px] sm:text-[19px] leading-none font-normal shadow-[2px_2px_0px_#252B36] hover:-translate-y-0.5 active:translate-y-0.5 transition-all inline-flex items-center gap-1 cursor-pointer"
+            style={{
+              backgroundColor: isNightMode ? '#F4C95D' : '#17213B',
+              color: isNightMode ? '#252B36' : '#FFF1D0',
+            }}
+          >
+            <span>{isNightMode ? '☀ NGÀY' : '☾ ĐÊM'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Day-phase story progress bar inside Header */}
+      <div
+        role="navigation"
+        aria-label={PROGRESS_LABEL}
+        className="border-t-2 border-[#252B36] px-2 sm:px-4 py-1 flex items-center justify-center gap-1.5 sm:gap-4 font-pixel text-base sm:text-lg"
+        style={{
+          backgroundColor: isNightMode ? '#212946' : '#F6E4BA',
+          color: isNightMode ? '#FFF1D0' : '#252B36',
+        }}
+      >
+        {DAY_PHASES.map((label, index) => {
+          const isReached = activeSection >= PHASE_THRESHOLDS[index];
+          const isCurrent =
+            index === DAY_PHASES.length - 1
+              ? activeSection >= PHASE_THRESHOLDS[index]
+              : activeSection >= PHASE_THRESHOLDS[index] &&
+                activeSection < PHASE_THRESHOLDS[index + 1];
+          const icons = ['🌅', '☀️', '🌇', '🏮'];
+          return (
+            <button
+              key={label}
+              type="button"
+              onClick={() => jumpToSection(PHASE_SECTIONS[index])}
+              aria-current={isCurrent ? 'step' : undefined}
+              className={`min-h-11 px-3 py-1 rounded-full border transition-all inline-flex items-center gap-1 cursor-pointer ${
+                isCurrent
+                  ? 'border-[#252B36] bg-[#F4C95D] text-[#252B36] font-bold shadow-[2px_2px_0px_#252B36]'
+                  : isReached
+                  ? 'border-[#252B36]/50 font-bold opacity-95'
+                  : 'border-transparent opacity-60 hover:opacity-90'
+              }`}
+            >
+              <span aria-hidden="true" className="text-sm">
+                {icons[index]}
+              </span>
+              <span>{label}</span>
+            </button>
+          );
+        })}
       </div>
     </header>
   );
-}
+};
+
+export { Header };

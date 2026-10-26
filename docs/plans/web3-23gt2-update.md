@@ -84,7 +84,20 @@ Người dùng: "muốn y chang cái cũ chỉ khác chữ và nội dung". Khô
 
 | # | Task | Chủ | Trạng thái | Commit |
 |---|---|---|---|---|
-| R1 | Khôi phục `web 3/src` về 342bb3d, xóa file chỉ có ở bản mới (giữ `public/media`) | Claude | TODO | |
-| R2 | Viết lại `content/*.ts` (story, landmarks, foods, timeline, assets, sources) theo bảng trên | Claude | TODO | |
-| R3 | Chuỗi chữ cứng trong component + hiển thị asset `ready` (ảnh, audio, YouTube) | Codex | TODO | |
-| R4 | Build/lint/typecheck/test, so ảnh với `docs/web3/qa/t11-*`, commit | Claude | TODO | |
+| R1 | Khôi phục `web 3/src` về 342bb3d, xóa file chỉ có ở bản mới (giữ `public/media`) | Claude | DONE | (commit này) |
+| R2 | Viết lại `content/*.ts` (story, landmarks, foods, timeline, assets, sources) theo bảng trên | Claude | DONE | (commit này) |
+| R3 | Chuỗi chữ cứng trong component + hiển thị asset `ready` (ảnh, audio, YouTube) | Codex | DONE | (commit này) |
+| R4 | Build/lint/typecheck/test, so ảnh với `docs/web3/qa/t11-*`, commit | Claude | DONE | (commit này) |
+
+## Đợt 4 — S3 thẻ vật phẩm pixel, đêm phố cổ (yêu cầu người dùng 2026-10-26)
+
+Gốc: web 3 (bản giữ giao diện cũ). Người dùng duyệt mọi phần, chỉ sửa:
+
+| # | Task | Trạng thái | Commit |
+|---|---|---|---|
+| D1 | S3 mặt trước = vật phẩm pixel của phố (`components/pixel/CraftItemSprites.tsx`: bạc/đe, lư hương/mâm đồng, đèn lồng/đèn ông sao) | DONE | (commit này) |
+| D2 | S3 mặt sau = ảnh thật Commons (`commons/kim-ngan.webp`, `hang-dong.webp`, `hang-ma.webp`); `sourceIds` mỗi phố → số [n] trỏ vào danh sách Nguồn đánh số cuối trang | DONE | (commit này) |
+| D3 | S5 đổi "Chiều muộn tới tối" → "Khám phá đêm phố cổ"; video "Sống ở Hàng Buồm" → "Đêm trên phố cổ" (Hanoi Life, `7rt3ZFYw7Qo`) | DONE | (commit này) |
+| D4 | Chuyển sang Framer | TODO — chờ người dùng chọn cách (Code Component / Embed / dựng native) | |
+
+Lệch dữ kiện cần nhóm xác nhận (Wikipedia tiếng Việt đối chiếu): Lưu Xuân Tín là Thượng thư Bộ **Lại** (tài liệu ghi Bộ Binh), làng Châu Khê thuộc **Hải Dương** cũ (tài liệu ghi Hưng Yên); Hàng Đồng: Wikipedia ghi đồ đồng từ **Hè Nôm** (Hưng Yên), Ngũ Xá, không nhắc tên cũ "Hàng Bát Đĩa".

@@ -1,3 +1,5 @@
+import { LANDMARKS_DATA } from '@/content/landmarks';
+
 // ==========================================
 // 3. ULTRA-DETAILED PIXEL ART LANDMARKS
 // ==========================================
@@ -654,7 +656,6 @@ const LandmarkCardSprite = ({ id, isNightMode }) => {
         </svg>
       );
     case 'den_bach_ma':
-    default:
       return (
         <svg viewBox="0 0 96 64" className="h-24 w-auto mx-auto" style={{ imageRendering: 'pixelated', shapeRendering: 'crispEdges' }}>
           <path d="M12 24 h72 v4 h-8 v4 h-56 v-4 h-8 z" fill="#252B36" />
@@ -668,6 +669,17 @@ const LandmarkCardSprite = ({ id, isNightMode }) => {
           <rect x="42" y="38" width="12" height="8" fill="#C94C3A" />
         </svg>
       );
+    default: {
+      const landmark = LANDMARKS_DATA.find((item) => item.id === id);
+      const photo = landmark?.photo;
+      return <div className="h-24 w-24 mx-auto border-2 border-[#252B36] bg-[#FFF1D0] overflow-hidden flex items-center justify-center">
+        {photo && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={photo} alt="" className="h-full w-full object-cover" />
+        )}
+        {!photo && <span className="px-1 text-center font-pixel text-sm text-[#252B36]">{landmark?.viName ?? id}</span>}
+      </div>;
+    }
   }
 };
 

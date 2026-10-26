@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { SITE } from '@/content/tour';
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Ký hoạ phố nghề — Giải mã Hà Thành",
-  description: SITE.message,
+  description: "Lịch trình trải nghiệm di sản thông minh: tour giải đố một ngày qua phố nghề Hà Nội",
 };
 
 export default function RootLayout({

@@ -39,37 +39,6 @@
     transform var(--motion-duration-normal) var(--motion-ease-out);
 }
 
-html { scroll-behavior: smooth; }
-
-/* Walking backpacker & cat (S1) */
-@keyframes heroWalkAcross {
-  0% { transform: translateX(-180px); }
-  100% { transform: translateX(calc(100vw + 180px)); }
-}
-.hero-walker-track { animation: heroWalkAcross 28s linear infinite; }
-@keyframes walkerBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-.walker-bob { animation: walkerBob 0.45s steps(2) infinite; }
-@keyframes stepLegA { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-@keyframes stepLegB { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(0); } }
-.step-leg-a { animation: stepLegA 0.45s steps(2) infinite; }
-.step-leg-b { animation: stepLegB 0.45s steps(2) infinite; }
-@keyframes catTailWag { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(18deg); } }
-.cat-tail-anim { transform-origin: right center; animation: catTailWag 0.35s steps(2) infinite; }
-
-/* S1 dashed route draws in */
-@keyframes routeDraw { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
-.hero-route { animation: routeDraw 6s linear infinite; }
-
-/* S2 chat bubbles pop in one by one */
-@keyframes chatPop { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
-.chat-pop { animation: chatPop 420ms var(--motion-ease-out) both; }
-
-/* S6 reviews marquee: track holds the list twice, slides left→right; pauses on hover/focus */
-@keyframes marqueeLTR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-.marquee-track { animation: marqueeLTR 40s linear infinite; }
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track { animation-play-state: paused; }
-
 /* Respect prefers-reduced-motion: disable all non-essential animations & transitions */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -96,17 +65,7 @@ html { scroll-behavior: smooth; }
   .cat-tail-anim,
   .hero-sun-rise,
   .hero-mist-left,
-  .hero-mist-right,
-  .hero-route,
-  .chat-pop {
+  .hero-mist-right {
     animation: none !important;
   }
-
-  /* Static wrap instead of a moving strip */
-  .marquee-track {
-    animation: none !important;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .marquee-dup { display: none; }
 }
