@@ -41,7 +41,7 @@ export function VideoBlock({
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <span className="inline-block px-3 py-0.5 rounded-full bg-[#C94C3A] text-[#FFF1D0] border-2 border-[#252B36] font-pixel text-base uppercase mb-1">
-            🎬 VIDEO · {assetId}
+            🎬 VIDEO
           </span>
           <h3 className="font-pixel text-2xl sm:text-3xl leading-tight uppercase text-[#F4C95D]">
             {title}

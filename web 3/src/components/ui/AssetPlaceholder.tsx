@@ -55,7 +55,7 @@ export function AssetPlaceholder({
 
       <div className="relative z-10 flex flex-col items-center gap-1.5 max-w-md">
         <span className="px-2.5 py-0.5 rounded-md bg-[#252B36] text-[#F4C95D] font-pixel text-base uppercase tracking-wider">
-          {KIND_BADGE[kind]} · {assetId}
+          {KIND_BADGE[kind]}
         </span>
 
         <p className="font-pixel text-xl sm:text-2xl font-bold leading-snug text-[#C94C3A]">

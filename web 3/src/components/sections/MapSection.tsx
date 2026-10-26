@@ -133,7 +133,7 @@ const { isNightMode, collectedLandmarks, toggleLandmark } = useContext(QuestCont
             onClick={() => { setActiveMoment(moment.id); setActiveLayer(moment.layer); }}
             className={`min-h-11 p-2 rounded-xl border-2 border-[#252B36] font-pixel text-xl focus-visible:outline-4 focus-visible:outline-[#252B36] ${activeMoment === moment.id ? 'ring-2 ring-[#252B36]' : ''}`}
             style={{ backgroundColor: LAYERS.find((layer) => layer.id === moment.layer)?.color }}>
-            {moment.label}{process.env.NODE_ENV === 'development' && !moment.verified && <span className="block text-sm">{MAP_COPY.unverified}</span>}
+            {moment.label}
           </button>
         ))}
       </div>
@@ -239,7 +239,7 @@ toggleLandmark(lm.id, lm.viName);
                     {lm.viName}
                   </span>
                   {isVisited && <span>✓</span>}
-                  {process.env.NODE_ENV === 'development' && !lm.verified && <span className="text-sm">{MAP_COPY.unverified}</span>}
+                  
                 </div>
               </button>
             );

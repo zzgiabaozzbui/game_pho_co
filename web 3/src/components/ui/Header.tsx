@@ -45,11 +45,11 @@ const Header = () => {
 
         <nav className="hidden lg:flex items-center gap-2" aria-label="Điều hướng câu chuyện">
           {[
-            { href: '#map', label: 'S2 · Bản Đồ Tour' },
-            { href: '#deck', label: 'S3 · Phố Nghề' },
-            { href: '#s4', label: 'S4 · Di Sản' },
-            { href: '#s5', label: 'S5 · Ăn & Passport' },
-            { href: '#memories', label: 'S6 · Passport' },
+            { href: '#map', label: 'Bản Đồ Tour' },
+            { href: '#deck', label: 'Phố Nghề' },
+            { href: '#s4', label: 'Di Sản' },
+            { href: '#s5', label: 'Đêm Phố Cổ' },
+            { href: '#memories', label: 'Passport' },
           ].map((item) => (
             <a
               key={item.href}

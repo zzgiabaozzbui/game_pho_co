@@ -6,7 +6,7 @@ const FOODS_DATA = [
     enName: 'Egg Coffee at Giang Cafe',
     category: '11:00 – 11:45 · Nghỉ chân',
     shortDesc: 'Quán cà phê trứng gốc ở 39 Nguyễn Hữu Huân, đi bộ 400 m (5 phút) từ Hàng Đồng. Google Maps 4,4★ (17.238 đánh giá).',
-    cultureNote: 'Trạm nghỉ chân giữa buổi sáng: ngồi xuống, gọi một ly cà phê trứng rồi mới đi tiếp sang bữa trưa ngay bên cạnh.',
+    cultureNote: 'Cà phê trứng do cụ Nguyễn Văn Giảng sáng tạo năm 1946. Trạm nghỉ chân giữa buổi sáng: ngồi xuống, gọi một ly cà phê trứng rồi mới đi tiếp sang bữa trưa ngay bên cạnh.',
   },
   {
     id: 'bun_cha',
@@ -22,7 +22,7 @@ const FOODS_DATA = [
     enName: 'Cafe Dinh',
     category: '17:00 – 18:00 · Báo công & nghỉ chiều',
     shortDesc: '13 Đinh Tiên Hoàng, tầng 2, đi bộ 800 m (10 phút) từ Hàng Mã. Google Maps 4,6★ (4.845 đánh giá).',
-    cultureNote: 'Cả nhóm ngồi lại "báo công" một ngày giải đố, rồi xuống ngay phố đi bộ Hồ Gươm phía dưới.',
+    cultureNote: 'Quán mở năm 1987, do con gái cụ Giảng gây dựng. Cả nhóm ngồi lại "báo công" một ngày giải đố, rồi xuống ngay phố đi bộ Hồ Gươm phía dưới.',
   },
 ];
 

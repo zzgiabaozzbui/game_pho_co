@@ -22,22 +22,6 @@ const FoodMarketSection = () => {
       }}
     >
       <div className="max-w-7xl mx-auto px-4">
-        {/* Layer Transition Band: Layer 2 (East-West) → Layer 3 (Today's Night Street) */}
-        <div className="layer-transition-band mb-8 rounded-2xl border-3 border-[#252B36] bg-[#FFF1D0] p-3.5 sm:p-4 shadow-[4px_4px_0px_#252B36] flex flex-wrap items-center justify-center gap-2 sm:gap-4 font-pixel text-lg sm:text-xl text-[#252B36]">
-          <span className="px-3 py-1 rounded-full border-2 border-[#252B36] bg-[#C94C3A] text-[#FFF1D0] uppercase">
-            Phố nghề
-          </span>
-          <span>+</span>
-          <span className="px-3 py-1 rounded-full border-2 border-[#252B36] bg-[#E5A93C] text-[#252B36] uppercase">
-            Di sản
-          </span>
-          <span aria-hidden="true" className="text-2xl font-bold">
-            ⟶
-          </span>
-          <span className="px-3 py-1 rounded-full border-2 border-[#252B36] bg-[#4F8A62] text-[#FFF1D0] font-bold uppercase">
-            Ăn uống & dạo phố tối
-          </span>
-        </div>
 
         {/* Sunset → Night Atmospheric Header & Glowing Lanterns/Windows Strip */}
         <div className="rounded-3xl bg-[#17213B] text-[#FFF1D0] border-4 border-[#252B36] shadow-[8px_8px_0px_#252B36] p-5 sm:p-6 mb-10 relative overflow-hidden">
@@ -66,7 +50,7 @@ const FoodMarketSection = () => {
           </div>
 
           <SectionHeading
-            badgeText="S5 · CHIỀU MUỘN TỚI TỐI — 17:00 → 19:30"
+            badgeText="ĐÊM PHỐ CỔ · 17:00 → 19:30"
             badgeBg="#F4C95D"
             badgeTextColor="#252B36"
             title={STORY.s5.headline}

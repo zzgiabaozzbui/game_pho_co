@@ -57,11 +57,6 @@ const LandmarkModal = ({ landmark, onClose }) => {
                   {layerObj.label}
                 </span>
               )}
-              {process.env.NODE_ENV === 'development' && !landmark.verified && (
-                <span className="px-2 py-0.5 rounded-md bg-[#252B36] text-[#F4C95D] font-pixel text-sm leading-none">
-                  {MAP_COPY.unverified}
-                </span>
-              )}
             </div>
             <h3 className="font-pixel text-[28px] sm:text-[34px] leading-[1.1] tracking-[0.02em] font-normal uppercase">
               {landmark.viName}

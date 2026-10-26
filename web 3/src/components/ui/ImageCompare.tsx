@@ -6,8 +6,8 @@ import { getAssetById } from './AssetPlaceholder';
 type ImageCompareProps = {
   title: string;
   subtitle?: string;
-  oldAssetId: string;
-  newAssetId: string;
+  oldAssetId?: string;
+  newAssetId?: string;
   oldEraLabel?: string;
   newEraLabel?: string;
   oldCaption?: string;
@@ -23,8 +23,8 @@ export function ImageCompare({
   newAssetId,
   oldEraLabel = 'XƯA',
   newEraLabel = 'NAY',
-  oldCaption = 'chờ ảnh tư liệu (public domain / CC)',
-  newCaption = 'chờ ảnh nhóm tự chụp cùng góc máy',
+  oldCaption = '',
+  newCaption = '',
   renderOldGraphic,
   renderNewGraphic,
 }: ImageCompareProps) {
@@ -33,10 +33,8 @@ export function ImageCompare({
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const oldAsset = getAssetById(oldAssetId);
-  const newAsset = getAssetById(newAssetId);
-  const oldShortId = oldAssetId.replace(/^IMG_/, '');
-  const newShortId = newAssetId.replace(/^IMG_/, '');
+  const oldAsset = oldAssetId ? getAssetById(oldAssetId) : undefined;
+  const newAsset = newAssetId ? getAssetById(newAssetId) : undefined;
 
   const updateFromClientX = (clientX: number) => {
     const el = containerRef.current;
@@ -49,7 +47,6 @@ export function ImageCompare({
 
   const renderSlot = (
     asset: typeof oldAsset,
-    shortId: string,
     eraLabel: string,
     caption: string,
     isOld: boolean,
@@ -87,9 +84,6 @@ export function ImageCompare({
           >
             {eraLabel}
           </span>
-          <span className="px-2 py-0.5 rounded-md bg-white/90 border border-[#252B36] font-pixel text-xs sm:text-sm">
-            {asset?.id ?? shortId}
-          </span>
         </div>
 
         {/* Center visual or real image */}
@@ -105,8 +99,8 @@ export function ImageCompare({
             <>
               {customGraphic && (
                 <div
-                  className={`mb-1 ${
-                    isOld ? 'sepia contrast-125 opacity-85' : ''
+                  className={`w-full max-w-md mb-1 ${
+                    isOld ? 'sepia contrast-110' : ''
                   }`}
                 >
                   {customGraphic()}
@@ -126,9 +120,7 @@ export function ImageCompare({
             (asset?.credit || asset?.license) && <div className="px-2.5 py-1 rounded-xl bg-white/95 border-2 border-dashed border-[#252B36] max-w-[46%]">
               <p className="font-pixel text-xs leading-tight">{[asset.credit, asset.license].filter(Boolean).join(' · ')}</p>
             </div>
-          ) : <div className="px-2.5 py-1 rounded-xl bg-white/95 border-2 border-dashed border-[#252B36] max-w-[46%]">
-            <p className="font-pixel text-sm sm:text-base font-bold text-[#C94C3A] leading-tight">ẢNH {shortId} — {caption}</p>
-          </div>}
+          ) : null}
         </div>
       </div>
     );
@@ -154,7 +146,7 @@ export function ImageCompare({
           onClick={() => setStackFallback((prev) => !prev)}
           className="min-h-11 px-3.5 py-1.5 rounded-xl bg-[#FFF1D0] text-[#252B36] border-2 border-[#252B36] shadow-[2px_2px_0px_#252B36] hover:bg-[#F4C95D] font-pixel text-base sm:text-lg leading-none uppercase cursor-pointer"
         >
-          {stackFallback ? '⇄ CHẾ ĐỘ KÉO SO SÁNH' : '⇅ XẾP DỌC 2 ẢNH'}
+          {stackFallback ? '⇄ CHẾ ĐỘ KÉO SO SÁNH' : '⇅ XẾP DỌC XƯA / NAY'}
         </button>
       </div>
 
@@ -164,7 +156,6 @@ export function ImageCompare({
           <div className="h-64 rounded-2xl border-3 border-[#252B36] overflow-hidden">
             {renderSlot(
               oldAsset,
-              oldShortId,
               oldEraLabel,
               oldCaption,
               true,
@@ -174,7 +165,6 @@ export function ImageCompare({
           <div className="h-64 rounded-2xl border-3 border-[#252B36] overflow-hidden">
             {renderSlot(
               newAsset,
-              newShortId,
               newEraLabel,
               newCaption,
               false,
@@ -202,11 +192,10 @@ export function ImageCompare({
             style={{ touchAction: 'pan-y' }}
           >
             {/* Base layer: NEW (right side / full width underneath) */}
-            <div className="absolute inset-0">
+            <div className="absolute inset-0 isolate">
               {renderSlot(
                 newAsset,
-                newShortId,
-                newEraLabel,
+              newEraLabel,
                 newCaption,
                 false,
                 renderNewGraphic
@@ -220,7 +209,6 @@ export function ImageCompare({
             >
               {renderSlot(
                 oldAsset,
-                oldShortId,
                 oldEraLabel,
                 oldCaption,
                 true,
@@ -239,6 +227,13 @@ export function ImageCompare({
               </div>
             </div>
           </div>
+
+          {(oldCaption || newCaption) && (
+            <div className="mt-3 grid grid-cols-2 gap-2 font-pixel text-base sm:text-lg leading-snug">
+              <p><span className="font-bold">{oldEraLabel}:</span> {oldCaption}</p>
+              <p className="text-right"><span className="font-bold">{newEraLabel}:</span> {newCaption}</p>
+            </div>
+          )}
 
           {/* Accessible Keyboard + Touch Range Control & Quick Presets */}
           <div className="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">

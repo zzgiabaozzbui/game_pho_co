@@ -101,3 +101,13 @@ Gốc: web 3 (bản giữ giao diện cũ). Người dùng duyệt mọi phần,
 | D4 | Chuyển sang Framer | TODO — chờ người dùng chọn cách (Code Component / Embed / dựng native) | |
 
 Lệch dữ kiện cần nhóm xác nhận (Wikipedia tiếng Việt đối chiếu): Lưu Xuân Tín là Thượng thư Bộ **Lại** (tài liệu ghi Bộ Binh), làng Châu Khê thuộc **Hải Dương** cũ (tài liệu ghi Hưng Yên); Hàng Đồng: Wikipedia ghi đồ đồng từ **Hè Nôm** (Hưng Yên), Ngũ Xá, không nhắc tên cũ "Hàng Bát Đĩa".
+
+## Đợt 5 — Dọn chữ thừa, S4 pixel xưa ↔ nay, sửa dữ kiện theo nguồn chính thống (2026-10-26)
+
+| # | Task | Trạng thái | Commit |
+|---|---|---|---|
+| E1 | Bỏ dải chữ chuyển đoạn (S4, S5), nhãn kỹ thuật (mã ảnh/video, "Đang kiểm chứng"), tiền tố S1–S6 ở badge/menu/nguồn | DONE | (commit này) |
+| E2 | S4: `components/pixel/EraScenes.tsx` — Hàng Bạc cuối TK XIX ↔ nay, Tháp Rùa 1890–1896 (tượng "bà đầm xòe") ↔ nay; `ERA_COPY` trong `story.ts`; bỏ ảnh IMG_S4_* | DONE | (commit này) |
+| E3 | Sửa dữ kiện 12 điểm theo báo/cổng chính thống (Lưu Xuân Tín Bộ Lại, Châu Khê Hải Dương, Hàng Đồng Đại Bái/Cầu Nôm, Hoàng thành 2010, Ô Quan Chưởng 1817…); `sourceIds` → "Nguồn: [n]" trên thẻ; 17 nguồn mới trong `sources.ts`; `verified: true` | DONE | (commit này) |
+
+Chưa xác minh được (giữ nguyên hoặc đã bỏ): Google Maps điểm/khoảng cách (dữ liệu nhóm chụp 10/2026); "tiến sĩ giấy, mặt nạ bồi" (đã bỏ); "Hàng Bát Đĩa" (đã bỏ). Bưu ảnh Dieulefils 1903 trên Commons ghi là phố Lý Thường Kiệt nên không dùng.

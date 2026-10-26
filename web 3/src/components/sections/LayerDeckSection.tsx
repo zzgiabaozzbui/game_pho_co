@@ -3,15 +3,20 @@
 import { useContext, useState } from 'react';
 import { QuestContext } from '@/lib/quest-store';
 import { LANDMARKS_DATA } from '@/content/landmarks';
-import { LAYERS, MAP_COPY, STORY } from '@/content/story';
+import { ERA_COPY, LAYERS, STORY } from '@/content/story';
 import { filterLandmarksByLayer } from '@/lib/layers';
-import {
-  LandmarkCardSprite,
-  PixelNhaThoLon,
-  PixelTrangTienPlaza,
-} from '@/components/pixel/LandmarkSprites';
+import { LandmarkCardSprite } from '@/components/pixel/LandmarkSprites';
+import { HangBacNay, HangBacXua, ThapRuaNay, ThapRuaXua } from '@/components/pixel/EraScenes';
 import { CraftItemSprite } from '@/components/pixel/CraftItemSprites';
 import { SOURCES } from '@/content/sources';
+
+// "Nguồn: [n]" trỏ vào danh sách Nguồn tư liệu đánh số ở cuối trang.
+const SourceRefs = ({ ids, className }: { ids: readonly string[]; className?: string }) =>
+  ids.length ? (
+    <p className={className}>
+      Nguồn: {ids.map((sid) => `[${SOURCES.findIndex((src) => src.id === sid) + 1}]`).join(' ')}
+    </p>
+  ) : null;
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { AssetPlaceholder, getAssetById } from '@/components/ui/AssetPlaceholder';
 import { ImageCompare } from '@/components/ui/ImageCompare';
@@ -49,7 +54,7 @@ const StreetDeckSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
   return (
     <section id="deck" className="relative z-10 py-16 max-w-7xl mx-auto px-4">
       <SectionHeading
-        badgeText={`S3 · ${layerMeta.label.toUpperCase()}`}
+        badgeText={layerMeta.label.toUpperCase()}
         badgeBg={layerMeta.color}
         badgeTextColor="#FFF1D0"
         title={STORY.s3.headline}
@@ -68,7 +73,7 @@ const StreetDeckSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
             3 PHỐ NGHỀ TRÊN TUYẾN
           </span>
           <span className="font-pixel text-xl sm:text-2xl">
-            {STORY.s3.instruction} (mặt trước: vật phẩm của phố · mặt sau: ảnh thật & câu chuyện)
+            {STORY.s3.instruction}
           </span>
         </div>
 
@@ -106,11 +111,6 @@ const StreetDeckSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
                   >
                     {lm.code}
                   </span>
-                  {process.env.NODE_ENV === 'development' && !lm.verified && (
-                    <span className="px-2 py-0.5 rounded bg-[#252B36] text-[#F4C95D] font-pixel text-sm leading-none">
-                      {MAP_COPY.unverified}
-                    </span>
-                  )}
                 </div>
 
                 <span
@@ -180,12 +180,7 @@ const StreetDeckSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
 
                   <div className="p-3.5 rounded-2xl bg-[#FFF1D0] border-2 border-[#252B36] font-pixel text-xl leading-snug text-[#252B36]">
                     {lm.history}
-                    {lm.sourceIds.length > 0 && (
-                      <p className="mt-2 text-base opacity-80">
-                        Nguồn tham khảo (mục Nguồn tư liệu cuối trang):{' '}
-                        {lm.sourceIds.map((sid) => `[${SOURCES.findIndex((src) => src.id === sid) + 1}]`).join(' ')}
-                      </p>
-                    )}
+                    <SourceRefs ids={lm.sourceIds} className="mt-2 text-base opacity-80" />
                   </div>
                 </div>
               )}
@@ -247,24 +242,9 @@ const EastWestLayerSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
       id="s4"
       className="relative z-10 py-16 max-w-7xl mx-auto px-4 border-t-4 border-dashed border-[#252B36]/30"
     >
-      {/* Layer Transition Band: Ancient Thang Long (Layer 1) → East-West Crossroads (Layer 2) */}
-      <div className="layer-transition-band mb-10 rounded-2xl border-3 border-[#252B36] bg-[#FFFDF7] p-3.5 sm:p-4 shadow-[4px_4px_0px_#252B36] flex flex-wrap items-center justify-center gap-2 sm:gap-4 font-pixel text-lg sm:text-xl text-[#252B36]">
-        <span className="px-3 py-1 rounded-full border-2 border-[#252B36] bg-[#C94C3A] text-[#FFF1D0] uppercase">
-          Phố nghề
-        </span>
-        <span aria-hidden="true" className="text-2xl font-bold">
-          ⟶
-        </span>
-        <span className="px-3 py-1 rounded-full border-2 border-[#252B36] bg-[#E5A93C] text-[#252B36] font-bold uppercase">
-          Di sản
-        </span>
-        <span className="opacity-80">
-          (Cùng một góc phố: ảnh thật và nét ký hoạ của nhóm)
-        </span>
-      </div>
 
       <SectionHeading
-        badgeText={`S4 · ${layerMeta.label.toUpperCase()}`}
+        badgeText={layerMeta.label.toUpperCase()}
         badgeBg={layerMeta.color}
         badgeTextColor="#252B36"
         title={STORY.s4.headline}
@@ -273,45 +253,35 @@ const EastWestLayerSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
         isNightMode={isNightMode}
       />
 
-      {/* Part 1: 2 Side-by-Side Past vs Present ImageCompare Sliders */}
+      {/* Part 1: kiến trúc pixel xưa ↔ nay */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+        <div>
         <ImageCompare
           title="Phố Hàng Bạc"
-          subtitle="Ảnh thực tế và bản ký hoạ của nhóm 23GT2"
-          oldAssetId="IMG_S4_01_old"
-          newAssetId="IMG_S4_01_new"
-          oldEraLabel="ẢNH THẬT"
-          newEraLabel="KÝ HOẠ"
-          renderOldGraphic={() => (
-            <div className="w-28">
-              <PixelNhaThoLon isNightMode={false} />
-            </div>
-          )}
-          renderNewGraphic={() => (
-            <div className="w-28">
-              <PixelNhaThoLon isNightMode={isNightMode} />
-            </div>
-          )}
+          subtitle={ERA_COPY.hangBac.subtitle}
+          oldEraLabel={ERA_COPY.hangBac.oldLabel}
+          newEraLabel="NAY"
+          oldCaption={ERA_COPY.hangBac.oldCaption}
+          newCaption={ERA_COPY.hangBac.newCaption}
+          renderOldGraphic={() => <HangBacXua />}
+          renderNewGraphic={() => <HangBacNay />}
         />
+        <SourceRefs ids={ERA_COPY.hangBac.sourceIds} className="mt-2 font-pixel text-base opacity-80" />
+        </div>
 
+        <div>
         <ImageCompare
           title="Tháp Rùa – Hồ Gươm"
-          subtitle="Ảnh thực tế và bản ký hoạ của nhóm 23GT2"
-          oldAssetId="IMG_S4_02_old"
-          newAssetId="IMG_S4_02_new"
-          oldEraLabel="ẢNH THẬT"
-          newEraLabel="KÝ HOẠ"
-          renderOldGraphic={() => (
-            <div className="w-28">
-              <PixelTrangTienPlaza isNightMode={false} />
-            </div>
-          )}
-          renderNewGraphic={() => (
-            <div className="w-28">
-              <PixelTrangTienPlaza isNightMode={isNightMode} />
-            </div>
-          )}
+          subtitle={ERA_COPY.thapRua.subtitle}
+          oldEraLabel={ERA_COPY.thapRua.oldLabel}
+          newEraLabel="NAY"
+          oldCaption={ERA_COPY.thapRua.oldCaption}
+          newCaption={ERA_COPY.thapRua.newCaption}
+          renderOldGraphic={() => <ThapRuaXua />}
+          renderNewGraphic={() => <ThapRuaNay isNightMode={isNightMode} />}
         />
+        <SourceRefs ids={ERA_COPY.thapRua.sourceIds} className="mt-2 font-pixel text-base opacity-80" />
+        </div>
       </div>
 
       {/* Part 2: Editorial Dossier Layout for the 5 East-West Landmarks (Distinct layout from S3) */}
@@ -322,15 +292,9 @@ const EastWestLayerSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
               5 ĐIỂM DI SẢN TRÊN TUYẾN
             </h3>
             <p className="font-pixel text-lg opacity-80">
-              Chạm vào từng điểm để mở thẻ và đóng dấu vào Passport
+              Chạm từng điểm để mở thẻ
             </p>
           </div>
-          <span
-            className="px-3.5 py-1 rounded-full border-2 border-[#252B36] font-pixel text-lg uppercase text-[#252B36]"
-            style={{ backgroundColor: layerMeta.color }}
-          >
-            Di sản · 5 điểm
-          </span>
         </div>
 
         <div className="space-y-4">
@@ -372,11 +336,6 @@ const EastWestLayerSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
                         <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#252B36] font-pixel text-base leading-none">
                           {lm.culturalTag} · {lm.areaTag}
                         </span>
-                        {process.env.NODE_ENV === 'development' && !lm.verified && (
-                          <span className="px-2 py-0.5 rounded bg-[#252B36] text-[#F4C95D] font-pixel text-sm leading-none">
-                            {MAP_COPY.unverified}
-                          </span>
-                        )}
                       </div>
                       <p className="font-pixel text-lg opacity-85 truncate mt-0.5">
                         {lm.shortDesc}
@@ -408,9 +367,10 @@ const EastWestLayerSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
                     </div>
 
                     <div className="md:col-span-2 flex flex-col justify-between gap-3">
-                      <p className="font-pixel text-xl leading-snug">
+                      <div className="font-pixel text-xl leading-snug">
                         {lm.history}
-                      </p>
+                        <SourceRefs ids={lm.sourceIds} className="mt-1 text-base opacity-80" />
+                      </div>
 
                       <div className="flex flex-wrap items-center gap-2.5">
                         <button

@@ -1,4 +1,4 @@
-// Chữ theo kịch bản "Ký hoạ phố nghề – Giải mã Hà Thành" (tài liệu 23GT2), đặt vào bố cục S1–S6 của bản cũ.
+// Chữ theo kịch bản "Ký hoạ phố nghề – Giải mã Hà Thành" (tài liệu 23GT2), đặt vào bố cục 6 đoạn của bản cũ.
 export const STORY = {
   s1: {
     badge: '✦ KÝ HOẠ PHỐ NGHỀ · GIẢI MÃ HÀ THÀNH',
@@ -15,35 +15,53 @@ export const STORY = {
     ],
   },
   s2: {
-    badge: 'S2 · BẢN ĐỒ TOUR MẪU',
+    badge: 'BẢN ĐỒ TOUR MẪU',
     headline: 'Bản đồ tour mẫu: 1 ngày giải mã di sản phố cổ',
     lead: 'Phố nghề · Di sản · Ăn uống & dạo phố',
     instruction: 'Chạm một nhóm để xem các điểm dừng trên bản đồ',
   },
   s3: {
-    badge: 'S3 · PHỐ NGHỀ',
+    badge: 'PHỐ NGHỀ',
     headline: 'Phố nghề',
     lead: 'Ba con phố nghề trên tuyến: kim hoàn, đúc đồng, đồ giấy',
     instruction: 'Lật thẻ để đọc chuyện',
   },
   s4: {
-    badge: 'S4 · DI SẢN',
+    badge: 'DI SẢN',
     headline: 'Di sản trên tuyến',
-    lead: 'Cùng một góc phố: ảnh thật và nét ký hoạ',
-    instruction: 'Kéo thanh so sánh ảnh thật và ký hoạ',
+    lead: 'Kiến trúc phố cổ hơn một thế kỷ trước và hôm nay',
+    instruction: 'Kéo thanh để so sánh xưa và nay',
   },
   s5: {
-    badge: 'S5 · ĂN NGON & PASSPORT',
+    badge: 'ĐÊM PHỐ CỔ',
     headline: 'Khám phá đêm phố cổ',
-    lead: 'Cà phê, bún chả, phố đi bộ Hồ Gươm — và ba con dấu Passport giải đố',
-    instruction: 'Dạo phố và nhận ba con dấu',
+    lead: 'Phố cổ lên đèn: cà phê, bún chả và phố đi bộ Hồ Gươm',
+    instruction: 'Bấm xem video và dạo phố nhận con dấu',
   },
   s6: {
-    badge: 'S6 · PASSPORT',
+    badge: 'PASSPORT',
     headline: 'Passport của bạn',
     lead: 'Đừng chỉ đi qua Hà Nội. Hãy khám phá những câu chuyện đang chờ được giải mã.',
     instruction: 'Xem bảng kết quả và nguồn tư liệu',
     closing: 'Đừng chỉ đi qua Hà Nội. Hãy khám phá những câu chuyện đang chờ được giải mã.',
+  },
+} as const;
+
+// S4: hai cặp kiến trúc pixel xưa ↔ nay (dữ kiện + nguồn xem sources.ts).
+export const ERA_COPY = {
+  hangBac: {
+    subtitle: 'Phố đổi bạc "Rue des Changeurs" thời Pháp và hôm nay',
+    oldLabel: 'CUỐI THẾ KỶ XIX',
+    oldCaption: 'Nhà ống mặt tiền hẹp, mái ngói nghiêng ra phố',
+    newCaption: 'Nhà cổ mái ngói xen nhà mới xây, cửa hàng vàng bạc san sát',
+    sourceIds: ['nd_hang_bac', 'zn_hang_bac'],
+  },
+  thapRua: {
+    subtitle: 'Tháp xây khoảng năm 1886 trên gò giữa Hồ Gươm',
+    oldLabel: '1890–1896',
+    oldCaption: 'Tượng "bà đầm xòe" đặt trên đỉnh tháp',
+    newCaption: 'Tượng được dời đi từ năm 1896, đỉnh tháp để trống',
+    sourceIds: ['nd_thap_rua', 'vne_thap_rua'],
   },
 } as const;
 
@@ -59,7 +77,7 @@ export const LAYERS = [
 export const MAP_COPY = {
   badge: 'Bản đồ tour mẫu',
   title: 'Bản đồ tour mẫu: 1 ngày giải mã di sản phố cổ',
-  subtitle: '12 điểm dừng từ 08:30 đến 19:30. Chạm một nhóm để xem các điểm; kéo bản đồ bằng một ngón, chụm hai ngón hoặc dùng nút để thu phóng.',
+  subtitle: '12 điểm dừng từ 08:30 đến 19:30.',
   zoomIn: 'Phóng to',
   zoomOut: 'Thu nhỏ',
   resetView: 'Đặt lại góc nhìn',
@@ -69,7 +87,7 @@ export const MAP_COPY = {
   unverified: 'Đang kiểm chứng',
 } as const;
 
-// Ba "kỷ vật" của minigame giờ là ba con dấu Passport giải đố (Concept S4 của tài liệu).
+// Ba "kỷ vật" của minigame giờ là ba con dấu Passport giải đố (concept Passport của tài liệu).
 export const TOKENS = [
   { id: 'token_pho_co', layer: 'co', x: 22, title: 'Con dấu Phố nghề', shortLabel: 'Phố nghề', fact: 'Hàng Bạc, Hàng Đồng, Hàng Mã: ba nghề kim hoàn, đúc đồng, đồ giấy.' },
   { id: 'token_xich_lo', layer: 'a_au', x: 52, title: 'Con dấu Di sản', shortLabel: 'Di sản', fact: 'Từ Hoàng Thành tới cửa ô duy nhất còn lại của Thăng Long.' },
