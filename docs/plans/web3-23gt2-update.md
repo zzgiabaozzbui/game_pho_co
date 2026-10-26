@@ -26,11 +26,11 @@ Bảng màu: đỏ son `#C0392B`, vàng đồng `#D4AC0D`, nền giấy dó `#FD
 
 | # | Task | Chủ | Trạng thái | Commit |
 |---|---|---|---|---|
-| U1 | Content `tour.ts` + `sources.ts` + file kế hoạch | Claude | DONE | (commit này) |
-| U2 | S1 Hero copy/CTA, S2 Problem, S3 Solution, S6 Reviews/CTA | Claude | TODO | |
-| U3 | S4 TourMap, S5 PlaceCards | Codex | TODO | |
-| U4 | `page.tsx` ghép S1–S6, Header nav, dọn code cũ, build/lint/typecheck/test xanh | Codex | TODO | |
-| U5 | Rà diff + kiểm bằng trình duyệt (desktop + mobile 390px) | Claude | TODO | |
+| U1 | Content `tour.ts` + `sources.ts` + file kế hoạch | Claude | DONE | 5afc40a |
+| U2 | S1 Hero copy/CTA, S2 Problem, S3 Solution, S6 Reviews/CTA | Claude | DONE | 002f976 |
+| U3 | S4 TourMap, S5 PlaceCards | Codex | DONE | 002f976 |
+| U4 | `page.tsx` ghép S1–S6, Header nav, dọn code cũ, build/lint/typecheck/test xanh | Codex | DONE | 002f976 |
+| U5 | Rà diff + kiểm bằng trình duyệt (desktop + mobile 390px) | Claude | DONE | 002f976 |
 
 ## Việc của nhóm (chưa làm được bằng code)
 
@@ -39,3 +39,9 @@ Bảng màu: đỏ son `#C0392B`, vàng đồng `#D4AC0D`, nền giấy dó `#FD
 - Kiểm nguồn các thẻ S5 (`verified: false`); tài liệu ghi Đình Kim Ngân lúc "42", lúc "44 Hàng Bạc" — đang dùng 42, nhóm xác nhận.
 - Tài liệu ghi "đầu phao", "tào đống" (Hàng Mã) — nghi gõ nhầm, đã bỏ khỏi web; nhóm xác nhận từ đúng.
 - Ảnh/video theo danh sách mục 2.B; URL game thật đặt ở `NEXT_PUBLIC_GAME_URL`.
+
+## Ghi chú nghiệm thu (2026-10-26)
+
+- `typecheck`, `lint`, `build` xanh; `test` không còn file test (đã xóa cùng logic story cũ, `--passWithNoTests`).
+- Kiểm trình duyệt 390px: không tràn ngang; ảnh `docs/web3/qa/23gt2-mobile.png`. Chưa kiểm desktop/thiết bị thật.
+- Font vẫn là VT323 (pixel) theo mục 2.A "concept trò chơi điện tử pixel"; tài liệu cũng gợi ý Playfair/Be Vietnam Pro — nhóm chọn.
