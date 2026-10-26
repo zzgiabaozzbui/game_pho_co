@@ -45,3 +45,16 @@ Bảng màu: đỏ son `#C0392B`, vàng đồng `#D4AC0D`, nền giấy dó `#FD
 - `typecheck`, `lint`, `build` xanh; `test` không còn file test (đã xóa cùng logic story cũ, `--passWithNoTests`).
 - Kiểm trình duyệt 390px: không tràn ngang; ảnh `docs/web3/qa/23gt2-mobile.png`. Chưa kiểm desktop/thiết bị thật.
 - Font vẫn là VT323 (pixel) theo mục 2.A "concept trò chơi điện tử pixel"; tài liệu cũng gợi ý Playfair/Be Vietnam Pro — nhóm chọn.
+
+## Đợt 2 — Media (ảnh, video, âm thanh) — bắt đầu 2026-10-26
+
+Nguồn nhóm: 4 ảnh nhúng trong file Word (2 ảnh "mô phỏng trải nghiệm" AI Dreamina, bản đồ 36 phố phường của swift247.vn, bản đồ toidi.vn — không dùng), Drive "TƯ LIỆU" (16 tranh minh họa nhóm tự vẽ, ảnh tư liệu kèm nguồn, 8 ảnh chụp điểm Google Maps), 6 link YouTube (mục 2.B).
+Bên ngoài: âm thanh phố cổ Radio Aporee (archive.org, Public Domain Mark), tiếng gò rèn Wikimedia Commons (CC BY-SA 4.0); ảnh các điểm còn thiếu lấy từ Wikimedia Commons (giấy phép CC ghi trong `media.ts`).
+Manifest: `web 3/src/content/media.ts`; file: `web 3/public/media/**` (WebP ≤ 300 KB, MP3).
+
+| # | Task | Chủ | Trạng thái | Commit |
+|---|---|---|---|---|
+| M1 | Schema `media.ts` + điểm Google vào `tour.ts` + mục kế hoạch này | Claude | DONE | (commit này) |
+| M2 | Tải/tối ưu ảnh nhóm + Commons, âm thanh; điền `IMAGES`/`AUDIO`/`STOP_MEDIA`/`CARD_MEDIA` | Claude | TODO | |
+| M3 | Component `MediaImage`, `YouTubeEmbed` (facade, bấm mới tải iframe), `AudioButton`; gắn vào S1, S3, S4, S5; nguồn media trong `SourcesPanel` | Codex | TODO | |
+| M4 | Build/lint/typecheck, kiểm trình duyệt mobile + desktop, cập nhật file này | Claude | TODO | |
