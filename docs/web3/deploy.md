@@ -9,6 +9,8 @@
 3. Trong phần cấu hình dự án, đặt **Root Directory** là `web 3` (chọn thư mục trong giao diện, giữ nguyên dấu cách); **Framework Preset** là **Next.js**. Giữ các lệnh build/install mặc định của Next.js và không chọn `web/` hay root repo.
 4. Chọn **Deploy**. Đợi Vercel báo build thành công, mở URL do Vercel cấp. Ghi URL vào bộ hồ sơ nộp và chuyển các lỗi build nếu có sang `docs/web3/qa/issues.md`.
 
+**Lưu ý Root Directory:** tên thư mục `web 3` có dấu cách. Nếu Vercel báo lỗi khi chọn hoặc xử lý Root Directory, nhóm có thể đổi tên thư mục thành `web3` và cập nhật đường dẫn cấu hình liên quan, hoặc deploy bằng Vercel CLI từ bên trong thư mục `web 3`. Sau đó vẫn cần mở URL và kiểm lại bản đã triển khai.
+
 `next.config.mjs` chỉ tạo output `standalone` khi `WEB3_DOCKER_STANDALONE=1` trong Docker build. Vercel dùng output Next.js mặc định. Không cần `vercel.json`; Root Directory được đặt trong dashboard.
 
 ## Docker local (phương án dự phòng)

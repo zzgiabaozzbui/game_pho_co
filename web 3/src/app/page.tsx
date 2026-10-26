@@ -50,14 +50,6 @@ className="min-h-screen font-pixel transition-colors duration-700 relative overf
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            @import url('https://fonts.googleapis.com/css2?family=VT323&subset=vietnamese&display=swap');
-            .font-pixel,
-            .font-pixel-title {
-              font-family: 'VT323', monospace !important;
-              font-variant-ligatures: none;
-              -webkit-font-smoothing: none;
-              text-rendering: geometricPrecision;
-            }
             html {
               scroll-behavior: smooth;
             }

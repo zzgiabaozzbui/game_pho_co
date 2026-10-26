@@ -122,9 +122,9 @@ Trạng thái: `TODO` / `DOING` / `DONE`. Task cùng giai đoạn mà khác ch�
 | T10 | **Motion system:** token thời lượng/easing trong `src/styles`; reveal khi vào viewport cho mọi section; chuyển cảnh giữa các lớp; `prefers-reduced-motion` tắt mọi chuyển động không thiết yếu; kiểm không còn hiệu ứng lặp vô ích | Antigravity | T7, T8, T9 | DONE | 43f95dd |
 | T11 | **QA trình duyệt:** chạy 360×800, 390×844, 768×1024, 1440×900; chụp màn hình mỗi section vào `docs/web3/qa/`; Lighthouse mobile; lập danh sách lỗi P0/P1/P2 vào `docs/web3/qa/issues.md` (P0 của Codex ghi tên file) | Antigravity | T5, T6, T10 | DONE | 66a8bd1 |
 | T12 | **Sửa P0/P1** theo `issues.md`, mỗi agent sửa file của mình; chạy lại build/typecheck/lint/test | Cả hai | T11 | DONE | 1d6b1e3, 6862eb8 |
-| T13 | **Deploy:** cấu hình build sạch cho Vercel (hoặc `output: 'standalone'` + Dockerfile nếu người dùng chọn Docker); viết `docs/web3/deploy.md` gồm các bước người dùng tự bấm. **Không tự đăng nhập hay publish thay người dùng** | Codex | T12 | DONE (nháp, cập nhật sau T12) | 166e7be |
+| T13 | **Deploy:** cấu hình build sạch cho Vercel (hoặc `output: 'standalone'` + Dockerfile nếu người dùng chọn Docker); viết `docs/web3/deploy.md` gồm các bước người dùng tự bấm. **Không tự đăng nhập hay publish thay người dùng** | Codex | T12 | DONE | 166e7be; cập nhật cuối chưa commit |
 | T14 | **Bộ thuyết trình** `docs/web3/presentation/`: kịch bản 7–10 phút (mục 6.1), đường demo từng bước, ảnh chụp từng section, bảng "yêu cầu T04 → bằng chứng trong web", câu hỏi thầy có thể hỏi kèm câu trả lời, phương án dự phòng (video offline, ảnh chụp) | Codex | T12 | DONE | 6862eb8 |
-| T15 | Cập nhật `docs/T04-P02-P03-web2.md` → `docs/web3/P02-P03.md` khớp bản cuối (spec phải theo code); điền P07 checklist | Codex | T12 | DONE (nháp, cập nhật sau T12) | 166e7be |
+| T15 | Cập nhật `docs/T04-P02-P03-web2.md` → `docs/web3/P02-P03.md` khớp bản cuối (spec phải theo code); điền P07 checklist | Codex | T12 | DONE | 166e7be; cập nhật cuối chưa commit |
 | H1 | Nhóm quay/chụp/thu toàn bộ asset mục 4, đặt đúng tên vào `public/assets/sX/`, đổi status trong `assets.ts` | Người dùng | T3 | TODO | |
 | H2 | Tìm nguồn cho từng dữ kiện mục 5 → điền `sources.ts` + phiếu P05, đặt `verified: true` | Người dùng | T3 | TODO | |
 | H3 | Quyết định: giữ Lăng Bác làm mốc 1945/1975 ở S2 hay bỏ khỏi tuyến | Người dùng | — | TODO | |
@@ -169,8 +169,17 @@ _(Ghi theo dạng: ngày · agent · task · vấn đề · cần ai quyết đ�
 - 2026-10-25 · Antigravity · T10 · Thiết lập motion system tại `src/styles/motion.ts` và `src/styles/motion.css` (imported trong `globals.css`); thêm `SectionRevealController` kích hoạt reveal khi các section S1–S6 vào viewport; thêm dải chuyển lớp (`layer-transition-band`) giữa Lớp 1 → Lớp 2 → Lớp 3; hỗ trợ `prefers-reduced-motion` tắt toàn bộ hiệu ứng lặp và ẩn hạt sen nền (`LotusBackground`). `typecheck`, `lint`, `test`, `build` đều xanh.
 - 2026-10-26 · Antigravity · T11 · Đã chạy QA trình duyệt trên bản production build (`npm run build && npm run start` cổng 3003) ở 4 kích thước `360×800`, `390×844`, `768×1024`, `1440×900`; lưu đủ 24 ảnh chụp `docs/web3/qa/t11-<width>-s1..s6.png`; đi thử toàn bộ câu chuyện đạt ~3 phút 45 giây; lưu kết quả Lighthouse Mobile (`docs/web3/qa/lighthouse.md`: Performance 91 → 98, Accessibility 94 → 100) và danh sách lỗi hợp nhất tại `docs/web3/qa/issues.md` (phân rõ chủ sở hữu Antigravity vs Codex).
 - 2026-10-26 · Codex · T13 · Vercel giữ output Next.js mặc định, Root Directory `web 3` cấu hình trong dashboard nên không cần `vercel.json`; Docker mới bật standalone qua `WEB3_DOCKER_STANDALONE=1`. Đã viết Dockerfile Node 24 Alpine, `.dockerignore` và hướng dẫn deploy/offline. `npm run typecheck` và `node --check next.config.mjs` đạt; sandbox cấm build/Docker nên Claude cần kiểm thực tế và commit.
-- 2026-10-26 · Codex · T15 · `P02-P03.md` và `P07-checklist.md` là bản nháp khớp code hiện tại; ảnh/audio/video còn missing, nguồn rỗng, chưa có người thử hay video nộp. Cần cập nhật lại sau T12 và H1–H6; chưa commit.
+- 2026-10-26 · Codex · T15 · `P02-P03.md` và `P07-checklist.md` đã đối chiếu sau T12; ảnh/audio/video còn missing, nguồn rỗng, chưa có người thử hay video nộp. H1–H6 vẫn thuộc nhóm; cập nhật cuối chưa commit.
 - 2026-10-26 · Claude · T7 · Theo yêu cầu người dùng: khôi phục nhân vật Phượt thủ & Mèo **đi qua đi lại** trên dải cỏ S1 (như web 2), có bong bóng thoại, chạm để nghe câu tiếp. Sửa `HeroSection.tsx` + `motion.css` (tắt khi reduced-motion). **Antigravity: giữ nhân vật này, đừng xóa khi sửa T12.**
 - 2026-10-26 · Codex · T12 · Đã sửa ISS-05..09 trong file Codex sở hữu, viết test cho ghi đè ngày/đêm; `npm run typecheck` và `npm run lint` đạt. Theo giới hạn phiên này chưa chạy test/build/dev; cần Claude kiểm lại bằng test, build và trình duyệt ở 360px trước commit.
 - 2026-10-26 · Codex · T14 · Đã tạo năm tài liệu tiếng Việt trong `docs/web3/presentation/`, liên kết ảnh QA T11 S1–S6 và ghi rõ tư liệu thật, nguồn, người thử, URL công khai, video cuối còn thiếu. Chưa commit.
-- 2026-10-26 · Codex · T15 · Bản nháp `docs/web3/P02-P03.md` vẫn mô tả nút ngày/đêm tự đặt lại ở section kế tiếp; sau ISS-09, cần cập nhật thành “chỉ tự đổi khi qua ranh giới S1–S4 ↔ S5–S6” trong lượt chốt T15. Phiên này giữ đúng allowlist nên chưa sửa file T15.
+- 2026-10-26 · Codex · T15 · Đã chốt mô tả ISS-09: nút ngày/đêm giữ lựa chọn trong vùng S1–S4 hoặc S5–S6, tự đổi khi cuộn qua ranh giới S4↔S5.
+
+## 8. Việc còn lại của nhóm (H1–H6)
+
+- **H1:** Quay/chụp/thu tư liệu thật, đặt đúng tên asset và cập nhật trạng thái trong `assets.ts`.
+- **H2:** Kiểm nguồn từng dữ kiện, hoàn thành P05 và `sources.ts`, rồi mới đánh dấu `verified: true`.
+- **H3:** Quyết định giữ hay bỏ Lăng Bác khỏi tuyến S2.
+- **H4:** Xác nhận với giảng viên việc dùng web tự code bằng Next.js.
+- **H5:** Thử với ít nhất hai người ngoài nhóm và trên điện thoại thật; ghi P06 và lỗi vào `issues.md`.
+- **H6:** Quay video trải nghiệm cuối 2–4 phút và hoàn thiện bộ thư mục nộp `01_Web`–`05_Video`.

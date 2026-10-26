@@ -4,11 +4,11 @@
 
 | Bước | Bấm/cuộn gì | Nói gì | Điểm dừng |
 |---|---|---|---|
-| S1 — Mở | Mở trang ở đầu; cho thấy Phượt thủ và Mèo đi qua đi lại, chạm Mèo/khung thoại nếu cần; cuộn tới bản đồ. | “Một ngày dạo phố bắt đầu bằng câu hỏi: một góc phố cất giữ bao nhiêu lớp thời gian?” | Giới thiệu, không tính trong bốn điểm chính. |
+| S1 — Mở | Mở trang ở đầu; cho thấy Phượt thủ và Mèo đi qua đi lại trên dải cỏ và nhãn tên luôn hiện trên năm tòa nhà; chạm nhân vật/khung thoại nếu cần; cuộn tới bản đồ. | “Một ngày dạo phố bắt đầu bằng câu hỏi: một góc phố cất giữ bao nhiêu lớp thời gian?” | Giới thiệu, không tính trong bốn điểm chính. |
 | S2 — Bối cảnh | **Dừng 1:** bấm lần lượt nút lớp Thăng Long cổ, Giao thoa Á–Âu, Hôm nay; xem marker đổi, chọn một mốc dòng thời gian. | “Bộ lọc khiến các địa danh của từng lớp hiện ra. Người xem tự chọn cách đọc bản đồ.” | **Lọc lớp**: trạng thái marker thay đổi. |
 | S3 — Lớp cổ | Cuộn tới thẻ; **dừng 2:** chạm lật một thẻ, xem mặt sau; tránh khẳng định dữ kiện chưa kiểm nguồn. | “Mặt trước gợi tò mò; lật thẻ mới hiện câu chuyện của địa danh.” | **Lật thẻ**: nội dung đổi. |
 | S4 — Giao thoa | Cuộn tới khung so sánh; **dừng 3:** kéo xưa↔nay, có thể bấm chế độ xếp dọc trên điện thoại. | “Thao tác so sánh đặt hai thời điểm cạnh nhau. Ảnh hiện tại vẫn là hình giữ chỗ; nhóm cần ảnh thật cùng góc và quyền sử dụng.” | **So sánh xưa/nay**: vùng ảnh hiển thị đổi. |
-| S5 — Đêm phố | Cuộn qua cảnh đêm và ba món; dùng A/D, mũi tên hoặc nút Trái/Phải đưa nhân vật tới ngôi sao; **dừng 4:** bấm Nhặt kỷ vật, tiếp tục nhặt đủ ba nếu còn thời gian. | “Ba lớp gặp nhau trong đêm phố. Mỗi kỷ vật được nhặt sẽ theo người xem tới sổ tay.” | **Nhặt kỷ vật**: bộ sưu tập đổi. |
+| S5 — Đêm phố | Cuộn qua ranh giới S4→S5 để thấy giao diện tự chuyển sang đêm; nút ngày/đêm vẫn giữ lựa chọn thủ công trong từng vùng S1–S4 hoặc S5–S6. Xem cảnh đêm và ba món; dùng A/D, mũi tên hoặc nút Trái/Phải đưa nhân vật tới ngôi sao; **dừng 4:** bấm Nhặt kỷ vật, tiếp tục nhặt đủ ba nếu còn thời gian. | “Ba lớp gặp nhau trong đêm phố. Mỗi kỷ vật được nhặt sẽ theo người xem tới sổ tay.” | **Nhặt kỷ vật**: bộ sưu tập đổi. |
 | S6 — Kết | Cuộn tới sổ tay; chỉ các kỷ vật đã nhặt và câu kết; mở Nguồn tư liệu. | “Sổ tay nhắc lại điều đã khám phá. Bảng nguồn hiện còn trống, nhóm sẽ điền sau khi kiểm chứng.” | Kết, chỉ rõ phần chưa hoàn thiện. |
 
 ## Nếu lỗi thì làm gì
