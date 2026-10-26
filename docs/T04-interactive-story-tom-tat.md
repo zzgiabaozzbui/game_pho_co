@@ -47,3 +47,20 @@ P01 Phân công · P02 Thông điệp + mạch kể · P03 Bản đồ câu chuy
 - Phong cách nhất quán: 2–3 màu, 1–2 font.
 - Nếu dùng AI (Framer Agent): nhóm chịu trách nhiệm dữ kiện; AI không phải tiêu chí chấm, không để AI bịa dữ kiện.
 - 3 câu hỏi cuối: người xem có hiểu không? công nghệ có giúp câu chuyện tốt hơn? bỏ bớt hiệu ứng có rõ hơn không?
+
+## Đối chiếu `web 3` (bản 23GT2 "Ký hoạ phố nghề", 2026-10-26)
+
+| Yêu cầu | Trạng thái | Ghi chú |
+|---|---|---|
+| 5–7 section, mở–phát triển–kết | ĐẠT | S1–S6 |
+| 3–5 phút | Chưa đo | S5 có 8 thẻ chữ dài, dễ vượt 5 phút |
+| Chữ + ≥2 hình thức đa phương tiện | **THIẾU** | Mới có đồ họa pixel + bản đồ minh họa; chưa có ảnh thật, video, âm thanh (AudioToggle/VideoBlock bị bỏ cùng mạch cũ) |
+| ≥2 hành động chủ động | ĐẠT | Chạm điểm bản đồ, lướt thẻ, mở/đóng câu hỏi S3, mở nguồn |
+| Đặc trưng cấp độ | Rủi ro | Web code Next.js nằm ngoài 3 cấp Canva/Framer/Vev; tài liệu 23GT2 lại ghi dựng trên Framer → cần chốt cấp độ trình bày (gần Framer: nội dung đổi trạng thái) |
+| Là câu chuyện, không phải web giới thiệu | **Rủi ro cao** | Mạch Vấn đề → Giải pháp → Bản đồ → Thẻ → Đánh giá giống landing page bán tour; thiếu nhân vật/hành trình xuyên suốt và cao trào S5 |
+| Máy tính + 1 điện thoại thật | Một phần | Đã giả lập 390px, chưa thử máy thật |
+| ≥2 người ngoài nhóm thử (P06) | THIẾU | Phiếu cũ thuộc mạch cũ |
+| Nguồn + tình trạng tư liệu | Một phần | Có SourcesPanel 6 link; thiếu giấy phép, chưa có tư liệu ảnh/video |
+| Link công khai + video 2–4 phút | THIẾU | Bản mới chưa deploy, chưa quay |
+| Không có chỗ trống | THIẾU | S6 đánh giá đang `[CHƯA CÓ NỘI DUNG]`, điểm Google S4 trống |
+| Hồ sơ 02_Cau_chuyen, P01–P07 | THIẾU cho bản mới | `docs/T04-P02-P03-web2.md`, `docs/web3/presentation/*`, `P07-checklist.md` viết cho mạch "ba lớp thời gian" |
