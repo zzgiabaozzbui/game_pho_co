@@ -116,5 +116,5 @@ Chưa xác minh được (giữ nguyên hoặc đã bỏ): Google Maps điểm/k
 
 | # | Task | Trạng thái | Commit |
 |---|---|---|---|
-| F1 | Viết lại chữ `story.ts`: mở đầu = vấn đề; bản đồ / phố nghề / di sản / đêm phố cổ = Giải pháp 1–4 (miễn phí); minigame = chơi thử Passport | DONE | (commit này) |
-| F2 | Khối `CTA_COPY` cuối trang (tính năng tour game theo web 1: check-in ảnh, giải đố + gợi ý, hòm thưởng, kho báu) + nút mở web 1 tab mới (`GAME_URL` = `NEXT_PUBLIC_GAME_URL`, mặc định `http://localhost:3000`) | DONE | (commit này) |
+| F1 | Viết lại chữ `story.ts`: mở đầu = vấn đề; bản đồ / phố nghề / di sản / đêm phố cổ = Giải pháp 1–4 (miễn phí); minigame = chơi thử Passport | DONE | e30aa40 |
+| F2 | Khối `CTA_COPY` cuối trang (tính năng tour game theo web 1: check-in ảnh, giải đố + gợi ý, hòm thưởng, kho báu) + nút mở web 1 tab mới (`GAME_URL` = `NEXT_PUBLIC_GAME_URL`, mặc định `http://localhost:3000`) | DONE | e30aa40 |
