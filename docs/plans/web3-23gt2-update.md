@@ -64,3 +64,27 @@ Manifest: `web 3/src/content/media.ts`; file: `web 3/public/media/**` (WebP ≤ 
 Ghi chú M2: điểm Google của quán cà phê trứng (17.238) và bún chả (5.330) suy từ nội dung ảnh chụp vì ô tìm kiếm trong ảnh còn ghi "Nhà cổ, 87 Mã Mây" — nhóm xác nhận. Điểm 3, 8, 9, 10, 12 chưa có ảnh chụp điểm Google.
 
 Ghi chú M6: trên điện thoại (<640px) khung bản đồ dọc, camera bám điểm đang chọn ("Phóng to điểm đang chọn"); marker giữ ~30px trên màn hình ở mọi mức phóng. Ảnh kiểm: `docs/web3/qa/23gt2-map-desktop.jpg`.
+
+## Đợt 3 — Giữ nguyên giao diện cũ, chỉ thay chữ + nội dung (yêu cầu người dùng 2026-10-26)
+
+Người dùng: "muốn y chang cái cũ chỉ khác chữ và nội dung". Khôi phục toàn bộ `web 3/src` về `342bb3d` (mạch cũ: Hero, Bản đồ 3 lớp, Thẻ lật, So sánh + 5 thẻ, Đêm phố cổ + minigame, Sổ tay), giữ nguyên component/bố cục/tương tác; chỉ thay dữ liệu trong `src/content/*.ts`, chuỗi chữ cứng trong component, và nối media đã có ở `public/media/**`.
+
+Ánh xạ nội dung 23GT2 → ô cũ:
+
+| Ô cũ | Nội dung mới |
+|---|---|
+| Header "HANOI PIXEL QUEST / Một ngày, ba lớp thời gian" | "KÝ HOẠ PHỐ NGHỀ / Giải mã Hà Thành", nav theo tên đoạn mới |
+| S1 Hero: H1, câu hỏi mở, 3 chip lớp, lời thoại Mèo, ScrollCue, AudioToggle, skyline 5 sprite | H1 "Lịch trình trải nghiệm di sản thông minh"; câu "Chơi hết mình, hiểu hết nấc…"; chip = 3 nhóm điểm; lời thoại = vấn đề (S2 23GT2) → đoạn dẫn → giải pháp (S3 23GT2); ScrollCue "Xem lịch trình gợi ý trong ngày"; audio phố Hàng Trống; sprite Cột Cờ → Hoàng Thành, Tháp Rùa → Hồ Gươm, 3 sprite còn lại chỉ trang trí |
+| 3 lớp `co` / `a_au` / `nay` | Phố nghề / Di sản / Ăn uống & dạo phố (12 điểm của lịch trình) |
+| S2 Bản đồ + dòng thời gian 4 mốc | Bản đồ tour mẫu 12 điểm; 4 mốc = Sáng / Trưa / Chiều / Tối của lịch trình |
+| S3 3 thẻ lật lớp cổ | 3 phố nghề: Hàng Bạc (Đình Kim Ngân), Hàng Đồng, Hàng Mã |
+| S4 2 cặp so sánh xưa↔nay + 5 thẻ Á–Âu | 2 cặp ảnh thật ↔ ký hoạ nhóm vẽ (Hàng Bạc, Tháp Rùa); 5 thẻ di sản trên tuyến |
+| S5 3 món ăn + video phố đêm + minigame 3 kỷ vật | Cà phê trứng Giảng, Bún chả Ta, Cà phê Đinh; video YouTube "Sống ở phố Hàng Buồm"; 3 con dấu Passport |
+| S6 Sổ tay ký ức + nguồn | Passport / bảng kết quả + câu kết "Đừng chỉ đi qua Hà Nội…" + nguồn |
+
+| # | Task | Chủ | Trạng thái | Commit |
+|---|---|---|---|---|
+| R1 | Khôi phục `web 3/src` về 342bb3d, xóa file chỉ có ở bản mới (giữ `public/media`) | Claude | TODO | |
+| R2 | Viết lại `content/*.ts` (story, landmarks, foods, timeline, assets, sources) theo bảng trên | Claude | TODO | |
+| R3 | Chuỗi chữ cứng trong component + hiển thị asset `ready` (ảnh, audio, YouTube) | Codex | TODO | |
+| R4 | Build/lint/typecheck/test, so ảnh với `docs/web3/qa/t11-*`, commit | Claude | TODO | |
