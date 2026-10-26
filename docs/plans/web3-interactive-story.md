@@ -122,9 +122,9 @@ Trạng thái: `TODO` / `DOING` / `DONE`. Task cùng giai đoạn mà khác ch�
 | T10 | **Motion system:** token thời lượng/easing trong `src/styles`; reveal khi vào viewport cho mọi section; chuyển cảnh giữa các lớp; `prefers-reduced-motion` tắt mọi chuyển động không thiết yếu; kiểm không còn hiệu ứng lặp vô ích | Antigravity | T7, T8, T9 | DONE | 43f95dd |
 | T11 | **QA trình duyệt:** chạy 360×800, 390×844, 768×1024, 1440×900; chụp màn hình mỗi section vào `docs/web3/qa/`; Lighthouse mobile; lập danh sách lỗi P0/P1/P2 vào `docs/web3/qa/issues.md` (P0 của Codex ghi tên file) | Antigravity | T5, T6, T10 | DONE | 66a8bd1 |
 | T12 | **Sửa P0/P1** theo `issues.md`, mỗi agent sửa file của mình; chạy lại build/typecheck/lint/test | Cả hai | T11 | DONE | 1d6b1e3, 6862eb8 |
-| T13 | **Deploy:** cấu hình build sạch cho Vercel (hoặc `output: 'standalone'` + Dockerfile nếu người dùng chọn Docker); viết `docs/web3/deploy.md` gồm các bước người dùng tự bấm. **Không tự đăng nhập hay publish thay người dùng** | Codex | T12 | DONE | 166e7be; cập nhật cuối chưa commit |
+| T13 | **Deploy:** cấu hình build sạch cho Vercel (hoặc `output: 'standalone'` + Dockerfile nếu người dùng chọn Docker); viết `docs/web3/deploy.md` gồm các bước người dùng tự bấm. **Không tự đăng nhập hay publish thay người dùng** | Codex | T12 | DONE | 166e7be, 83ef30c |
 | T14 | **Bộ thuyết trình** `docs/web3/presentation/`: kịch bản 7–10 phút (mục 6.1), đường demo từng bước, ảnh chụp từng section, bảng "yêu cầu T04 → bằng chứng trong web", câu hỏi thầy có thể hỏi kèm câu trả lời, phương án dự phòng (video offline, ảnh chụp) | Codex | T12 | DONE | 6862eb8 |
-| T15 | Cập nhật `docs/T04-P02-P03-web2.md` → `docs/web3/P02-P03.md` khớp bản cuối (spec phải theo code); điền P07 checklist | Codex | T12 | DONE | 166e7be; cập nhật cuối chưa commit |
+| T15 | Cập nhật `docs/T04-P02-P03-web2.md` → `docs/web3/P02-P03.md` khớp bản cuối (spec phải theo code); điền P07 checklist | Codex | T12 | DONE | 166e7be, 83ef30c |
 | H1 | Nhóm quay/chụp/thu toàn bộ asset mục 4, đặt đúng tên vào `public/assets/sX/`, đổi status trong `assets.ts` | Người dùng | T3 | TODO | |
 | H2 | Tìm nguồn cho từng dữ kiện mục 5 → điền `sources.ts` + phiếu P05, đặt `verified: true` | Người dùng | T3 | TODO | |
 | H3 | Quyết định: giữ Lăng Bác làm mốc 1945/1975 ở S2 hay bỏ khỏi tuyến | Người dùng | — | TODO | |
