@@ -120,5 +120,7 @@ Chưa xác minh được (giữ nguyên hoặc đã bỏ): Google Maps điểm/k
 | F2 | Khối `CTA_COPY` cuối trang (tính năng tour game theo web 1: check-in ảnh, giải đố + gợi ý, hòm thưởng, kho báu) + nút mở web 1 tab mới (`GAME_URL` = `NEXT_PUBLIC_GAME_URL`, mặc định `http://localhost:3000`) | DONE | e30aa40 |
 | F3 | Viết lại giọng kể "chúng tôi mang đến cho bạn…": bỏ nhãn "Giải pháp 1–4", mỗi đoạn "Qua phần này, bạn…", cuối trang "Ngoài ra… Tour Game Hà Nội" | DONE | 75b7763 |
 | F4 | Bỏ nhãn trùng tiêu đề (Bản đồ, Phố nghề, Di sản; Đêm còn giờ 17:00 → 19:30); câu dẫn mỗi đoạn viết lại thành lời chuyển tiếp chung, không liệt kê chi tiết | DONE | 0126196 |
-| F5 | Video đêm → "Dạo đêm Hà Nội" (Hanoi Review, HTV, `pxKSE9Vp694`); bỏ nút nghe âm thanh, thêm nhạc nền YouTube `QU_ZXKlBk9I` (`BackgroundMusic`, phát sau lần chạm đầu, nút bật/tắt, tự tắt khi phát video) | DONE | (commit này) |
-| F6 | Framer: `framer/push.mjs` (Server API `framer-api`) tải media lên asset Framer, tạo code file `KyHoaPhoNghe.tsx`, thay instance trên trang chủ, publish. `framer/build.mjs` xuất 1 file HTML dự phòng. Token chỉ qua env, không lưu file | DONE | (commit này) |
+| F5 | Video đêm → "Dạo đêm Hà Nội" (Hanoi Review, HTV, `pxKSE9Vp694`); bỏ nút nghe âm thanh, thêm nhạc nền YouTube `QU_ZXKlBk9I` (`BackgroundMusic`, phát sau lần chạm đầu, nút bật/tắt, tự tắt khi phát video) | DONE | 42e4f39 |
+| F6 | Framer: `framer/push.mjs` (Server API `framer-api`) tải media lên asset Framer, tạo code file `KyHoaPhoNghe.tsx`, thay instance trên trang chủ, publish. `framer/build.mjs` xuất 1 file HTML dự phòng. Token chỉ qua env, không lưu file | DONE | 42e4f39 |
+
+Framer: project "Daring Daisy", trang chủ = code component `KyHoaPhoNghe.tsx` (thay `HanoiPixelQuest`, file cũ vẫn còn trong project). Site: https://daring-daisy-278589.framer.app — nút Tour Game vẫn trỏ `http://localhost:3000` tới khi có link web 1 thật (`NEXT_PUBLIC_GAME_URL`).
