@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { SOURCES, SOURCE_PLACEHOLDER } from '@/content/sources';
-import { SOURCES_COPY } from '@/content/story';
+import { SOURCES_COPY } from '@/content/tour';
 
 export function SourcesPanel() {
   const [open, setOpen] = useState(false);

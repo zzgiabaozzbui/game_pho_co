@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { SITE } from '@/content/tour';
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Hanoi Pixel Quest — Một Hà Nội, Ngàn ô ký ức",
-  description: "Chạm vào từng góc phố, khám phá ngàn câu chuyện văn hóa & ẩm thực Hà Nội",
+  title: "Ký hoạ phố nghề — Giải mã Hà Thành",
+  description: SITE.message,
 };
 
 export default function RootLayout({
