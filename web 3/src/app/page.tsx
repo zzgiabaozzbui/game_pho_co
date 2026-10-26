@@ -10,6 +10,7 @@ import { FoodMarketSection } from '@/components/sections/NightSection';
 import { StreetGameSection } from '@/components/sections/GameSection';
 import { MemoryCollectionSection } from '@/components/sections/MemorySection';
 import { LandmarkModal } from '@/components/ui/LandmarkModal';
+import { BackgroundMusic } from '@/components/ui/BackgroundMusic';
 import { nightModeAfterSectionChange, useStoryProgress } from '@/lib/story-progress';
 import { STORY } from '@/content/story';
 import { SOURCE_PLACEHOLDER } from '@/content/sources';
@@ -120,6 +121,7 @@ transform-origin: right center;
 
       <LotusBackground />
       <Header />
+      <BackgroundMusic />
       <div className="hidden">
         {false && (
           <span />

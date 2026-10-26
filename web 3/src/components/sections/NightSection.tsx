@@ -91,7 +91,7 @@ const FoodMarketSection = () => {
 
         {/* VideoBlock VID_S5_01 */}
         <div className="mb-12">
-          <VideoBlock assetId="VID_S5_01" title="Đêm trên phố cổ" subtitle="Hanoi Life (YouTube)" />
+          <VideoBlock assetId="VID_S5_01" title="Đêm trên phố cổ" subtitle="Hanoi Review | HTV – Đài Hà Nội (YouTube)" />
         </div>
 
         {/* 3 Iconic Dishes Linked to Old Quarter Streets */}

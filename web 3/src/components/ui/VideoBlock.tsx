@@ -12,7 +12,7 @@ type VideoBlockProps = {
 export function VideoBlock({
   assetId = 'VID_S5_01',
   title = 'Đêm trên phố cổ',
-  subtitle = 'Hanoi Life (YouTube)',
+  subtitle = 'Hanoi Review | HTV – Đài Hà Nội (YouTube)',
 }: VideoBlockProps) {
   const asset = getAssetById(assetId);
   const isReady = asset?.status === 'ready';
@@ -21,6 +21,7 @@ export function VideoBlock({
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const handleTogglePlay = () => {
+    if (!isPlaying) window.dispatchEvent(new Event('story-video-play')); // tắt nhạc nền khi xem video
     if (asset?.youtubeId) {
       setIsPlaying((prev) => !prev);
     } else if (isReady && videoRef.current) {

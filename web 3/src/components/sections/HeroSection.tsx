@@ -12,7 +12,6 @@ import {
   PixelTrangTienPlaza,
 } from '@/components/pixel/LandmarkSprites';
 import { BackpackerAndCatSprite } from '@/components/pixel/BackpackerAndCatSprite';
-import { AudioToggle } from '@/components/ui/AudioToggle';
 import { ScrollCue } from '@/components/ui/ScrollCue';
 
 const HeroSection = ({
@@ -261,10 +260,9 @@ const HeroSection = ({
           </div>
         </div>
 
-        {/* Actions: ScrollCue + AudioToggle */}
+        {/* Actions: ScrollCue */}
         <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 mb-2">
           <ScrollCue targetId="map" label={STORY.s1.instruction} isNightMode={isNightMode} />
-          <AudioToggle assetId="AUD_S1_01" isNightMode={isNightMode} />
         </div>
       </div>
 

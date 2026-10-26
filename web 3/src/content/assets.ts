@@ -13,13 +13,12 @@ export type StoryAsset = {
 const TEAM = { credit: 'Nhóm 23GT2', license: 'Ký hoạ nhóm tự vẽ' } as const;
 
 export const ASSETS: StoryAsset[] = [
-  { id: 'AUD_S1_01', path: '/media/audio/pho-co-hang-trong.mp3', section: 's1', kind: 'audio', status: 'ready', credit: 'Phố Hàng Trống lúc nửa đêm – zarahinhanoi / Radio Aporee', license: 'Public Domain Mark 1.0', sourceUrl: 'https://archive.org/details/aporee_39166_44736' },
   // S3: ảnh thật mặt sau thẻ phố nghề (Hàng Bạc, Hàng Đồng, Hàng Mã)
   { id: 'IMG_S3_01', path: '/media/commons/kim-ngan.webp', section: 's3', kind: 'image', status: 'ready', credit: 'Christophe95 / Wikimedia Commons', license: 'CC BY-SA 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kim_Ng%C3%A2n_Temple_3.jpg' },
   { id: 'IMG_S3_02', path: '/media/commons/hang-dong.webp', section: 's3', kind: 'image', status: 'ready', credit: 'Phan Minh Tuấn / Wikimedia Commons', license: 'CC BY-SA 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ph%E1%BB%91_H%C3%A0ng_%C4%90%E1%BB%93ng,_H%C3%A0_N%E1%BB%99i_001.JPG' },
   { id: 'IMG_S3_03', path: '/media/commons/hang-ma.webp', section: 's3', kind: 'image', status: 'ready', credit: 'Christophe95 / Wikimedia Commons', license: 'CC BY-SA 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:H%C3%A0ng_M%C3%A3_Street,_Hanoi.jpg' },
   // S5: video đêm trên phố cổ, nhúng từ YouTube
-  { id: 'VID_S5_01', path: '', section: 's5', kind: 'video', status: 'ready', credit: 'Hanoi Life (YouTube)', license: 'Nhúng YouTube', sourceUrl: 'https://youtu.be/7rt3ZFYw7Qo', youtubeId: '7rt3ZFYw7Qo' },
+  { id: 'VID_S5_01', path: '', section: 's5', kind: 'video', status: 'ready', credit: 'Hanoi Review | HTV – Đài Hà Nội (YouTube)', license: 'Nhúng YouTube', sourceUrl: 'https://youtu.be/pxKSE9Vp694', youtubeId: 'pxKSE9Vp694' },
   // S6: ảnh mô phỏng trải nghiệm Passport (nhóm tạo bằng AI Dreamina)
   { id: 'IMG_S6_01', path: '/media/team/passport-1.webp', section: 's6', kind: 'image', status: 'ready', credit: 'Nhóm 23GT2', license: 'Ảnh mô phỏng tạo bằng AI (Dreamina)' },
 ];

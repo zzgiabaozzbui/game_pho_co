@@ -140,6 +140,14 @@ export const CTA_COPY = {
 // Web 1 (tour game). Đặt NEXT_PUBLIC_GAME_URL khi deploy; mặc định là bản chạy local.
 export const GAME_URL = process.env.NEXT_PUBLIC_GAME_URL ?? 'http://localhost:3000';
 
+// Nhạc nền (YouTube, phát sau lần chạm đầu tiên); nguồn ghi trong sources.ts.
+export const MUSIC = {
+  youtubeId: 'QU_ZXKlBk9I',
+  title: "Nhạc nền: Angel's Dream – Aakash Gandhi",
+  on: '♪ Bật nhạc nền',
+  off: '♪ Tắt nhạc nền',
+} as const;
+
 export const SOURCES_COPY = {
   open: 'Xem nguồn tư liệu',
   close: 'Đóng nguồn tư liệu',

@@ -8,7 +8,8 @@
     "start": "next start -p 3003",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "framer": "next build && node framer/build.mjs"
   },
   "dependencies": {
     "next": "16.3.2",
@@ -20,8 +21,10 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.3.2",
+    "framer-api": "^5.1.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^4.1.11"
