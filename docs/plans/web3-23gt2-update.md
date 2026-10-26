@@ -118,4 +118,4 @@ Chưa xác minh được (giữ nguyên hoặc đã bỏ): Google Maps điểm/k
 |---|---|---|---|
 | F1 | Viết lại chữ `story.ts`: mở đầu = vấn đề; bản đồ / phố nghề / di sản / đêm phố cổ = Giải pháp 1–4 (miễn phí); minigame = chơi thử Passport | DONE | e30aa40 |
 | F2 | Khối `CTA_COPY` cuối trang (tính năng tour game theo web 1: check-in ảnh, giải đố + gợi ý, hòm thưởng, kho báu) + nút mở web 1 tab mới (`GAME_URL` = `NEXT_PUBLIC_GAME_URL`, mặc định `http://localhost:3000`) | DONE | e30aa40 |
-| F3 | Viết lại giọng kể "chúng tôi mang đến cho bạn…": bỏ nhãn "Giải pháp 1–4", mỗi đoạn "Qua phần này, bạn…", cuối trang "Ngoài ra… Tour Game Hà Nội" | DONE | (commit này) |
+| F3 | Viết lại giọng kể "chúng tôi mang đến cho bạn…": bỏ nhãn "Giải pháp 1–4", mỗi đoạn "Qua phần này, bạn…", cuối trang "Ngoài ra… Tour Game Hà Nội" | DONE | 75b7763 |
