@@ -1,6 +1,6 @@
 // Đẩy web 3 lên Framer dưới dạng Code Component rồi publish.
 // Chạy sau `npm run build`:
-//   FRAMER_PROJECT=<link project> FRAMER_API_KEY=<key> NEXT_PUBLIC_GAME_URL=<link web 1> node framer/push.mjs
+//   FRAMER_PROJECT=<link project> FRAMER_API_KEY=<key> node framer/push.mjs
 // Ảnh/âm thanh được tải lên kho asset của Framer; component thay instance cũ trong frame trang chủ.
 import { build } from 'esbuild';
 import { connect } from 'framer-api';
@@ -47,7 +47,6 @@ const out = await build({
   external: ['react', 'react-dom', 'react/jsx-runtime'],
   define: {
     'process.env.NODE_ENV': '"production"',
-    'process.env.NEXT_PUBLIC_GAME_URL': JSON.stringify(process.env.NEXT_PUBLIC_GAME_URL ?? 'http://localhost:3000'),
     __TAILWIND_CSS__: JSON.stringify(css),
   },
 });

@@ -5,7 +5,7 @@ import { LANDMARKS_DATA } from '@/content/landmarks';
 import { FOODS_DATA } from '@/content/foods';
 import { FoodPixelSprite } from '@/components/pixel/FoodPixelSprite';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { CTA_COPY, GAME_URL, LAYERS, MEMORY_COPY, STORY, TOKENS } from '@/content/story';
+import { CTA_COPY, LAYERS, MEMORY_COPY, STORY, TOKENS } from '@/content/story';
 import { SourcesPanel } from './SourcesPanel';
 // ==========================================
 // 13. SECTION E — SỔ TAY KÝ ỨC (MEMORY COLLECTION)
@@ -160,14 +160,12 @@ className="w-9 h-9 shrink-0 rounded-lg border-2 border-[#252B36] flex items-cent
             {CTA_COPY.game.map((item) => <li key={item}>▸ {item}</li>)}
           </ul>
           <p className="mt-3 font-pixel text-xl text-[#F4C95D]">{CTA_COPY.gift}</p>
-          <a
-            href={GAME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-12 items-center px-6 py-3 rounded-2xl bg-[#C94C3A] text-[#FFF1D0] border-3 border-[#252B36] shadow-[4px_4px_0px_#FFF1D0] font-pixel text-2xl uppercase hover:bg-[#F4C95D] hover:text-[#252B36]"
+          <span
+            role="status"
+            className="mt-4 inline-flex min-h-12 items-center px-6 py-3 rounded-2xl bg-[#C94C3A] text-[#FFF1D0] border-3 border-[#252B36] shadow-[4px_4px_0px_#FFF1D0] font-pixel text-2xl uppercase"
           >
             {CTA_COPY.button}
-          </a>
+          </span>
         </div>
 
         <SourcesPanel />

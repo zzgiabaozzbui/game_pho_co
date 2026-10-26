@@ -25,7 +25,6 @@ const out = await build({
   loader: { '.css': 'empty' },
   define: {
     'process.env.NODE_ENV': '"production"',
-    'process.env.NEXT_PUBLIC_GAME_URL': JSON.stringify(process.env.NEXT_PUBLIC_GAME_URL ?? 'http://localhost:3000'),
   },
 });
 let js = out.outputFiles[0].text;

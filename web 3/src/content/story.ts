@@ -123,7 +123,7 @@ export const MEMORY_COPY = {
   tokenTimeline: 'Con dấu theo lịch trình',
 } as const;
 
-// Lời mời cuối trang: tính năng của tour game lấy theo web 1 (game truy tìm kho báu phố cổ).
+// Lời mời cuối trang: tính năng của tour game lấy theo web 1 (game truy tìm kho báu phố cổ). Chưa liên kết web 1, nút hiện "Coming soon".
 export const CTA_COPY = {
   badge: 'Tour Game Hà Nội',
   title: 'Ngoài ra, chúng tôi còn mang đến một trải nghiệm thú vị khác: Tour Game Hà Nội',
@@ -134,11 +134,9 @@ export const CTA_COPY = {
     'Mở hòm thưởng và tìm tới kho báu văn hoá cuối hành trình',
   ],
   gift: 'Những thử thách và phần quà đặc biệt đang chờ bạn khám phá.',
-  button: 'Khám phá Tour Game Hà Nội ↗',
+  button: '★ Coming soon · Sắp ra mắt',
 } as const;
 
-// Web 1 (tour game). Đặt NEXT_PUBLIC_GAME_URL khi deploy; mặc định là bản chạy local.
-export const GAME_URL = process.env.NEXT_PUBLIC_GAME_URL ?? 'http://localhost:3000';
 
 // Nhạc nền (YouTube, phát sau lần chạm đầu tiên); nguồn ghi trong sources.ts.
 export const MUSIC = {

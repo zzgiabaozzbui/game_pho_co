@@ -123,4 +123,4 @@ Chưa xác minh được (giữ nguyên hoặc đã bỏ): Google Maps điểm/k
 | F5 | Video đêm → "Dạo đêm Hà Nội" (Hanoi Review, HTV, `pxKSE9Vp694`); bỏ nút nghe âm thanh, thêm nhạc nền YouTube `QU_ZXKlBk9I` (`BackgroundMusic`, phát sau lần chạm đầu, nút bật/tắt, tự tắt khi phát video) | DONE | 42e4f39 |
 | F6 | Framer: `framer/push.mjs` (Server API `framer-api`) tải media lên asset Framer, tạo code file `KyHoaPhoNghe.tsx`, thay instance trên trang chủ, publish. `framer/build.mjs` xuất 1 file HTML dự phòng. Token chỉ qua env, không lưu file | DONE | 42e4f39 |
 
-Framer: project "Daring Daisy", trang chủ = code component `KyHoaPhoNghe.tsx` (thay `HanoiPixelQuest`, file cũ vẫn còn trong project). Site: https://daring-daisy-278589.framer.app — nút Tour Game vẫn trỏ `http://localhost:3000` tới khi có link web 1 thật (`NEXT_PUBLIC_GAME_URL`).
+Framer: project "Daring Daisy", trang chủ = code component `KyHoaPhoNghe.tsx` (thay `HanoiPixelQuest`, file cũ vẫn còn trong project). Site: https://daring-daisy-278589.framer.app — nút Tour Game hiện "Coming soon", không liên kết web 1 (yêu cầu người dùng 2026-10-27).

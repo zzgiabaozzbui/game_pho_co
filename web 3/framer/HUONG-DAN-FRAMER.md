@@ -9,10 +9,13 @@ cd "web 3"
 npm run framer
 ```
 
-Lệnh này chạy `next build` rồi `node framer/build.mjs`. Link của nút "Khám phá Tour Game Hà Nội" lấy từ biến `NEXT_PUBLIC_GAME_URL`. Nếu không đặt biến này, nút trỏ tới `http://localhost:3000`, và người xem bản Framer sẽ không mở được. Hãy đặt link web 1 thật trước khi tạo file:
+Lệnh này chạy `next build` rồi `node framer/build.mjs`.
+
+Đẩy thẳng lên project Framer (tải media, cập nhật code component, publish):
 
 ```bash
-NEXT_PUBLIC_GAME_URL=https://link-web-1 npm run framer
+npm run build
+FRAMER_PROJECT=<link project> FRAMER_API_KEY=<key> node framer/push.mjs
 ```
 
 ## Cách A: dán HTML vào Framer
