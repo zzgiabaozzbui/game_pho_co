@@ -57,9 +57,9 @@ Manifest: `web 3/src/content/media.ts`; file: `web 3/public/media/**` (WebP ≤ 
 | M1 | Schema `media.ts` + điểm Google vào `tour.ts` + mục kế hoạch này | Claude | DONE | c1eb2db |
 | M2 | Tải/tối ưu ảnh nhóm + Commons, âm thanh; điền `IMAGES`/`AUDIO`/`STOP_MEDIA`/`CARD_MEDIA` | Claude | DONE | 2526f52 |
 | M3 | Component `MediaImage`, `YouTubeEmbed` (facade, bấm mới tải iframe), `AudioButton`; gắn vào S1, S3, S4, S5; nguồn media trong `SourcesPanel` | Codex | DONE | 2526f52 |
-| M4 | Build/lint/typecheck, kiểm trình duyệt mobile + desktop, cập nhật file này | Claude | DONE | (commit này) |
-| M5 | Bản đồ S4 làm lại theo chuẩn bản đồ tuyến: nền SVG từ OpenStreetMap (`public/media/map/old-quarter.svg`, ODbL), tọa độ thật (Nominatim), `MAP_GEO` trong `tour.ts` | Claude | DONE | (commit này) |
-| M6 | Lớp tương tác bản đồ: chặng có hướng, tô sáng chặng đang chọn, nút Toàn tuyến/Phố cổ, trước/sau, la bàn, thước 200 m, chú giải | Codex | DONE | (commit này) |
+| M4 | Build/lint/typecheck, kiểm trình duyệt mobile + desktop, cập nhật file này | Claude | DONE | 11c9f71 |
+| M5 | Bản đồ S4 làm lại theo chuẩn bản đồ tuyến: nền SVG từ OpenStreetMap (`public/media/map/old-quarter.svg`, ODbL), tọa độ thật (Nominatim), `MAP_GEO` trong `tour.ts` | Claude | DONE | 11c9f71 |
+| M6 | Lớp tương tác bản đồ: chặng có hướng, tô sáng chặng đang chọn, nút Toàn tuyến/Phố cổ, trước/sau, la bàn, thước 200 m, chú giải | Codex | DONE | 11c9f71 |
 
 Ghi chú M2: điểm Google của quán cà phê trứng (17.238) và bún chả (5.330) suy từ nội dung ảnh chụp vì ô tìm kiếm trong ảnh còn ghi "Nhà cổ, 87 Mã Mây" — nhóm xác nhận. Điểm 3, 8, 9, 10, 12 chưa có ảnh chụp điểm Google.
 
