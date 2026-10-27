@@ -229,9 +229,9 @@ export function ImageCompare({
           </div>
 
           {(oldCaption || newCaption) && (
-            <div className="mt-3 grid grid-cols-2 gap-2 font-pixel text-base sm:text-lg leading-snug">
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 font-pixel text-base sm:text-lg leading-snug">
               <p><span className="font-bold">{oldEraLabel}:</span> {oldCaption}</p>
-              <p className="text-right"><span className="font-bold">{newEraLabel}:</span> {newCaption}</p>
+              <p className="text-left sm:text-right"><span className="font-bold">{newEraLabel}:</span> {newCaption}</p>
             </div>
           )}
 
@@ -252,7 +252,7 @@ export function ImageCompare({
               <span className="w-12 text-right font-bold">{position}%</span>
             </label>
 
-            <div className="flex items-center justify-end gap-1.5">
+            <div className="flex flex-wrap w-full sm:w-auto items-center justify-end gap-1.5">
               <button
                 type="button"
                 onClick={() => setPosition(88)}

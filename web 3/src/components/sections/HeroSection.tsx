@@ -80,7 +80,7 @@ const HeroSection = ({
   return (
     <section
       id="hero"
-      className="relative min-h-screen pt-28 sm:pt-32 flex flex-col justify-between overflow-hidden transition-colors duration-700 select-none"
+      className="relative min-h-screen pt-44 sm:pt-32 flex flex-col justify-between overflow-hidden transition-colors duration-700 select-none"
       style={{
         background: isNightMode
           ? 'linear-gradient(180deg, #12192E 0%, #212946 58%, #2E3856 100%)'
@@ -303,7 +303,7 @@ const HeroSection = ({
               aria-label="Trò chuyện cùng Phượt thủ và Mèo dẫn chuyện"
               className="pointer-events-auto flex flex-col items-center bg-transparent border-0 p-0 cursor-pointer"
             >
-              <span className="mb-1 max-w-[220px] px-3 py-1 rounded-xl bg-[#FFF1D0] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-base md:text-lg leading-tight text-center hover:bg-[#F4C95D]">
+              <span className="mb-1 max-w-[170px] sm:max-w-[220px] px-3 py-1 rounded-xl bg-[#FFF1D0] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-sm sm:text-base md:text-lg leading-tight text-center hover:bg-[#F4C95D]">
                 {STORY.s1.walkerLines[dialogueIdx % STORY.s1.walkerLines.length]}
               </span>
               <BackpackerAndCatSprite size={54} />

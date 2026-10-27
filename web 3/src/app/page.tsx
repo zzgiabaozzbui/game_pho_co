@@ -129,7 +129,7 @@ transform-origin: right center;
       </div>
 
       {toastMsg && (
-        <div className="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-[#F4C95D] text-[#252B36] border-4 border-[#252B36] shadow-[6px_6px_0px_#252B36] font-pixel text-2xl font-bold animate-bounce">
+        <div className="fixed bottom-16 sm:bottom-6 left-3 sm:left-auto right-3 sm:right-6 z-50 px-5 py-3 rounded-2xl bg-[#F4C95D] text-[#252B36] border-4 border-[#252B36] shadow-[6px_6px_0px_#252B36] font-pixel text-lg sm:text-2xl font-bold animate-bounce">
           {toastMsg}
         </div>
       )}

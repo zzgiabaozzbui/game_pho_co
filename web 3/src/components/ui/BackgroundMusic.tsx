@@ -39,14 +39,16 @@ export function BackgroundMusic() {
       <button
         type="button"
         aria-pressed={on}
+        aria-label={on ? MUSIC.off : MUSIC.on}
         onPointerDown={(e) => e.stopPropagation()}
         onClick={() => {
           setStarted(true);
           setOn((v) => !v);
         }}
-        className="fixed bottom-6 left-6 z-50 min-h-11 px-4 py-2 rounded-2xl bg-[#FFF1D0] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-lg uppercase hover:bg-[#F4C95D]"
+        className="fixed bottom-3 sm:bottom-6 left-3 sm:left-6 z-50 w-11 sm:w-auto h-11 sm:h-auto min-h-11 px-0 sm:px-4 py-0 sm:py-2 rounded-full sm:rounded-2xl bg-[#FFF1D0] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-lg uppercase hover:bg-[#F4C95D]"
       >
-        {on ? MUSIC.off : MUSIC.on}
+        <span aria-hidden="true" className="sm:hidden">{on ? '♪' : '🔇'}</span>
+        <span className="hidden sm:inline">{on ? MUSIC.off : MUSIC.on}</span>
       </button>
     </>
   );

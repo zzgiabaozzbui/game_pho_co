@@ -56,9 +56,9 @@ const StreetDeckSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
 
       {/* Instruction & Progress Bar for Layer 1 */}
       <div className="rounded-3xl bg-[#FFFDF7] text-[#252B36] border-4 border-[#252B36] shadow-[6px_6px_0px_#252B36] p-4 sm:p-5 mb-8 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
           <span
-            className="px-3.5 py-1 rounded-full border-2 border-[#252B36] text-[#FFF1D0] font-pixel text-lg leading-none uppercase"
+            className="px-3.5 py-1 rounded-full border-2 border-[#252B36] text-[#FFF1D0] font-pixel text-base sm:text-lg leading-none uppercase whitespace-nowrap"
             style={{ backgroundColor: layerMeta.color }}
           >
             3 PHỐ NGHỀ TRÊN TUYẾN
@@ -311,7 +311,7 @@ const EastWestLayerSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
                   }}
                   className="w-full min-h-14 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 text-left cursor-pointer"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
                     <span
                       className="w-10 h-10 shrink-0 rounded-xl border-2 border-[#252B36] flex items-center justify-center font-pixel text-xl text-white"
                       style={{ backgroundColor: lm.cardColor }}
@@ -319,12 +319,12 @@ const EastWestLayerSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
                       {lm.code}
                     </span>
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-center gap-2">
                         <h4 className="font-pixel text-2xl sm:text-3xl leading-none uppercase">
                           {lm.viName}
                         </h4>
-                        <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#252B36] font-pixel text-base leading-none">
-                          {lm.culturalTag} · {lm.areaTag}
+                        <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#252B36] font-pixel text-sm sm:text-base leading-none">
+                          {lm.culturalTag}<span className="hidden sm:inline"> · {lm.areaTag}</span>
                         </span>
                       </div>
                       <p className="font-pixel text-lg opacity-85 truncate mt-0.5">
@@ -333,7 +333,7 @@ const EastWestLayerSection = ({ onSelectLandmark, onJumpToMap }: DeckProps) => {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center justify-end sm:justify-start gap-2 shrink-0 w-full sm:w-auto">
                     <span
                       className={`px-3 py-1 rounded-full border-2 border-[#252B36] font-pixel text-base uppercase ${
                         isSaved

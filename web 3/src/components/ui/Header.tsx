@@ -7,6 +7,13 @@ import { SectionRevealController } from './SectionRevealController';
 
 const PHASE_SECTIONS = ['hero', 'map', 's4', 's5'] as const;
 const PHASE_THRESHOLDS = [0, 1, 3, 4] as const;
+const links = [
+  { href: '#map', label: 'Bản Đồ Tour' },
+  { href: '#deck', label: 'Phố Nghề' },
+  { href: '#s4', label: 'Di Sản' },
+  { href: '#s5', label: 'Đêm Phố Cổ' },
+  { href: '#memories', label: 'Passport' },
+];
 
 const Header = () => {
   const { isNightMode, setIsNightMode, completionPct } = useContext(QuestContext);
@@ -34,7 +41,7 @@ const Header = () => {
             H
           </div>
           <div className="min-w-0">
-            <div className="font-pixel text-[20px] sm:text-[24px] md:text-[28px] leading-none tracking-[0.03em] font-normal uppercase truncate">
+            <div className="font-pixel text-[15px] sm:text-[24px] md:text-[28px] leading-none tracking-[0.03em] font-normal uppercase sm:truncate">
               KÝ HOẠ PHỐ NGHỀ
             </div>
             <div className="font-pixel text-[14px] sm:text-[16px] opacity-80 leading-none mt-0.5 truncate">
@@ -44,13 +51,7 @@ const Header = () => {
         </a>
 
         <nav className="hidden lg:flex items-center gap-2" aria-label="Điều hướng câu chuyện">
-          {[
-            { href: '#map', label: 'Bản Đồ Tour' },
-            { href: '#deck', label: 'Phố Nghề' },
-            { href: '#s4', label: 'Di Sản' },
-            { href: '#s5', label: 'Đêm Phố Cổ' },
-            { href: '#memories', label: 'Passport' },
-          ].map((item) => (
+          {links.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -64,7 +65,7 @@ const Header = () => {
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a
             href="#memories"
-            className="min-h-11 px-3 py-1.5 rounded-full border-2 border-[#252B36] bg-[#F4C95D] text-[#252B36] font-pixel text-[16px] sm:text-[19px] leading-none font-normal shadow-[2px_2px_0px_#252B36] inline-flex items-center gap-1"
+            className="min-h-11 px-2 sm:px-3 py-1.5 rounded-full border-2 border-[#252B36] bg-[#F4C95D] text-[#252B36] font-pixel text-[14px] sm:text-[19px] leading-none font-normal shadow-[2px_2px_0px_#252B36] inline-flex items-center gap-1"
           >
             <span>★</span>
             <span>{completionPct}% HÀNH TRÌNH</span>
@@ -73,7 +74,7 @@ const Header = () => {
           <button
             type="button"
             onClick={() => setIsNightMode(!isNightMode)}
-            className="min-h-11 px-3 py-1.5 rounded-full border-2 border-[#252B36] font-pixel text-[16px] sm:text-[19px] leading-none font-normal shadow-[2px_2px_0px_#252B36] hover:-translate-y-0.5 active:translate-y-0.5 transition-all inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-11 px-2 sm:px-3 py-1.5 rounded-full border-2 border-[#252B36] font-pixel text-[14px] sm:text-[19px] leading-none font-normal shadow-[2px_2px_0px_#252B36] hover:-translate-y-0.5 active:translate-y-0.5 transition-all inline-flex items-center gap-1 cursor-pointer"
             style={{
               backgroundColor: isNightMode ? '#F4C95D' : '#17213B',
               color: isNightMode ? '#252B36' : '#FFF1D0',
@@ -83,6 +84,18 @@ const Header = () => {
           </button>
         </div>
       </div>
+
+      <nav className="sm:hidden flex gap-2 overflow-x-auto px-3 pb-2 whitespace-nowrap" aria-label="Điều hướng câu chuyện">
+        {links.map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            className="min-h-9 shrink-0 px-3 py-1 rounded-full border-2 border-[#252B36] bg-white/95 text-[#252B36] font-pixel text-[16px] leading-none shadow-[2px_2px_0px_#252B36] inline-flex items-center"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
 
       {/* Day-phase story progress bar inside Header */}
       <div
