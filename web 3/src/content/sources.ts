@@ -49,6 +49,6 @@ export const SOURCES: StorySource[] = [
   { id: 'yt_dem_pho_co', title: 'Video: Trải nghiệm “Dạo đêm Hà Nội”', author: 'Hanoi Review | HTV – Đài Hà Nội (YouTube)', url: 'https://youtu.be/pxKSE9Vp694', license: 'Nhúng YouTube', usedIn: ['Đêm phố cổ · Video'] },
   { id: 'yt_nhip_song', title: 'Video: Sống ở phố Hàng Buồm', author: 'Nhịp sống Hà Nội (YouTube)', url: 'https://youtu.be/V4qPTJONmvY', license: 'Nhúng YouTube', usedIn: ['Di sản · Đền Bạch Mã'] },
   { id: 'commons', title: 'Ảnh Cà phê Giảng, bún chả, Hội quán Quảng Đông, Đền Bạch Mã, 87 Mã Mây, Ô Quan Chưởng', author: 'Amenoc, Valentin Orange, NKSTTSSHNVN, Donald Trung, Christophe95 / Wikimedia Commons', url: 'https://commons.wikimedia.org/', license: 'CC0 / CC BY-SA 4.0', usedIn: ['Di sản', 'Đêm phố cổ'] },
-  { id: 'yt_nhac_nen', title: "Nhạc nền: Angel's Dream – Aakash Gandhi (1 Hour Relaxing Piano Music)", author: 'Better Version (YouTube)', url: 'https://www.youtube.com/watch?v=QU_ZXKlBk9I', license: 'Nhúng YouTube', usedIn: ['Nhạc nền toàn trang'] },
+  { id: 'nhac_nen', title: 'Nhạc nền: Erik Satie – Gymnopédies, số 1 «Lent et douloureux»', author: 'Robin Alciatore / Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg', license: 'Public domain', usedIn: ['Nhạc nền toàn trang'] },
 ];
 export const SOURCE_PLACEHOLDER = '[CHƯA CÓ NỘI DUNG]';

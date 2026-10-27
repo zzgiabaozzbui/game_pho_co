@@ -146,10 +146,10 @@ export const CTA_COPY = {
 } as const;
 
 
-// Nhạc nền (YouTube, phát sau lần chạm đầu tiên); nguồn ghi trong sources.ts.
+// Nhạc nền (MP3, phát sau lần chạm đầu tiên — iOS cần play() trong cú chạm); nguồn ghi trong sources.ts.
 export const MUSIC = {
-  youtubeId: 'QU_ZXKlBk9I',
-  title: "Nhạc nền: Angel's Dream – Aakash Gandhi",
+  src: '/media/audio/gymnopedie-1.mp3',
+  title: 'Nhạc nền: Erik Satie – Gymnopédie số 1 (Robin Alciatore, piano)',
   on: '♪ Bật nhạc nền',
   off: '♪ Tắt nhạc nền',
 } as const;
