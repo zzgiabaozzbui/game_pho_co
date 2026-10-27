@@ -2,7 +2,7 @@
 
 import { useContext, useState } from 'react';
 import { QuestContext } from '@/lib/quest-store';
-import { LANDMARKS_DATA } from '@/content/landmarks';
+import { EXTRA_LANDMARKS, LANDMARKS_DATA } from '@/content/landmarks';
 import { LAYERS, STORY } from '@/content/story';
 import {
   PixelCotCoHaNoi,
@@ -17,7 +17,7 @@ import { ScrollCue } from '@/components/ui/ScrollCue';
 const HeroSection = ({
   onSelectLandmark,
 }: {
-  onSelectLandmark: (landmark: (typeof LANDMARKS_DATA)[number]) => void;
+  onSelectLandmark: (landmark: (typeof LANDMARKS_DATA)[number] | (typeof EXTRA_LANDMARKS)[number]) => void;
 }) => {
   const { isNightMode, toggleLandmark } = useContext(QuestContext);
   const [dialogueIdx, setDialogueIdx] = useState(0);
@@ -67,7 +67,10 @@ const HeroSection = ({
     if (found) {
       toggleLandmark(found.id, found.viName);
       onSelectLandmark(found);
+      return;
     }
+    const extra = EXTRA_LANDMARKS.find((l) => l.id === id);
+    if (extra) onSelectLandmark(extra);
   };
 
   const nextDialogue = () => {
@@ -271,10 +274,9 @@ const HeroSection = ({
         <div className="max-w-7xl mx-auto px-1 sm:px-2 flex items-end justify-center gap-0">
           {heroLandmarks.map((item) => {
             const BuildingSvg = item.Component;
-            const interactive = item.id === 'cot_co' || item.id === 'hoan_kiem';
             const className = `${item.widthClass} -mx-0.5 sm:-mx-1 relative group cursor-pointer transition-transform duration-200 hover:-translate-y-1.5 focus-visible:outline-4 focus-visible:outline-[#F4C95D] bg-transparent border-0 p-0 flex flex-col items-center`;
             const image = <div className="w-full"><BuildingSvg isNightMode={isNightMode} /></div>;
-            return interactive ? (
+            return (
               <button
                 key={item.id}
                 type="button"
@@ -288,10 +290,6 @@ const HeroSection = ({
                 </span>
                 {image}
               </button>
-            ) : (
-              <div key={item.id} aria-hidden="true" className={`${item.widthClass} -mx-0.5 sm:-mx-1 relative bg-transparent border-0 p-0 flex flex-col items-center`}>
-                {image}
-              </div>
             );
           })}
         </div>
@@ -306,7 +304,7 @@ const HeroSection = ({
               className="pointer-events-auto flex flex-col items-center bg-transparent border-0 p-0 cursor-pointer"
             >
               <span className="mb-1 max-w-[220px] px-3 py-1 rounded-xl bg-[#FFF1D0] text-[#252B36] border-3 border-[#252B36] shadow-[3px_3px_0px_#252B36] font-pixel text-base md:text-lg leading-tight text-center hover:bg-[#F4C95D]">
-                {dialogues[dialogueIdx]}
+                {STORY.s1.walkerLines[dialogueIdx % STORY.s1.walkerLines.length]}
               </span>
               <BackpackerAndCatSprite size={54} />
             </button>

@@ -1,4 +1,5 @@
 'use client';
+import { SourceRefs } from '@/components/ui/SourceRefs';
 
 import { useContext } from 'react';
 import { QuestContext } from '@/lib/quest-store';
@@ -45,7 +46,7 @@ const LandmarkModal = ({ landmark, onClose }) => {
             className="px-3.5 py-1.5 rounded-xl border-2 border-[#252B36] text-white font-pixel text-[22px] leading-none font-normal shrink-0"
             style={{ backgroundColor: landmark.cardColor }}
           >
-            #{landmark.code}
+            {landmark.extra ? 'GẦN TUYẾN' : `#${landmark.code}`}
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5 mb-1">
@@ -86,6 +87,7 @@ const LandmarkModal = ({ landmark, onClose }) => {
         <div className="p-4 rounded-2xl bg-white border-2 border-[#252B36] font-pixel text-[20px] leading-[1.3] mb-4">
           <p className="mb-2 text-[#252B36]">{landmark.shortDesc}</p>
           <p className="opacity-90">{landmark.history}</p>
+          <SourceRefs ids={landmark.sourceIds ?? []} className="mt-2 text-base opacity-80" />
         </div>
 
         {landmark.videoId && (
@@ -96,13 +98,13 @@ const LandmarkModal = ({ landmark, onClose }) => {
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <button
+          {!landmark.extra && <button
             type="button"
             onClick={() => toggleLandmark(landmark.id, landmark.viName)}
             className="flex-1 min-h-11 py-2.5 px-4 rounded-2xl bg-[#4F8A62] text-[#FFF1D0] border-3 border-[#252B36] shadow-[4px_4px_0px_#252B36] font-pixel text-[20px] sm:text-[22px] leading-none font-normal uppercase cursor-pointer"
           >
             {isSaved ? '✓ ĐÃ ĐÓNG DẤU' : '+ ĐÓNG DẤU ĐIỂM NÀY'}
-          </button>
+          </button>}
           <button
             type="button"
             onClick={onClose}

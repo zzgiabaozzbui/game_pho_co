@@ -6,6 +6,14 @@ export const STORY = {
     headline: 'Lịch trình trải nghiệm di sản thông minh',
     lead: 'Một ngày ở phố cổ trọn vẹn, không đứt gãy: không chỉ chơi mà còn hiểu văn hoá nơi mình đến.',
     instruction: 'Bắt đầu với lịch trình trong ngày',
+    // Bóng thoại của Phượt thủ đi dưới skyline (khác lời Mèo trong khung phía trên).
+    walkerLines: [
+      'Chạm vào từng công trình phía sau mình xem nào!',
+      'Hôm nay mình đi hết một ngày phố cổ, đi cùng không?',
+      'Sáng phố nghề, chiều di sản, tối dạo Hồ Gươm. Chốt!',
+      'Nhớ mang giày êm nhé, tuyến này toàn đi bộ đó.',
+      'Kéo xuống dưới, Mèo đã sắp sẵn lịch trình rồi!',
+    ],
     catDialogue: 'Rủ nhau thì hào hứng, nhưng đến ngày lại không biết đi đâu?',
     dialogues: [
       'Rủ nhau đi phố cổ thì hào hứng, nhưng đến ngày lại không biết đi đâu?',

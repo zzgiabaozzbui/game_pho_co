@@ -8,15 +8,7 @@ import { filterLandmarksByLayer } from '@/lib/layers';
 import { LandmarkCardSprite } from '@/components/pixel/LandmarkSprites';
 import { HangBacNay, HangBacXua, ThapRuaNay, ThapRuaXua } from '@/components/pixel/EraScenes';
 import { CraftItemSprite } from '@/components/pixel/CraftItemSprites';
-import { SOURCES } from '@/content/sources';
-
-// "Nguồn: [n]" trỏ vào danh sách Nguồn tư liệu đánh số ở cuối trang.
-const SourceRefs = ({ ids, className }: { ids: readonly string[]; className?: string }) =>
-  ids.length ? (
-    <p className={className}>
-      Nguồn: {ids.map((sid) => `[${SOURCES.findIndex((src) => src.id === sid) + 1}]`).join(' ')}
-    </p>
-  ) : null;
+import { SourceRefs } from '@/components/ui/SourceRefs';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { AssetPlaceholder, getAssetById } from '@/components/ui/AssetPlaceholder';
 import { ImageCompare } from '@/components/ui/ImageCompare';
