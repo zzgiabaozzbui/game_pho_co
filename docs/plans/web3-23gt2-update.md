@@ -126,3 +126,4 @@ Chưa xác minh được (giữ nguyên hoặc đã bỏ): Google Maps điểm/k
 Framer: project "Daring Daisy", trang chủ = code component `KyHoaPhoNghe.tsx` (thay `HanoiPixelQuest`, file cũ vẫn còn trong project). Site: https://daring-daisy-278589.framer.app — nút Tour Game hiện "Coming soon", không liên kết web 1 (yêu cầu người dùng 2026-10-27).
 Google Analytics 4 `G-5F3XNW6QQ0` gắn vào Custom Code (cuối <head>) của site Framer qua `framer/analytics.mjs` (2026-10-27), đã thấy hit `g/collect`.
 | F7 | Responsive mobile <640px (Codex): nút nhạc tròn 44px, toast gọn, hàng menu cuộn ngang trên mobile, caption xưa/nay 1 cột, pill S4 xuống dòng, bóng thoại nhỏ. Tag backup trước khi sửa: `web3-framer-v1` (2c3cf32) | DONE | 05c5a3c |
+Framer có thêm breakpoint Tablet 810 / Phone 390 (`framer/breakpoints.mjs`) — trước đó chỉ có Desktop 1200 nên Framer xuất `viewport width=1200`, điện thoại thấy bản desktop thu nhỏ.
