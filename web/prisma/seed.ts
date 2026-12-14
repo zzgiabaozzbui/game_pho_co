@@ -43,8 +43,8 @@ const stations: SeedStation[] = [
       "Đi về phía bắc vài bước, tìm con phố nơi xưa thợ làm chân đèn và đồ thờ bằng đồng — tên phố là một vật dùng để thắp sáng nhà thờ.",
     hintEn:
       "Head a few steps north to a street whose smiths once forged candlesticks — its name is an object used to bring light.",
-    lat: 21.03505,
-    lng: 105.84895,
+    lat: 21.0340758,
+    lng: 105.8511539,
     radiusM: 130,
     qrToken: "pc36-hang-bac-k7q2",
   },
@@ -68,8 +68,8 @@ const stations: SeedStation[] = [
       "Rẽ sang con phố song song phía tây, nơi những người thợ đan khung ghế, rèm che bằng tre mảnh — tên gọi gắn với một món đồ mỏng nhẹ che nắng.",
     hintEn:
       "Turn west onto a parallel lane where artisans wove fine bamboo frames and sun-screens — named after something thin and light.",
-    lat: 21.03585,
-    lng: 105.84855,
+    lat: 21.0327261,
+    lng: 105.8469125,
     radiusM: 120,
     qrToken: "pc36-hang-dieu-m3x8",
   },
@@ -93,8 +93,8 @@ const stations: SeedStation[] = [
       "Tiếp tục xuống nam, đến con phố buôn vải sơn đông nhất khu 36 phố phường, nơi tên gọi gợi ngay những cuộn vải treo đầy cửa hàng.",
     hintEn:
       "Continue south to the busiest fabric market lane of the old quarter, named after rolls of cloth hanging in shopfronts.",
-    lat: 21.03475,
-    lng: 105.84825,
+    lat: 21.0375183,
+    lng: 105.8471114,
     radiusM: 120,
     qrToken: "pc36-hang-cot-t9v4",
   },
@@ -103,7 +103,7 @@ const stations: SeedStation[] = [
     nameVi: "Phố Hàng Ngang",
     nameEn: "Hang Ngang Street",
     storyVi:
-      "Hàng Ngang cùng Hàng Đào tạo thành trục buôn bán sầm uất bậc nhất Thăng Long, chuyên vải vóc, quần áo. Mùa Thuật 1945, tại số 48 Hàng Ngang, Chủ tịch Hồ Chí Minh soạn thảo Tuyên ngôn Độc lập trước khi đọc tại Quảng trường Ba Đình.",
+      "Hàng Ngang cùng Hàng Đào tạo thành trục buôn bán sầm uất bậc nhất Thăng Long, chuyên vải vóc, quần áo. Mùa thu 1945, tại số 48 Hàng Ngang, Chủ tịch Hồ Chí Minh soạn thảo Tuyên ngôn Độc lập trước khi đọc tại Quảng trường Ba Đình.",
     storyEn:
       "Together with Hang Dao, Hang Ngang formed the busiest trading axis of Thang Long, famed for cloth and garments. In August 1945, at No. 48, Ho Chi Minh drafted the Declaration of Independence before reading it at Ba Dinh Square.",
     questionVi: "Sự kiện lịch sử quan trọng nào gắn với số 48 Hàng Ngang năm 1945?",
@@ -111,15 +111,15 @@ const stations: SeedStation[] = [
     options: [
       { vi: "Soạn thảo Tuyên ngôn Độc lập", en: "Drafting the Declaration of Independence" },
       { vi: "Khai mạc chợ Đồng Xuân", en: "Opening of Dong Xuan market" },
-      { vi: "Đúc chuộc chùa Cầu Đông", en: "Casting the Dong Co bell" },
+      { vi: "Đúc chuông chùa Cầu Đông", en: "Casting the Dong Co bell" },
     ],
     correctIndex: 0,
     hintVi:
       "Con phố kế bên chạy song song, xưa là nơi thợ đúc đồ đồng gia dụng như nồi, ấm, đĩa — tên phố là một kim loại quý.",
     hintEn:
       "The next parallel lane was home to casters of everyday copperware — pots, kettles, trays — and bears the name of a precious metal.",
-    lat: 21.03395,
-    lng: 105.84905,
+    lat: 21.0352178,
+    lng: 105.8500723,
     radiusM: 120,
     qrToken: "pc36-hang-ngang-r5n7",
   },
@@ -143,8 +143,8 @@ const stations: SeedStation[] = [
       "Đi tiếp về hướng nam, tìm con phố bán mọi thứ vải vóc từ tấm đến cuộn — chữ đầu tiên của tên phố cũng là chữ trong 'vải vóc'.",
     hintEn:
       "Keep heading south to a lane trading every kind of cloth by bolt or piece — its very name means fabric.",
-    lat: 21.03415,
-    lng: 105.84985,
+    lat: 21.0361008,
+    lng: 105.8476863,
     radiusM: 120,
     qrToken: "pc36-hang-dong-b2h6",
   },
@@ -168,8 +168,8 @@ const stations: SeedStation[] = [
       "Quay về phía tây một đoạn ngắn, tìm con phố của những người thợ hàn thiếc làm ấm trà, bình rượu — kim loại mềm sáng màu trắng bạc.",
     hintEn:
       "Walk a short way back west to the street of pewterers who made tea pots and wine flasks from a soft, silver-white metal.",
-    lat: 21.03235,
-    lng: 105.85115,
+    lat: 21.0355456,
+    lng: 105.8470504,
     radiusM: 120,
     qrToken: "pc36-hang-vai-w8d3",
   },
@@ -178,7 +178,7 @@ const stations: SeedStation[] = [
     nameVi: "Phố Hàng Thiếc",
     nameEn: "Hang Thiec Street",
     storyVi:
-      "Thợ Hàng Thiếc hàn gắn và chế tác đồ bằng thiếc: ấm tích, chum rượu, ống hút thiếc uống nước mát mùa hè. Tiếng 'thiếc' là kim loại mềm, sáng như bạc.",
+      "Thợ Hàng Thiếc hàn gắn và chế tác đồ bằng thiếc: ấm tích, chum rượu, ống hút thiếc uống nước mát mùa hè. Thiếc là kim loại mềm, sáng bóng như bạc.",
     storyEn:
       "Pewterers of Hang Thiec crafted and repaired tin goods: teapots, wine jars, even pewter straws for cool summer drinks.",
     questionVi: "Đồ vật nào dưới đây do thợ Hàng Thiếc làm ra?",
@@ -193,8 +193,8 @@ const stations: SeedStation[] = [
       "Xuống nam gặp con phố mang tên một dụng cụ đo lường — xưa đây là nơi chế tạo cân đòn, dây cân cho chợ đời.",
     hintEn:
       "Southward you'll meet a street named after a measuring tool — scale-makers once supplied the city's markets here.",
-    lat: 21.03275,
-    lng: 105.84955,
+    lat: 21.0336952,
+    lng: 105.8479265,
     radiusM: 120,
     qrToken: "pc36-hang-thiec-j4f9",
   },
@@ -218,8 +218,8 @@ const stations: SeedStation[] = [
       "Rẽ sang con phố nhỏ bên phải, nơi xưa sản xuất 'lược' — dụng cụ chải đầu bằng sừng trâu và gỗ ngọc am.",
     hintEn:
       "Turn into the small lane on the right where combs of buffalo horn and fragrant wood were once carved.",
-    lat: 21.03185,
-    lng: 105.84945,
+    lat: 21.033994,
+    lng: 105.8499357,
     radiusM: 120,
     qrToken: "pc36-hang-can-p6k1",
   },
@@ -243,8 +243,8 @@ const stations: SeedStation[] = [
       "Đi về phía nam tới con phố mang tên một loại củ gia vị thơm nồng, xưa chất đầy những rổ hành khô.",
     hintEn:
       "Head south to a street named after a pungent bulb — baskets of dried shallots once piled high here.",
-    lat: 21.03135,
-    lng: 105.85005,
+    lat: 21.0377886,
+    lng: 105.8479192,
     radiusM: 120,
     qrToken: "pc36-hang-luoc-c7t2",
   },
@@ -268,8 +268,8 @@ const stations: SeedStation[] = [
       "Một con phố nữa về phía nam, tên gọi ghép từ hai món đồ mây tre đan: cái đựng cơm và cái trải ngồi.",
     hintEn:
       "One more lane south, whose name pairs two woven bamboo items: a container and a sitting mat.",
-    lat: 21.03065,
-    lng: 105.85005,
+    lat: 21.0312718,
+    lng: 105.850071,
     radiusM: 120,
     qrToken: "pc36-hang-hanh-y3w8",
   },
@@ -293,8 +293,8 @@ const stations: SeedStation[] = [
       "Rẽ sang đông, tìm con phố mang tên thứ 'trắng muối' quý giá mà thuyền chở từ biển về bán ở đất kinh kỳ.",
     hintEn:
       "Turn east toward a street named after the precious white cargo carried from the sea to the royal city: salt.",
-    lat: 21.03015,
-    lng: 105.85045,
+    lat: 21.0322603,
+    lng: 105.8504274,
     radiusM: 120,
     qrToken: "pc36-to-tich-n9r5",
   },
@@ -318,8 +318,8 @@ const stations: SeedStation[] = [
       "Đi tiếp về đông bắc, đến phố của đường phèn, mứt trái cây — thứ ngọt ngào mà tên phố nói lên tất cả.",
     hintEn:
       "Northeast to the street of sugar crystals and candied fruit — sweetness spelled out right in its name.",
-    lat: 21.03085,
-    lng: 105.85185,
+    lat: 21.0347468,
+    lng: 105.8546374,
     radiusM: 120,
     qrToken: "pc36-hang-muoi-g6b3",
   },
@@ -328,7 +328,7 @@ const stations: SeedStation[] = [
     nameVi: "Phố Hàng Đường",
     nameEn: "Hang Duong Street",
     storyVi:
-      "Hàng Đường thiên đường ngọt của Hà Nội: đường phèn, mứt sen, bánh pía, ô mai. Nhà thờ họ và tiệm ô mai centuries-old vẫn hút khách mỗi độ Tết về.",
+      "Hàng Đường là thiên đường ngọt của Hà Nội: đường phèn, mứt sen, bánh pía, ô mai. Nhà thờ họ và những tiệm ô mai trăm năm tuổi vẫn hút khách mỗi độ Tết về.",
     storyEn:
       "Hang Duong is Hanoi's sweet paradise: rock sugar, lotus jam, pastries and preserved fruits. Century-old jam shops still draw crowds every Tet.",
     questionVi: "Hàng Đường nổi tiếng với nhóm mặt hàng nào?",
@@ -343,8 +343,8 @@ const stations: SeedStation[] = [
       "Theo dòng phố lên bắc, tới nơi thợ khâu buồm thuyền — tên phố là tấm vải lớn bắt gió cho thuyền rời bến.",
     hintEn:
       "Follow the street north to where sailmakers stitched great canvas — the street is named after the cloth that catches wind.",
-    lat: 21.03135,
-    lng: 105.85295,
+    lat: 21.0363047,
+    lng: 105.8496676,
     radiusM: 120,
     qrToken: "pc36-hang-duong-z5s9",
   },
@@ -365,11 +365,11 @@ const stations: SeedStation[] = [
     ],
     correctIndex: 0,
     hintVi:
-      "Chui xuống con phố nhỏ phía tây chợ Đồng Xuân, nơi xưa đóng quan tài gỗ — tên gọi nhắc tới một 'cái lò' và người nằm nghỉ.",
+      "Xuôi về phía đông nam hướng hồ Gươm, tới con phố xưa chuyên đóng quan tài gỗ — tên gọi nhắc tới một 'cái lò' và chiếc quan tài gỗ ('sũ').",
     hintEn:
-      "Slip into the small lane west of Dong Xuan market, where wooden coffins were once crafted — its name recalls a workshop and eternal rest.",
-    lat: 21.03285,
-    lng: 105.85385,
+      "Head southeast toward Hoan Kiem Lake to the street where wooden coffins were once crafted — its name recalls a workshop and eternal rest.",
+    lat: 21.0360408,
+    lng: 105.8523015,
     radiusM: 120,
     qrToken: "pc36-hang-buom-h2m6",
   },
@@ -393,8 +393,8 @@ const stations: SeedStation[] = [
       "Leo lên bắc qua mặt trước chợ Đồng Xuân, tìm phố bán khoai lang, khoai sọ — thức ăn dân dã nuôi sống kinh thành.",
     hintEn:
       "North past the front of Dong Xuan market lies a street selling sweet potatoes and taros — humble food that fed the capital.",
-    lat: 21.03095,
-    lng: 105.85435,
+    lat: 21.03131,
+    lng: 105.8556701,
     radiusM: 130,
     qrToken: "pc36-lo-su-q8v2",
   },
@@ -418,8 +418,8 @@ const stations: SeedStation[] = [
       "Rẽ phải theo vành chợ, vào con phố của những lọ thủy tinh, chai sành đựng rượu thuốc — tên phố là một đồ vật trong nhà bếp.",
     hintEn:
       "Turn right around the market into a street of glass bottles and stoneware jars — its name is a common kitchen item.",
-    lat: 21.03395,
-    lng: 105.85315,
+    lat: 21.0385781,
+    lng: 105.8492684,
     radiusM: 120,
     qrToken: "pc36-hang-khoai-e4y7",
   },
@@ -428,7 +428,7 @@ const stations: SeedStation[] = [
     nameVi: "Phố Hàng Chai",
     nameEn: "Hang Chai Street",
     storyVi:
-      "Thương hồn mua bán chai lọ, lục bình thủy tinh tụ về Hàng Chai ven sông. Những 'chai' đựng nước mắm, rượu thuốc xếp chồng cao vút như tháp.",
+      "Thương hồ mua bán chai lọ, lục bình thủy tinh tụ về Hàng Chai. Những chiếc chai đựng nước mắm, rượu thuốc từng xếp chồng cao vút như tháp.",
     storyEn:
       "Traders of bottles and glass jugs gathered at riverside Hang Chai. Fish-sauce jars and medicinal bottles stacked tall as towers.",
     questionVi: "Hàng Chai buôn bán đồ vật nào?",
@@ -443,8 +443,8 @@ const stations: SeedStation[] = [
       "Đi về cuối phố phía đông nam, tới nơi bày biện chĩnh — loại chum gốm đựng nước, tương. Tên phố gần như tiếng gọi món đồ đó.",
     hintEn:
       "Toward the southeast end find the street of ceramic water jars — its name almost calls out the item itself.",
-    lat: 21.03355,
-    lng: 105.85455,
+    lat: 21.0374715,
+    lng: 105.8477146,
     radiusM: 120,
     qrToken: "pc36-hang-chai-u7j4",
   },
@@ -453,7 +453,7 @@ const stations: SeedStation[] = [
     nameVi: "Phố Hàng Chĩnh",
     nameEn: "Hang Chinh Street",
     storyVi:
-      "Chĩnh gốm từ các lò village Gốm Sủ, Phù Lãng được thuyền chở về bày kín Hàng Chĩnh. Người Hà Nội mua chĩnh đựng nước mưa trong veo quanh năm.",
+      "Chĩnh gốm từ các làng gốm Hương Canh, Phù Lãng được thuyền chở về bày kín Hàng Chĩnh. Người Hà Nội mua chĩnh đựng nước mưa trong veo quanh năm.",
     storyEn:
       "Ceramic jars from Su and Phu Lang kilns arrived by boat to fill Hang Chinh. Hanoi families stored clear rainwater in them year-round.",
     questionVi: "Chĩnh là đồ gốm dùng để làm gì phổ biến nhất?",
@@ -468,8 +468,8 @@ const stations: SeedStation[] = [
       "Con phố kế bên bán thứ đặc sản theo mùa: con rươi thịt mỡ màng — dám thử mới là người Hà Nội chính gốc!",
     hintEn:
       "The next lane sells a seasonal delicacy: plump ragworms — only true Hanoians dare try them!",
-    lat: 21.03345,
-    lng: 105.85605,
+    lat: 21.0356567,
+    lng: 105.8542072,
     radiusM: 120,
     qrToken: "pc36-hang-chinh-a9l5",
   },
@@ -493,8 +493,8 @@ const stations: SeedStation[] = [
       "Xuống phía nam một chút, tới phố của bè gỗ trôi dạt theo sông về đây khai thác — tên phố gắn với 'cái bè'.",
     hintEn:
       "A little south lies the street of timber rafts floated downriver — its name comes straight from 'raft'.",
-    lat: 21.03295,
-    lng: 105.85555,
+    lat: 21.037451,
+    lng: 105.8479737,
     radiusM: 120,
     qrToken: "pc36-hang-ruoi-s3d8",
   },
@@ -518,8 +518,8 @@ const stations: SeedStation[] = [
       "Đi vòng về trung tâm phố cổ, tới con phố dài rực rỡ đèn lồng, đồ chơi truyền thống và hàng mã mỗi dịp lễ Tết.",
     hintEn:
       "Circle back to the long street blazing with lanterns, traditional toys and votive papers every festival.",
-    lat: 21.03215,
-    lng: 105.85605,
+    lat: 21.0330302,
+    lng: 105.853804,
     radiusM: 130,
     qrToken: "pc36-hang-be-v6g1",
   },
@@ -528,7 +528,7 @@ const stations: SeedStation[] = [
     nameVi: "Phố Hàng Mã",
     nameEn: "Hang Ma Street",
     storyVi:
-      "Hàng Mã rực sắc đỏ vàng: đồ mã cúng lễ, đèn lồng trung thu, mặt nạ, trom tống. Trước Trung thu, cả phố như bừng lên một 'lễ hội ánh sáng' trọn vẹn.",
+      "Hàng Mã rực sắc đỏ vàng: đồ mã cúng lễ, đèn lồng trung thu, mặt nạ, trống bỏi. Trước Trung thu, cả phố như bừng lên một 'lễ hội ánh sáng' trọn vẹn.",
     storyEn:
       "Hang Ma glows red and gold with votive paper, mid-autumn lanterns, masks and drums. Before the full moon festival, the whole street becomes a festival of light.",
     questionVi: "Hàng Mã rực rỡ nhất vào dịp nào?",
@@ -543,8 +543,8 @@ const stations: SeedStation[] = [
       "Đi về phía bắc ngắn ngủi, tới phố của những chiếc 'bồ' — chiếc thúng mây đựng thóc gạo.",
     hintEn:
       "A short walk north to the street of 'bo' — woven rattan tubs for storing rice.",
-    lat: 21.03255,
-    lng: 105.85055,
+    lat: 21.036621,
+    lng: 105.846553,
     radiusM: 140,
     qrToken: "pc36-hang-ma-f8n2",
   },
@@ -568,8 +568,8 @@ const stations: SeedStation[] = [
       "Đi về hướng hồ Gươm, qua con phố mang tên cây cầu gỗ bắc qua sông Tô Lịch xưa.",
     hintEn:
       "Head toward Hoan Kiem Lake through a street named after an old wooden bridge over the To Lich river.",
-    lat: 21.03345,
-    lng: 105.85215,
+    lat: 21.0338247,
+    lng: 105.8482309,
     radiusM: 120,
     qrToken: "pc36-hang-bo-x5k9",
   },
@@ -593,8 +593,8 @@ const stations: SeedStation[] = [
       "Xuống sát mép hồ Gươm về phía nam, tới phố của những chiếc khay son thếp — đồ cưới xa xưa của người Hà Nội.",
     hintEn:
       "Down to the lake edge southward, to the street of lacquered gilt trays — treasured wedding gifts of old Hanoi.",
-    lat: 21.02855,
-    lng: 105.85205,
+    lat: 21.0322265,
+    lng: 105.8529359,
     radiusM: 130,
     qrToken: "pc36-cau-go-l2t6",
   },
@@ -618,8 +618,8 @@ const stations: SeedStation[] = [
       "Đi lên hướng bắc men theo hồ, tới phố của trống lễ và tranh dân gian — tên phố là một nhạc cụ gõ.",
     hintEn:
       "Walk north along the lake to the street of ceremonial drums and folk prints — named after a percussion instrument.",
-    lat: 21.02615,
-    lng: 105.85115,
+    lat: 21.0257589,
+    lng: 105.8523023,
     radiusM: 130,
     qrToken: "pc36-hang-khay-o7w3",
   },
@@ -643,8 +643,8 @@ const stations: SeedStation[] = [
       "Đi ngang qua phố, tìm con phố bằng sợi cây 'gai' dệt vải thô — tên gọi là một loài cây sợi.",
     hintEn:
       "Cross over to a lane named after a fibrous plant once woven into coarse cloth.",
-    lat: 21.02705,
-    lng: 105.84915,
+    lat: 21.0305,
+    lng: 105.8496975,
     radiusM: 120,
     qrToken: "pc36-hang-trong-i4b8",
   },
@@ -653,9 +653,9 @@ const stations: SeedStation[] = [
     nameVi: "Phố Hàng Gai",
     nameEn: "Hang Gai Street",
     storyVi:
-      "Gai — sợi cây dai — được đem về Hàng Gai để dệt vải bố, dây thừng. Nay phố dẫn lên chùa Cầu Đông và là tuyến dạo hồ Gươm yêu thích của du khách.",
+      "Gai — sợi cây dai — được đem về Hàng Gai để dệt vải bố, dây thừng. Về sau phố nổi tiếng nghề tiện gỗ, in sách và lụa tơ tằm ngay sát bờ bắc hồ Gươm.",
     storyEn:
-      "Hemp fiber was brought to Hang Gai for weaving coarse cloth and rope. The street now leads to Cau Dong pagoda and a beloved lake promenade.",
+      "Hemp fiber was brought to Hang Gai for weaving coarse cloth and rope. Later famed for wood-turning, book printing and silk shops right by the northern shore of Hoan Kiem Lake.",
     questionVi: "Sợi gai ở Hàng Gai dùng chủ yếu để làm gì?",
     questionEn: "What was hemp fiber mainly used for here?",
     options: [
@@ -668,8 +668,8 @@ const stations: SeedStation[] = [
       "Con phố song song phía nam bán 'hoa bông' — sợi bông trắng muốt làm chăn gối ấm áp mùa đông Hà Nội.",
     hintEn:
       "The parallel street south traded cotton — soft white fluff for warm Hanoi winter quilts.",
-    lat: 21.02955,
-    lng: 105.84995,
+    lat: 21.031667,
+    lng: 105.8496877,
     radiusM: 120,
     qrToken: "pc36-hang-gai-d9h4",
   },
@@ -678,7 +678,7 @@ const stations: SeedStation[] = [
     nameVi: "Phố Hàng Bông",
     nameEn: "Hang Bong Street",
     storyVi:
-      "Hàng Bông buôn bông vải, chăn ga gối đắp chăn. Phố dài nối Hàng Gai tới Hàng Cót, nay còn nổi tiếng tiệm bánh và tranh ảnh.",
+      "Hàng Bông xưa chuyên bật bông, buôn bông vải và làm chăn ga gối đệm ấm áp. Phố dài nối từ bờ hồ Gươm tới Cửa Nam, nay sầm uất cửa hiệu và phòng tranh.",
     storyEn:
       "Hang Bong traded raw cotton, quilts and pillows. Stretching from Hang Gai to Hang Cot, it now hosts beloved bakeries and galleries.",
     questionVi: 'Chữ "Bông" trong Hàng Bông chỉ nguyên liệu gì?',
@@ -693,8 +693,8 @@ const stations: SeedStation[] = [
       "Đi về phía tây, tới con phố mang tên con gia cầm quen thuộc bữa cơm Việt — xưa là chợ gà sống.",
     hintEn:
       "Westward to a street named after the familiar bird of Vietnamese dinners — once a live poultry market.",
-    lat: 21.03005,
-    lng: 105.84785,
+    lat: 21.0292323,
+    lng: 105.8451502,
     radiusM: 130,
     qrToken: "pc36-hang-bong-k5r1",
   },
@@ -703,7 +703,7 @@ const stations: SeedStation[] = [
     nameVi: "Phố Hàng Gà",
     nameEn: "Hang Ga Street",
     storyVi:
-      "Tiếng gáy gà gà ran khắp Hàng Gà xưa kia nơi bán gà giống, gà thịt. Ngày nay phố lặng lẽ hơn với các cửa hàng tre đan và quán ăn dân dã.",
+      "Tiếng gà gáy râm ran khắp Hàng Gà xưa kia nơi bán gà giống, gà thịt và gia cầm. Ngày nay phố bình yên hơn với các cửa hàng truyền thống và quán ăn dân dã.",
     storyEn:
       "Crowed roosters once filled Hang Ga, the live poultry market. Today it is quieter, lined with bamboo shops and homestyle eateries.",
     questionVi: "Hàng Gà xưa là nơi buôn bán gì?",
@@ -718,8 +718,8 @@ const stations: SeedStation[] = [
       "Một con phố nữa về phía đông nam, tên gọi là loại chiếu cói trải giường — nơi bày bán chiếu làng Trúc Ninh nổi tiếng.",
     hintEn:
       "One more lane southeast named after a sleeping mat — famous mats from Truc Ninh village were piled high here.",
-    lat: 21.03045,
-    lng: 105.84655,
+    lat: 21.034556,
+    lng: 105.84703,
     radiusM: 120,
     qrToken: "pc36-hang-ga-t1y6",
   },
@@ -743,8 +743,8 @@ const stations: SeedStation[] = [
       "Đi lên phía bắc, tới phố của than hồng sưởi ấm mùa đông — tên gọi là thứ nhiên liệu đen bóng.",
     hintEn:
       "North to a street named after the glossy black fuel that warmed Hanoi winters: charcoal.",
-    lat: 21.02955,
-    lng: 105.84685,
+    lat: 21.0373143,
+    lng: 105.852105,
     radiusM: 120,
     qrToken: "pc36-hang-chieu-m7e2",
   },
@@ -753,7 +753,7 @@ const stations: SeedStation[] = [
     nameVi: "Phố Hàng Than",
     nameEn: "Hang Than Street",
     storyVi:
-      "Than than củi chất cao như núi trên Hàng Than xưa. Nay phố nổi tiếng bánh cuốn nóng và dẫn tới hồ Trúc Bạch xanh mát.",
+      "Than củi, than hoa từng chất cao như núi trên Hàng Than xưa. Nay phố nổi tiếng với bánh cốm, bánh cuốn nóng và dẫn lên phía bắc khu phố cổ.",
     storyEn:
       "Charcoal piles rose like hills on old Hang Than. Today the street is loved for hot steamed rice rolls and leads to tranquil Truc Bach lake.",
     questionVi: "Hàng Than ngày nay nổi tiếng với món ăn nào?",
@@ -768,8 +768,8 @@ const stations: SeedStation[] = [
       "Con phố bên cạnh bán sợi bún trắng ngần — nguyên liệu của bún thang, bún chả Hà thành.",
     hintEn:
       "The neighboring street sold snowy vermicelli strands — base of Hanoi's bun thang and bun cha.",
-    lat: 21.03745,
-    lng: 105.84485,
+    lat: 21.0420377,
+    lng: 105.8472022,
     radiusM: 130,
     qrToken: "pc36-hang-than-w4s7",
   },
@@ -793,8 +793,8 @@ const stations: SeedStation[] = [
       "Đi về hướng đông nam, tới phố mang tên loại hạt đậu bổ dưỡng — nơi gần Ô Quan Chưởng và đường tàu cũ.",
     hintEn:
       "Southeast to a street named after nutritious beans, near the Old East Gate and the old railway spur.",
-    lat: 21.03685,
-    lng: 105.84335,
+    lat: 21.0424057,
+    lng: 105.8452738,
     radiusM: 130,
     qrToken: "pc36-hang-bun-j8q4",
   },
@@ -818,8 +818,8 @@ const stations: SeedStation[] = [
       "Xuống về phía nam lòng chảo phố cổ, tới con phố tre — mây xanh mát ven bờ sông xưa.",
     hintEn:
       "Down into the bowl of the old quarter, to a bamboo-green lane along the former riverbank.",
-    lat: 21.03555,
-    lng: 105.84415,
+    lat: 21.0402888,
+    lng: 105.8485616,
     radiusM: 130,
     qrToken: "pc36-hang-dau-c2v9",
   },
@@ -843,8 +843,8 @@ const stations: SeedStation[] = [
       "Đi về phía nam gần hồ Gươm, tới phố làm quạt giấy, quạt lụa xòe hình bán nguyệt.",
     hintEn:
       "South near Hoan Kiem lake, to the street of paper and silk fans unfolding in half moons.",
-    lat: 21.02995,
-    lng: 105.85165,
+    lat: 21.0337705,
+    lng: 105.8548017,
     radiusM: 120,
     qrToken: "pc36-hang-tre-b6n3",
   },
@@ -868,8 +868,8 @@ const stations: SeedStation[] = [
       "Men theo bờ đông hồ Gươm lên bắc, tới phố nhuộm vải 'màu đào' hồng thắm — nay là phố đi bộ sôi động nhất Hà Nội.",
     hintEn:
       "Along the east bank of the lake northward, to the street of peach-red dyed silk — now Hanoi's liveliest walking street.",
-    lat: 21.02705,
-    lng: 105.85255,
+    lat: 21.0327247,
+    lng: 105.8493757,
     radiusM: 120,
     qrToken: "pc36-hang-quat-y9f5",
   },
@@ -893,8 +893,8 @@ const stations: SeedStation[] = [
       "Trạm cuối: quay lên phía bắc chợ Đồng Xuân, tìm con phố nhỏ của những thùng mắm cá cơm thơm nồng biển khơi.",
     hintEn:
       "Final station: back north of Dong Xuan market, find the small lane of anchovy fish-sauce barrels breathing the open sea.",
-    lat: 21.02885,
-    lng: 105.85275,
+    lat: 21.0339938,
+    lng: 105.8507144,
     radiusM: 130,
     qrToken: "pc36-hang-dao-p3j8",
   },
@@ -917,8 +917,8 @@ const stations: SeedStation[] = [
     hintVi:
       "Bạn đã đi trọn 36 phố phường! Kho báu văn hóa đang chờ mở ra.",
     hintEn: "You have walked all 36 streets! The cultural treasure awaits.",
-    lat: 21.03375,
-    lng: 105.85065,
+    lat: 21.0337902,
+    lng: 105.8538676,
     radiusM: 120,
     qrToken: "pc36-hang-mam-r6t1",
   },

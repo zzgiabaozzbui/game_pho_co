@@ -1,0 +1,508 @@
+[
+  {
+    "slug": "hang-bac",
+    "lng": 105.8511539,
+    "lat": 21.0340758,
+    "osmWayId": 772105643,
+    "osmNodeId": 2218304268,
+    "sourceName": "Phố Hàng Bạc",
+    "matchedWayIds": [
+      772105643,
+      1217015186,
+      1563464899,
+      1192793478,
+      1563464898,
+      1559821703,
+      1563464897,
+      1564019634,
+      1350832424,
+      1563464900,
+      1564019635,
+      1559821702
+    ]
+  },
+  {
+    "slug": "hang-dieu",
+    "lng": 105.8469125,
+    "lat": 21.0327261,
+    "osmWayId": 28103099,
+    "osmNodeId": 6658834911,
+    "sourceName": "Phố Hàng Điếu",
+    "matchedWayIds": [
+      28103099
+    ]
+  },
+  {
+    "slug": "hang-cot",
+    "lng": 105.8471114,
+    "lat": 21.0375183,
+    "osmWayId": 11855906,
+    "osmNodeId": 4023188015,
+    "sourceName": "Phố Hàng Cót",
+    "matchedWayIds": [
+      11855906,
+      9963509,
+      1571885589,
+      1512777150,
+      1571885587,
+      1573895076
+    ]
+  },
+  {
+    "slug": "hang-ngang",
+    "lng": 105.8500723,
+    "lat": 21.0352178,
+    "osmWayId": 10230560,
+    "osmNodeId": 6668103977,
+    "sourceName": "Phố Hàng Ngang",
+    "matchedWayIds": [
+      10230560,
+      1560082036,
+      1560082037
+    ]
+  },
+  {
+    "slug": "hang-dong",
+    "lng": 105.8476863,
+    "lat": 21.0361008,
+    "osmWayId": 399593682,
+    "osmNodeId": 10881059373,
+    "sourceName": "Phố Hàng Đồng",
+    "matchedWayIds": [
+      399593682
+    ]
+  },
+  {
+    "slug": "hang-vai",
+    "lng": 105.8470504,
+    "lat": 21.0355456,
+    "osmWayId": 707175951,
+    "osmNodeId": 84782319,
+    "sourceName": "Phố Hàng Vải",
+    "matchedWayIds": [
+      707175951,
+      28103123
+    ]
+  },
+  {
+    "slug": "hang-thiec",
+    "lng": 105.8479265,
+    "lat": 21.0336952,
+    "osmWayId": 10230468,
+    "osmNodeId": 14188605265,
+    "sourceName": "Phố Hàng Thiếc",
+    "matchedWayIds": [
+      10230468,
+      1559821708,
+      1559821709
+    ]
+  },
+  {
+    "slug": "hang-can",
+    "lng": 105.8499357,
+    "lat": 21.033994,
+    "osmWayId": 28102774,
+    "osmNodeId": 84782080,
+    "sourceName": "Hàng Cân",
+    "matchedWayIds": [
+      28102774
+    ]
+  },
+  {
+    "slug": "hang-luoc",
+    "lng": 105.8479192,
+    "lat": 21.0377886,
+    "osmWayId": 28102779,
+    "osmNodeId": 317968640,
+    "sourceName": "Phố Hàng Lược",
+    "matchedWayIds": [
+      28102779,
+      1296022093
+    ]
+  },
+  {
+    "slug": "hang-hanh",
+    "lng": 105.850071,
+    "lat": 21.0312718,
+    "osmWayId": 764854187,
+    "osmNodeId": 4023205756,
+    "sourceName": "Ngõ Hàng Hành",
+    "matchedWayIds": [
+      764854187
+    ]
+  },
+  {
+    "slug": "to-tich",
+    "lng": 105.8504274,
+    "lat": 21.0322603,
+    "osmWayId": 399604729,
+    "osmNodeId": 6650625745,
+    "sourceName": "Phố Tố Tịch",
+    "matchedWayIds": [
+      399604729
+    ]
+  },
+  {
+    "slug": "hang-muoi",
+    "lng": 105.8546374,
+    "lat": 21.0347468,
+    "osmWayId": 29424130,
+    "osmNodeId": 6601411958,
+    "sourceName": "Phố Hàng Muối",
+    "matchedWayIds": [
+      29424130,
+      1360846561
+    ]
+  },
+  {
+    "slug": "hang-duong",
+    "lng": 105.8496676,
+    "lat": 21.0363047,
+    "osmWayId": 10230597,
+    "osmNodeId": 14191040994,
+    "sourceName": "Phố Hàng Đường",
+    "matchedWayIds": [
+      10230597,
+      1230501403,
+      1560082041,
+      1560082038,
+      1560082039,
+      1560082040
+    ]
+  },
+  {
+    "slug": "hang-buom",
+    "lng": 105.8523015,
+    "lat": 21.0360408,
+    "osmWayId": 1298765553,
+    "osmNodeId": 5927909817,
+    "sourceName": "Phố Hàng Buồm",
+    "matchedWayIds": [
+      1298765553,
+      605234798,
+      28102739
+    ]
+  },
+  {
+    "slug": "lo-su",
+    "lng": 105.8556701,
+    "lat": 21.03131,
+    "osmWayId": 702862900,
+    "osmNodeId": 14188630006,
+    "sourceName": "Phố Lò Sũ",
+    "matchedWayIds": [
+      702862900,
+      1223405455,
+      11706025,
+      601451019,
+      1559824853,
+      1559824850,
+      1559824854,
+      1559824849,
+      1572096882,
+      1572096878
+    ]
+  },
+  {
+    "slug": "hang-khoai",
+    "lng": 105.8492684,
+    "lat": 21.0385781,
+    "osmWayId": 773077657,
+    "osmNodeId": 6579567185,
+    "sourceName": "Phố Hàng Khoai",
+    "matchedWayIds": [
+      773077657,
+      28924645,
+      722097020
+    ]
+  },
+  {
+    "slug": "hang-chai",
+    "lng": 105.8477146,
+    "lat": 21.0374715,
+    "osmWayId": 399595302,
+    "osmNodeId": 6579518930,
+    "sourceName": "Phố Hàng Chai",
+    "matchedWayIds": [
+      399595302
+    ]
+  },
+  {
+    "slug": "hang-chinh",
+    "lng": 105.8542072,
+    "lat": 21.0356567,
+    "osmWayId": 136528935,
+    "osmNodeId": 1497603115,
+    "sourceName": "Phố Hàng Chĩnh",
+    "matchedWayIds": [
+      136528935
+    ]
+  },
+  {
+    "slug": "hang-ruoi",
+    "lng": 105.8479737,
+    "lat": 21.037451,
+    "osmWayId": 399594704,
+    "osmNodeId": 4023188016,
+    "sourceName": "Phố Hàng Rươi",
+    "matchedWayIds": [
+      399594704
+    ]
+  },
+  {
+    "slug": "hang-be",
+    "lng": 105.853804,
+    "lat": 21.0330302,
+    "osmWayId": 399591853,
+    "osmNodeId": 309674434,
+    "sourceName": "Phố Hàng Bè",
+    "matchedWayIds": [
+      399591853,
+      1223433358
+    ]
+  },
+  {
+    "slug": "hang-ma",
+    "lng": 105.846553,
+    "lat": 21.036621,
+    "osmWayId": 722096878,
+    "osmNodeId": 6408216168,
+    "sourceName": "Phố Hàng Mã",
+    "matchedWayIds": [
+      722096878,
+      28103074,
+      1240929895,
+      1240929896
+    ]
+  },
+  {
+    "slug": "hang-bo",
+    "lng": 105.8482309,
+    "lat": 21.0338247,
+    "osmWayId": 28103110,
+    "osmNodeId": 13788383350,
+    "sourceName": "Phố Hàng Bồ",
+    "matchedWayIds": [
+      28103110,
+      710311036,
+      1559821704,
+      1559821707,
+      1559821705,
+      1559821706
+    ]
+  },
+  {
+    "slug": "cau-go",
+    "lng": 105.8529359,
+    "lat": 21.0322265,
+    "osmWayId": 1346109784,
+    "osmNodeId": 12450568023,
+    "sourceName": "Phố Cầu Gỗ",
+    "matchedWayIds": [
+      1346109784,
+      1346110017,
+      1346109783,
+      1346111657,
+      1559798735,
+      1559798734
+    ]
+  },
+  {
+    "slug": "hang-khay",
+    "lng": 105.8523023,
+    "lat": 21.0257589,
+    "osmWayId": 27933445,
+    "osmNodeId": 12408809720,
+    "sourceName": "Phố Hàng Khay",
+    "matchedWayIds": [
+      27933445,
+      1559269543,
+      1559269544
+    ]
+  },
+  {
+    "slug": "hang-trong",
+    "lng": 105.8496975,
+    "lat": 21.0305,
+    "osmWayId": 708601342,
+    "osmNodeId": 6658650123,
+    "sourceName": "Phố Hàng Trống",
+    "matchedWayIds": [
+      708601342,
+      28102089,
+      211893097,
+      1564631516,
+      1559810509,
+      1563683330,
+      1563683331,
+      1559810508
+    ]
+  },
+  {
+    "slug": "hang-gai",
+    "lng": 105.8496877,
+    "lat": 21.031667,
+    "osmWayId": 28102098,
+    "osmNodeId": 4023176260,
+    "sourceName": "Phố Hàng Gai",
+    "matchedWayIds": [
+      28102098,
+      211895005,
+      1217913911,
+      1560082045,
+      1560082044
+    ]
+  },
+  {
+    "slug": "hang-bong",
+    "lng": 105.8451502,
+    "lat": 21.0292323,
+    "osmWayId": 211891422,
+    "osmNodeId": 6648113976,
+    "sourceName": "Phố Hàng Bông",
+    "matchedWayIds": [
+      211891422,
+      1217914166,
+      1217914500,
+      1217914838,
+      770552092,
+      1135436651,
+      1135436652,
+      1135436650,
+      1217914077,
+      1563461336,
+      1563461335,
+      1563461332,
+      1082226009,
+      1563461331,
+      1563461333,
+      1563461334
+    ]
+  },
+  {
+    "slug": "hang-ga",
+    "lng": 105.84703,
+    "lat": 21.034556,
+    "osmWayId": 28103103,
+    "osmNodeId": 6659194071,
+    "sourceName": "Phố Hàng Gà",
+    "matchedWayIds": [
+      28103103,
+      708654856
+    ]
+  },
+  {
+    "slug": "hang-chieu",
+    "lng": 105.852105,
+    "lat": 21.0373143,
+    "osmWayId": 28924655,
+    "osmNodeId": 1497603137,
+    "sourceName": "Phố Hàng Chiếu",
+    "matchedWayIds": [
+      28924655
+    ]
+  },
+  {
+    "slug": "hang-than",
+    "lng": 105.8472022,
+    "lat": 21.0420377,
+    "osmWayId": 705790035,
+    "osmNodeId": 14282036306,
+    "sourceName": "Phố Hàng Than",
+    "matchedWayIds": [
+      705790035,
+      37458809,
+      1146444069,
+      1050235514,
+      28102768,
+      954542123,
+      1573895052,
+      1573329788,
+      1573895054
+    ]
+  },
+  {
+    "slug": "hang-bun",
+    "lng": 105.8452738,
+    "lat": 21.0424057,
+    "osmWayId": 11553953,
+    "osmNodeId": 6631814294,
+    "sourceName": "Phố Hàng Bún",
+    "matchedWayIds": [
+      11553953,
+      1574341104,
+      1217926393,
+      1217926465,
+      1336987281,
+      1574341105
+    ]
+  },
+  {
+    "slug": "hang-dau",
+    "lng": 105.8485616,
+    "lat": 21.0402888,
+    "osmWayId": 37449529,
+    "osmNodeId": 324286168,
+    "sourceName": "Phố Hàng Đậu",
+    "matchedWayIds": [
+      37449529,
+      1217929464,
+      1217929839,
+      514641121,
+      1571885591
+    ]
+  },
+  {
+    "slug": "hang-tre",
+    "lng": 105.8548017,
+    "lat": 21.0337705,
+    "osmWayId": 85608572,
+    "osmNodeId": 6641771864,
+    "sourceName": "Phố Hàng Tre",
+    "matchedWayIds": [
+      85608572,
+      964350821,
+      1559824851,
+      1559824852
+    ]
+  },
+  {
+    "slug": "hang-quat",
+    "lng": 105.8493757,
+    "lat": 21.0327247,
+    "osmWayId": 28103118,
+    "osmNodeId": 12551368070,
+    "sourceName": "Phố Hàng Quạt",
+    "matchedWayIds": [
+      28103118
+    ]
+  },
+  {
+    "slug": "hang-dao",
+    "lng": 105.8507144,
+    "lat": 21.0339938,
+    "osmWayId": 399590843,
+    "osmNodeId": 14191040990,
+    "sourceName": "Phố Hàng Đào",
+    "matchedWayIds": [
+      399590843,
+      1560082033,
+      1560082032,
+      1560082034,
+      1560082035
+    ]
+  },
+  {
+    "slug": "hang-mam",
+    "lng": 105.8538676,
+    "lat": 21.0337902,
+    "osmWayId": 80729001,
+    "osmNodeId": 6045788864,
+    "sourceName": "Phố Hàng Mắm",
+    "matchedWayIds": [
+      80729001,
+      10230410,
+      703211266
+    ]
+  }
+]

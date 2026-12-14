@@ -1,0 +1,14 @@
+Geographic data: Copyright OpenStreetMap contributors.
+https://www.openstreetmap.org/copyright
+
+The geographic database is made available under the Open Data Commons
+Open Database License (ODbL) 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+osm-source.json is the unmodified bounded Overpass response used for this game.
+The source query, timestamp, hash, normalisation and station placement logic
+are supplied in MAP-SOURCES.md and scripts/fetch-map.mjs in the source package.
+The game includes no live OSM tile downloading or map API requests.
+
+Building heights without OSM height/building:levels tags are visual estimates.
+Ground elevation is flat; this release does not claim measured DEM terrain.

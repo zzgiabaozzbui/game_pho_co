@@ -24,3 +24,12 @@ loot-images/
 /web 3/framer/*.html
 /web 3/framer/*.framer.js
 /web 3/framer/.assets-cache.json
+
+# build/test output của mọi project con
+.next/
+dist/
+.playwright-mcp/
+test-results/
+tsconfig.tsbuildinfo
+# clone repo ngoài, không sửa — clone lại: git clone https://github.com/AliBahaari/kprverse kprverse-ali
+/kprverse-ali/
