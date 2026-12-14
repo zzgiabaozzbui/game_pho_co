@@ -9,7 +9,7 @@ Hỗ trợ chơi tự do thứ tự hoặc chế độ thử thách **Chuyến n
 Yêu cầu Node.js `20.19+` hoặc `22.12+` (khuyến nghị Node.js 24 LTS).
 
 ```powershell
-cd game-3d
+cd side-projects/game-3d
 npm ci
 npm run dev -- --port 4173
 ```
@@ -23,7 +23,7 @@ npm run dev -- --host 0.0.0.0 --port 4173
 ## 2. Kiểm thử, Build & Triển khai Thực tế (Production)
 
 ```powershell
-cd game-3d
+cd side-projects/game-3d
 npm test
 npm run build
 npm start

@@ -36,5 +36,5 @@
 | :--- | :--- | :--- |
 | `crystal.webp` | 403 Forbidden | Replaced with high-res 3D Kai Crystal procedural asset & video overlay |
 | `character-1.png` | 403 Forbidden | Replaced with verified `face-traits.webp` and `card-left-01.webp` |
-| `Background.jpg` (Ali repo)| 404 on KPR CDN | Handled by local fallback in `/kprverse-ali/public/Background.jpg` |
+| `Background.jpg` (Ali repo)| 404 on KPR CDN | Handled by local fallback in `/references/kprverse-ali/public/Background.jpg` |
 | Raw KTX2 GPU textures | Requires special WebGL transcoder | Handled via lossless WebP textures (`/images/compressed/webp/...`) which render universally across all browsers |

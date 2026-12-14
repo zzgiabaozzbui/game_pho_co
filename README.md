@@ -12,11 +12,11 @@ giải **câu đố văn hóa** để nhận **gợi ý** sang trạm kế, hoà
 | Thư mục | Vai trò | Ghi chú |
 |---|---|---|
 | `web/` | **CHÍNH** — app truy tìm kho báu (Next.js 16 + Prisma) | Deploy Docker; mọi tài liệu dưới đây nói về thư mục này. Các route `landing*`, `kpr`, `web-2` trong `web/src/app/` là bản thử giao diện, không thuộc luồng chơi |
-| `game-3d/` | Phụ — game 3D độc lập "Phố ký ức" (Three.js) | Không dùng DB/API của `web/`; xem `game-3d/AGENTS.md` |
-| `web 3/` | Phụ — site trình bày môn học "Ký họa phố nghề" (Next.js + Framer) | Tài liệu `docs/web3/` |
-| `web 2/` | Phụ — bản nháp interactive story môn T04 | Tài liệu `docs/T04-*.md` |
-| `kprverse-ali/` | Tham khảo — clone repo ngoài, git-ignored (`git clone https://github.com/AliBahaari/kprverse kprverse-ali`) | Phân tích ở `docs/kprverse-analysis.md`; không sửa |
-| `landing-page-example/`, `journey-map.*`, `landing-3-*.png` | Tham khảo — ảnh/video mẫu, ảnh chụp màn hình | Không phải mã nguồn |
+| `side-projects/game-3d/` | Phụ — game 3D độc lập "Phố ký ức" (Three.js) | Không dùng DB/API của `web/`; xem `side-projects/game-3d/AGENTS.md` |
+| `side-projects/web-3/` | Phụ — site trình bày môn học "Ký họa phố nghề" (Next.js + Framer) | Tài liệu `docs/web3/`; Vercel Root Directory = `side-projects/web-3` |
+| `side-projects/web-2/` | Phụ — bản nháp interactive story môn T04 | Tài liệu `docs/T04-*.md` |
+| `references/kprverse-ali/` | Tham khảo — clone repo ngoài, git-ignored (`git clone https://github.com/AliBahaari/kprverse references/kprverse-ali`) | Phân tích ở `docs/kprverse-analysis.md`; không sửa |
+| `references/` (`landing-page-example/`, `journey-map.html`, `screenshots/`) | Tham khảo — ảnh/video mẫu, ảnh chụp màn hình | Không phải mã nguồn |
 
 ## Tính năng MVP
 

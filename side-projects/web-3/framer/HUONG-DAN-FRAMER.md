@@ -5,7 +5,7 @@ File cần dùng: `framer/ky-hoa-pho-nghe.html`. Đây là toàn bộ trang chí
 ## Tạo lại file sau khi sửa nội dung
 
 ```bash
-cd "web 3"
+cd side-projects/web-3
 npm run framer
 ```
 

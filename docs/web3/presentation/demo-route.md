@@ -13,6 +13,6 @@
 
 ## Nếu lỗi thì làm gì
 
-- **Mất mạng:** chuyển sang bản local đã build và chạy thử trước buổi học theo [hướng dẫn triển khai](../deploy.md) (`cd "web 3"`, `npm run start`, mở `http://localhost:3003`). Đừng chờ đến lúc mất mạng mới build hoặc tải dependencies. Media thật chỉ có nếu nhóm đã đưa file vào bản build.
+- **Mất mạng:** chuyển sang bản local đã build và chạy thử trước buổi học theo [hướng dẫn triển khai](../deploy.md) (`cd side-projects/web-3`, `npm run start`, mở `http://localhost:3003`). Đừng chờ đến lúc mất mạng mới build hoặc tải dependencies. Media thật chỉ có nếu nhóm đã đưa file vào bản build.
 - **Một tương tác không hoạt động:** thử lại một lần; nếu vẫn lỗi, chuyển sang [NHÓM ĐIỀN: đường dẫn video dự phòng đã quay] hoặc ảnh [T11 S1–S6](../qa/) và giải thích trạng thái mong muốn. Ảnh tĩnh chỉ chứng minh giao diện lúc chụp, không chứng minh thao tác hoạt động.
 - **Video dự phòng chưa có:** dùng sáu ảnh S1–S6 và nói rõ đây là bản chụp QA. Nhóm phải quay video cuối 2–4 phút cho bài nộp.

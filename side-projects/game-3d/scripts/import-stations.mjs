@@ -1,9 +1,9 @@
 /** Read literals through the TypeScript AST. Never imports or executes the seed. */
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-const require = createRequire(new URL('../../web/package.json', import.meta.url));
+const require = createRequire(new URL('../../../web/package.json', import.meta.url));
 const ts = require('typescript');
-const source = await readFile(new URL('../../web/prisma/seed.ts', import.meta.url), 'utf8');
+const source = await readFile(new URL('../../../web/prisma/seed.ts', import.meta.url), 'utf8');
 const ast = ts.createSourceFile('seed.ts', source, ts.ScriptTarget.Latest, true);
 let array;
 function visit(node) {
@@ -33,6 +33,6 @@ try {
     const re = new RegExp(`(slug:\\s*"${loc.slug}"[\\s\\S]*?lat:\\s*)[0-9.]+(,\\s*\\r?\\n\\s*lng:\\s*)[0-9.]+`);
     updatedSeed = updatedSeed.replace(re, `$1${loc.lat}$2${loc.lng}`);
   }
-  if (updatedSeed !== source) await writeFile(new URL('../../web/prisma/seed.ts', import.meta.url), updatedSeed);
+  if (updatedSeed !== source) await writeFile(new URL('../../../web/prisma/seed.ts', import.meta.url), updatedSeed);
 } catch { /* Optional coordinate sync when station-locations.json exists. */ }
 console.log(`Imported ${stations.length} stations without QR tokens or database access.`);

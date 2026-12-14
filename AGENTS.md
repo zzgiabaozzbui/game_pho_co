@@ -16,7 +16,7 @@ Từ ngữ chuẩn trong code/docs: *trạm* (station = 1 phố), *gợi ý* (hi
 
 ## Trạng thái hiện tại
 
-- **Project chính là `web/`**; `game-3d/`, `web 3/`, `web 2/` là project phụ, `kprverse-ali/` + `landing-page-example/` chỉ để tham khảo — bảng đầy đủ ở mục "Bản đồ repo" trong `README.md`. Việc không nói rõ thư mục thì mặc định là `web/`.
+- **Project chính là `web/`**; project phụ nằm trong `side-projects/` (`game-3d`, `web-3`, `web-2`), đồ tham khảo trong `references/` (không sửa); tài liệu cũ trong `docs/plans/` còn ghi đường dẫn cũ `web 3/`, `web 2/`, `game-3d/` ở gốc — bảng đầy đủ ở mục "Bản đồ repo" trong `README.md`. Việc không nói rõ thư mục thì mặc định là `web/`.
 - **App chạy được end-to-end**: Next.js 16 (App Router, TS, Tailwind v4, Turbopack) + Prisma 7 tại `web/`. Chi tiết lệnh + kiến trúc xem `README.md` ở root.
 - Dev DB là SQLite (`web/dev.db`, git-ignored); schema chỉ dùng kiểu portable — chuyển MySQL = đổi `provider` trong `prisma/schema.prisma` + `DATABASE_URL` (compose profile `mysql` ở root — máy CÓ Docker, xem mục Quirks).
 - Nội dung 36 trạm sống trong `web/prisma/seed.ts` (nguồn gốc) và DB; sửa nội dung vận hành qua `/admin`, không sửa seed cho dữ liệu đã deploy.
@@ -28,7 +28,7 @@ Từ ngữ chuẩn trong code/docs: *trạm* (station = 1 phố), *gợi ý* (hi
 
 ## Lệnh chính (chạy trong `web/`)
 
-- Game 3D độc lập tại `game-3d/`: `npm ci`, `npm run dev -- --port 4173`, `npm test`, `npm run build`. Không kết nối DB/API thưởng của `web/`; hướng dẫn riêng tại `game-3d/AGENTS.md`.
+- Game 3D độc lập tại `side-projects/game-3d/`: `npm ci`, `npm run dev -- --port 4173`, `npm test`, `npm run build`. Không kết nối DB/API thưởng của `web/`; hướng dẫn riêng tại `side-projects/game-3d/AGENTS.md`.
 
 - `npm run dev` / `build` / `start`; `npm run lint` (eslint src); `npm run typecheck` (tsc --noEmit); `npm run test` (vitest).
 - 1 test riêng: `npx vitest run src/lib/game.test.ts`.
