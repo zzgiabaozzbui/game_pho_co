@@ -1,6 +1,6 @@
 # AGENTS.md
 
-> Hướng dẫn cho các phiên OpenCode làm việc trong repo này.
+> Hướng dẫn cho các phiên agent (Claude Code, Antigravity) làm việc trong repo này. OpenCode đã ngừng dùng.
 > Chỉ ghi những điều mà agent khó tự nhận ra; bỏ qua lời khuyên chung chung.
 
 ## Sản phẩm: game truy tìm kho báu văn hóa Phố cổ Hà Nội
@@ -34,17 +34,17 @@ Từ ngữ chuẩn trong code/docs: *trạm* (station = 1 phố), *gợi ý* (hi
 
 ## Bộ công cụ AI đã cài: Spec Kit + Superpowers + ECC
 
-Cấu hình trong `opencode.json` + `.opencode/` + `.specify/`. Phân vai:
+Cài cho Claude Code (`.claude/`) và Antigravity (`.agents/`); Spec Kit ở `.specify/` (integration `claude`). Phân vai:
 
 - **Spec Kit** (lệnh `/speckit.*`) — lập kế hoạch "CÁI GÌ": constitution → specify → clarify → plan → tasks. Artifact nằm trong `.specify/`.
-- **Superpowers** (plugin, skill tự kích hoạt) — thực thi "CÁCH THỨC": worktree → TDD → subagent → code review → finish branch.
-- **ECC** — cổng chất lượng & tối ưu: agents (`planner`, `code-reviewer`, `security-reviewer`, `tdd-guide`, `build-error-resolver`, `refactor-cleaner`), commands (`/plan` `/tdd` `/code-review` `/security` `/build-fix` `/refactor-clean` `/verify` `/checkpoint`), skills về pattern/tối ưu.
+- **Superpowers** (skill tự kích hoạt) — thực thi "CÁCH THỨC": worktree → TDD → subagent → code review → finish branch.
+- **ECC** — cổng chất lượng: agents (`planner`, `code-reviewer`, `security-reviewer`, `tdd-guide`, `build-error-resolver`, `refactor-cleaner`, `typescript-reviewer`, `react-reviewer`…), commands (`/plan` `/build-fix` `/refactor-clean` `/checkpoint` `/test-coverage`), skills (`tdd-workflow`, `security-review`, `verification-loop`, `nextjs-turbopack`…).
 
 Quy trình feature chuẩn (chuyển giao tại `specs/<id>/tasks.md`):
 
 1. Động não/thiết kế (Superpowers `brainstorming`) → `/speckit.specify` → `/speckit.clarify` → `/speckit.plan` → `/speckit.tasks`.
 2. Thực thi bằng Superpowers TDD + subagent, **đã có tasks.md thì đỘ认 lập kế hoạch lại**.
-3. Trước khi merge: `/code-review` + `/security`; tính năng lớn thì `/verify`.
+3. Trước khi merge: `/code-review` (built-in Claude Code) + skill `security-review`; tính năng lớn thì skill `verification-loop`.
 
 Lưu ý bắt buộc:
 
@@ -54,9 +54,9 @@ Lưu ý bắt buộc:
 
 Quirks cài máy này (Windows):
 
-- ECC + Superpowers được **vendor trong project** tại `vendor/ECC` và `vendor/superpowers` (clone gốc); `opencode.json` trỏ plugin vào file trong `vendor/`, không phụ thuộc máy. **`vendor/` bị git-ignored** (clone con có `.git` riêng) — máy mới cần bootstrap: `git clone https://github.com/obra/superpowers vendor/superpowers` + clone ECC vào `vendor/ECC`, rồi `npm install` + `npm run build:opencode` trong `vendor/ECC`. Cập nhật: `git pull` trong thư mục vendor tương ứng; ECC phải chạy lại `npm install` + `npm run build:opencode` sau pull.
-- ECC plugin **chỉ được trỏ vào `.opencode/dist/plugins/index.js`**, không phải `.opencode/dist/index.js` (file này export thêm `VERSION`/`metadata` khiến loader OpenCode từ chối với lỗi "Plugin export is not a function").
-- Superpowers plugin resolve skills theo `__dirname` (`../../skills`) nên phải giữ nguyên cấu trúc repo khi vendor; không copy lẻ file plugin.
+- ECC + Superpowers là **nguồn clone** tại `vendor/ECC` (https://github.com/affaan-m/ECC) và `vendor/superpowers` (https://github.com/obra/superpowers); **`vendor/` bị git-ignored**. Cập nhật: `git pull` trong từng thư mục rồi chạy lại `bash scripts/install-kits.sh` (không cần `npm install`/build).
+- Claude Code (`.claude/`) và Antigravity (`.agents/`) dùng bản copy tuyển chọn (ECC rule common/typescript/web/react + agents/skills Next.js, toàn bộ skill Superpowers, lệnh `speckit.*`), sinh bằng `bash scripts/install-kits.sh` — đừng chạy installer ECC (`install.sh`) vì nó cài rule mọi ngôn ngữ (Angular/C++/…). Script giữ 2 skill taste trong `.agents/` (`design-taste-frontend`, `redesign-existing-projects`, git-tracked).
+- Skill `impeccable` (git-tracked) nằm ở `.claude/skills/impeccable`, không do script sinh ra.
 
 ## Quirks công cụ đã kiểm chứng (đừng học lại bằng cách đốt thời gian)
 
