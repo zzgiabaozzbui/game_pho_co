@@ -319,11 +319,6 @@ dependencies:
   - .claude/agents/rule-reviewer.md
   - .claude/agents/ux-tester.md
   - .claude/agents/verifier.md
-  - .claude/rules/00-core.md
-  - .claude/rules/01-core-agent.md
-  - .claude/rules/30-coding.md
-  - .claude/rules/40-security.md
-  - .claude/rules/95-quy-trinh.md
   - .claude/skills/bao-tri-luat
   - .claude/skills/bao-tri-luat/SKILL.md
   - .claude/skills/bao-tri-luat/evals/evals.json
@@ -546,11 +541,6 @@ dependencies:
     .claude/agents/rule-reviewer.md: sha256:a9d6b4b1c5289fc682e9a25d6af0ffe663293a9d7fac8c2897284df76025bfe5
     .claude/agents/ux-tester.md: sha256:c3cc0272c002f3c0b2eb29aad11515fb92e63c0e95f068357373d481fe3e9bac
     .claude/agents/verifier.md: sha256:085fc9fbf276d48a2217b8eac306701f9b847dd99cae8cd6ed69fbf8fa707c59
-    .claude/rules/00-core.md: sha256:0465278010941ea30fe365a72954240fcc801415b58f85925d02f20e80ff4e03
-    .claude/rules/01-core-agent.md: sha256:176a12689c37ee443d5efa449248f24301b739ab89cd6d4d94a754b6421e53e9
-    .claude/rules/30-coding.md: sha256:1eea18f79c95934b5d39d6bd7e0cf474f2269d1030d9b173c1a085008d831efe
-    .claude/rules/40-security.md: sha256:ee253c14a8b2fd91020f99c4a18e2c9afcf435741cb137c95c1b1b50e327e8ed
-    .claude/rules/95-quy-trinh.md: sha256:e63d2120d318df9c236c3c433784584fc93e9af159bdd765ed577aeeff654e64
     .claude/skills/bao-tri-luat/SKILL.md: sha256:cf461461cab06fc87b8618a00a64a0313a32b5800dba8cd7c622ed378884144c
     .claude/skills/bao-tri-luat/evals/evals.json: sha256:2337f22816925815a6dfaeeaac1cef336b31cf680bf69795d2171374107a0500
     .claude/skills/bao-tri-luat/references/cham-luong.md: sha256:1dc2fb0000d8ec1b7238363f93276d69cccd24dca26ca618f3b1ffa84a292bb9
@@ -1925,6 +1915,24 @@ deployments:
   content_hash: sha256:1ea0f4484129a112cfb8503d27aca244c0dea58d50b6c435988a54d6065937e9
 - kind: project-relative
   target: antigravity
+  value: .agents/skills/phat-hanh-docker
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/phat-hanh-docker/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1a8d70de59094c1cedd123384b3fb6b2e043c4387698269918140bea618c6c72
+- kind: project-relative
+  target: antigravity
   value: .agents/skills/review-bao-mat
   runtime: null
   scope: project
@@ -2825,24 +2833,6 @@ deployments:
   content_hash: sha256:3805e4ff0cde79a3898abb037b38af514c0b95e0a547a007e5514781203d3b9e
 - kind: project-relative
   target: claude
-  value: .claude/rules/00-core.md
-  runtime: null
-  scope: project
-  owners:
-  - gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/core
-  active_owner: gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/core
-  content_hash: sha256:0465278010941ea30fe365a72954240fcc801415b58f85925d02f20e80ff4e03
-- kind: project-relative
-  target: claude
-  value: .claude/rules/00-project-game-pho-co.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:939d4e02ebc865707ae77b83d94a91e7c8837564e400c870378b227045f059f5
-- kind: project-relative
-  target: claude
   value: .claude/rules/01-claude-agent.md
   runtime: null
   scope: project
@@ -2850,15 +2840,6 @@ deployments:
   - gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/agents-private/claude
   active_owner: gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/agents-private/claude
   content_hash: sha256:aa99db8fabcdf7ea0ace476689449afbd51893bbe55dfc85de15b54caac6abc9
-- kind: project-relative
-  target: claude
-  value: .claude/rules/01-core-agent.md
-  runtime: null
-  scope: project
-  owners:
-  - gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/core
-  active_owner: gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/core
-  content_hash: sha256:176a12689c37ee443d5efa449248f24301b739ab89cd6d4d94a754b6421e53e9
 - kind: project-relative
   target: claude
   value: .claude/rules/10-claude-tools.md
@@ -2895,33 +2876,6 @@ deployments:
   - gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/agents-private/claude
   active_owner: gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/agents-private/claude
   content_hash: sha256:cc1dcff94ac72c7ffdaea4488e52bf46418dd2a0a16b11493361b73c34bcce0c
-- kind: project-relative
-  target: claude
-  value: .claude/rules/30-coding.md
-  runtime: null
-  scope: project
-  owners:
-  - gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/core
-  active_owner: gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/core
-  content_hash: sha256:1eea18f79c95934b5d39d6bd7e0cf474f2269d1030d9b173c1a085008d831efe
-- kind: project-relative
-  target: claude
-  value: .claude/rules/40-security.md
-  runtime: null
-  scope: project
-  owners:
-  - gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/core
-  active_owner: gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/core
-  content_hash: sha256:ee253c14a8b2fd91020f99c4a18e2c9afcf435741cb137c95c1b1b50e327e8ed
-- kind: project-relative
-  target: claude
-  value: .claude/rules/95-quy-trinh.md
-  runtime: null
-  scope: project
-  owners:
-  - gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/core
-  active_owner: gitlab.com/nguyenquangbao2409/athena-agent-kit/packages/core
-  content_hash: sha256:e63d2120d318df9c236c3c433784584fc93e9af159bdd765ed577aeeff654e64
 - kind: project-relative
   target: claude
   value: .claude/skills/bao-tri-luat
@@ -3671,6 +3625,24 @@ deployments:
   content_hash: sha256:1ea0f4484129a112cfb8503d27aca244c0dea58d50b6c435988a54d6065937e9
 - kind: project-relative
   target: claude
+  value: .claude/skills/phat-hanh-docker
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/phat-hanh-docker/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1a8d70de59094c1cedd123384b3fb6b2e043c4387698269918140bea618c6c72
+- kind: project-relative
+  target: claude
   value: .claude/skills/phoi-hop-codex
   runtime: null
   scope: project
@@ -4256,7 +4228,11 @@ mcp_config_provenance:
   codegraph: athena-core
 local_deployed_files:
 - .agents/rules/00-project-game-pho-co.md
-- .claude/rules/00-project-game-pho-co.md
+- .agents/skills/phat-hanh-docker
+- .agents/skills/phat-hanh-docker/SKILL.md
+- .claude/skills/phat-hanh-docker
+- .claude/skills/phat-hanh-docker/SKILL.md
 local_deployed_file_hashes:
   .agents/rules/00-project-game-pho-co.md: sha256:88949c01b1007b7cc1312cf1bd3f801007fac58297208e5e8c68d5346a8919b6
-  .claude/rules/00-project-game-pho-co.md: sha256:939d4e02ebc865707ae77b83d94a91e7c8837564e400c870378b227045f059f5
+  .agents/skills/phat-hanh-docker/SKILL.md: sha256:1a8d70de59094c1cedd123384b3fb6b2e043c4387698269918140bea618c6c72
+  .claude/skills/phat-hanh-docker/SKILL.md: sha256:1a8d70de59094c1cedd123384b3fb6b2e043c4387698269918140bea618c6c72
