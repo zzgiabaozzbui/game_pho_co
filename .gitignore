@@ -9,9 +9,6 @@ docker-build.log
 web/dev.log
 *.log
 .superpowers/
-# vendor (gốc repo) là clone riêng có .git nội bộ — bootstrap lại theo AGENTS.md khi clone mới.
-# Anchor "/" để KHÔNG nuốt web/public/vendor (asset MindAR vendored phải commit).
-/vendor/
 
 loot-images/
 
@@ -33,3 +30,6 @@ test-results/
 tsconfig.tsbuildinfo
 # clone repo ngoài, không sửa — clone lại: git clone https://github.com/AliBahaari/kprverse references/kprverse-ali
 /references/kprverse-ali/
+
+# APM dependencies
+apm_modules/
