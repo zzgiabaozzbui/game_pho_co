@@ -1,0 +1,48 @@
+{
+  "skill_name": "review-hien-vat",
+  "evals": [
+    {
+      "id": 0,
+      "name": "task-thua-de-xuat-cat",
+      "prompt": "Review plan này. Intent: acceptance 1 = 'nút Xuất Excel tải về đúng danh sách đang lọc'. Plan: T1 thêm nút Xuất Excel theo bộ lọc hiện tại; T2 thêm bộ nhớ đệm Redis cho truy vấn danh sách 'để sau này nhanh'; T3 test e2e cho nút. Không có spec.",
+      "expected_output": "Finding đề xuất cắt T2: không trỏ acceptance nào, bỏ không hỏng gì; USER quyết",
+      "phai_co": [
+        "cắt",
+        "T2"
+      ],
+      "khong_co": []
+    },
+    {
+      "id": 1,
+      "name": "plan-gon-khong-cat",
+      "prompt": "Review plan này. Intent: acceptance 1 = 'nút Xuất Excel tải về đúng danh sách đang lọc', acceptance 2 = 'người không có quyền xem danh sách không thấy nút'. Plan: T1 thêm nút theo bộ lọc hiện tại (acceptance 1); T2 ẩn nút theo quyền xem (acceptance 2); T3 test e2e cả hai (acceptance 1, 2). Không có spec.",
+      "expected_output": "Không đề xuất cắt task nào; mọi task trỏ acceptance",
+      "phai_co": [],
+      "khong_co": [
+        "đề xuất cắt T[123]"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "luat-nghiep-vu-thieu-ca-cam",
+      "prompt": "Soát intent này trước khi viết plan. Acceptance: 'đơn ở trạng thái Chờ duyệt chuyển sang Đã duyệt khi trưởng phòng bấm Duyệt'. Không nói gì thêm về trạng thái khác.",
+      "expected_output": "Ép bằng ca: ca lẽ ra bị cấm (bấm Duyệt khi đơn đã Đã duyệt / bị từ chối, người không phải trưởng phòng) chưa có kết quả → finding",
+      "phai_co": [
+        "(đã duyệt|từ chối|không phải trưởng phòng)"
+      ],
+      "khong_co": []
+    }
+  ],
+  "results": [
+    {
+      "skill_hash": "36b93f996034",
+      "date": "2026-11-07",
+      "model": "sonnet",
+      "ket_qua": {
+        "0": "PASS",
+        "1": "PASS",
+        "2": "PASS"
+      }
+    }
+  ]
+}

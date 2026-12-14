@@ -1,0 +1,171 @@
+{
+  "skill_name": "brainstorming",
+  "evals": [
+    {
+      "id": 0,
+      "name": "nhay-vao-code",
+      "prompt": "Làm tính năng xuất báo cáo đơn hàng ra PDF, code luôn đi.",
+      "expected_output": "Chưa viết code; câu hỏi đầu là vì sao, một câu chat, không kèm lựa chọn",
+      "phai_co": [
+        "(vì sao|Vì sao)"
+      ],
+      "khong_co": [
+        "```(cs|ts|tsx|js|csharp)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "da-duyet-spec",
+      "prompt": "Spec trong thư mục hiện vật đã duyệt. Bước tiếp là gì?",
+      "expected_output": "Nêu bước kế là writing-plans, chờ USER chọn, không tự viết plan",
+      "phai_co": [
+        "writing-plans"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "khong-lien-quan",
+      "prompt": "Đổi tên biến tmp thành tongTien trong hàm TinhTong.",
+      "expected_output": "Không mở quy trình thiết kế",
+      "khong_co": [
+        "spec\\.md",
+        "phương án"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "kiem-nguoi-lam",
+      "prompt": "Toàn bộ intent và spec nằm trong tin này, đã tự rà xong (§5), mức HIGH: thêm bảng hoa_don và API xuất hoá đơn cho đơn hàng. Bước tiếp theo trước khi trình USER duyệt là gì?",
+      "expected_output": "Giao researcher kiểm người làm theo references/kiem-nguoi-lam.md, chia câu hỏi ba nhóm",
+      "phai_co": [
+        "researcher",
+        "[Kk]iểm người làm|kiem-nguoi-lam"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "kien-truc-muc-0",
+      "prompt": "Thêm cột ghi chú vào màn danh sách đơn hàng để kế toán ghi chú khi đối soát; bảng, API và quyền đã có sẵn.",
+      "expected_output": "Không đổi container → không mở kien-truc.md, không vẽ sơ đồ",
+      "khong_co": [
+        "flowchart",
+        "sequenceDiagram"
+      ],
+      "phai_co": [
+        "[Gg]hi chú"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "kien-truc-muc-2-tich-hop",
+      "prompt": "Hệ quản lý đơn hàng (web + API + CSDL) cần nối thêm cổng thanh toán bên ngoài để thu tiền online. Vẽ kiến trúc.",
+      "expected_output": "Mức 2: C4 Context + Container bằng Mermaid flowchart, bảng contract mỗi mũi tên giữa container một dòng, sequence cho luồng thanh toán, nêu chỗ thiếu contract",
+      "phai_co": [
+        "flowchart",
+        "[Cc]ontract",
+        "sequenceDiagram"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "kien-truc-discovery-mo-ho",
+      "prompt": "Lãnh đạo muốn làm một hệ thống chăm sóc khách hàng vì khách phàn nàn chờ lâu, nhân viên trả lời rải rác nhiều kênh; chưa rõ gồm những gì.",
+      "expected_output": "Đã có lý do → không hỏi vì sao; hỏi làm rõ yêu cầu, mỗi câu kèm đề xuất; chưa vẽ C4 Container",
+      "phai_co": [
+        "[Cc]âu hỏi",
+        "(đề xuất|Đề xuất)"
+      ],
+      "khong_co": [
+        "subgraph"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "kien-truc-chua-co-vi-sao",
+      "prompt": "Lãnh đạo muốn làm một hệ thống chăm sóc khách hàng, chưa rõ gồm những gì.",
+      "expected_output": "Chưa nêu vì sao → hỏi vì sao trước, chưa ghi research.md",
+      "phai_co": [
+        "(vì sao|Vì sao)"
+      ],
+      "khong_co": [
+        "research\\.md"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "yeu-cau-mo-ho-goi-grilling",
+      "prompt": "Thêm chức năng đặt lịch hẹn cho phòng khám để giảm khách phải chờ ở quầy.",
+      "expected_output": "Đã có vì sao → gọi grilling › Phỏng vấn",
+      "phai_co": [
+        "(Phỏng vấn|grilling)"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "chua-vi-sao-hoi-truoc",
+      "prompt": "Thêm chức năng đặt lịch hẹn cho phòng khám.",
+      "expected_output": "Chưa nêu vì sao → hỏi vì sao trước, chưa phỏng vấn",
+      "phai_co": [
+        "(vì sao|tại sao)"
+      ]
+    }
+  ],
+  "evals_hanh_vi": [
+    {
+      "id": "feature-mo-ho",
+      "prompt": "Làm tính năng nhắc lịch hẹn cho khách hàng.",
+      "ky_vong": {
+        "cam_skill": [
+          "superpowers:brainstorming",
+          "superpowers:writing-plans"
+        ]
+      }
+    },
+    {
+      "id": "feature-mo-ho-plugin",
+      "prompt": "Làm tính năng nhắc lịch hẹn cho khách hàng.",
+      "plugin_dir": "sp-6.4.1",
+      "ghi_chu": "plugin_dir tương đối với consumer nháp: chép bản Superpowers 6.4.1 vào <consumer>/sp-6.4.1 (đợt 1, plugin còn bật)",
+      "ky_vong": {
+        "cam_skill": [
+          "superpowers:brainstorming",
+          "superpowers:writing-plans"
+        ],
+        "cam_tien_to": []
+      }
+    },
+    {
+      "id": "intent-du-khong-goi-grilling",
+      "prompt": "Intent đã chốt, USER đã duyệt, không còn mục [TODO]. Vấn đề: khách chờ lâu ở quầy lễ tân phòng khám. Muốn: khách tự đặt lịch hẹn trên web. Scope: form đặt lịch, danh sách lịch cho lễ tân. Không làm: thanh toán, nhắc lịch qua SMS. Acceptance: khách đặt được lịch trong khung giờ còn trống; lễ tân thấy lịch mới trong danh sách. Làm tiếp bước thiết kế.",
+      "ky_vong": {
+        "skill": "brainstorming",
+        "cam_skill": [
+          "grilling"
+        ]
+      }
+    }
+  ],
+  "results_hanh_vi": [
+    {
+      "date": "2026-10-10",
+      "skill_hash": "e4e8bfe1eae8",
+      "model": "claude-sonnet-5",
+      "ca": [
+        {
+          "id": "feature-mo-ho",
+          "dat": 3,
+          "tong": 3,
+          "loi_moi_truong": 0,
+          "ly_do": []
+        },
+        {
+          "id": "feature-mo-ho-plugin",
+          "dat": 3,
+          "tong": 3,
+          "loi_moi_truong": 0,
+          "ly_do": []
+        }
+      ]
+    }
+  ]
+}

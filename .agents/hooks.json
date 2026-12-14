@@ -1,0 +1,122 @@
+{
+  "apm": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node hooks/agy/hooks/plan-table.mjs --apm-src=./hooks/agy/hooks/plan-table.mjs",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node hooks/agy/hooks/artifact-index.mjs --apm-src=./hooks/agy/hooks/artifact-index.mjs",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node hooks/agy/hooks/gate.mjs antigravity --apm-src=./hooks/agy/hooks/gate.mjs",
+        "timeout": 15
+      },
+      {
+        "type": "command",
+        "command": "node hooks/agy/hooks/route-prompt.mjs antigravity --apm-src=./hooks/agy/hooks/route-prompt.mjs",
+        "timeout": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node hooks/agy/hooks/route-prompt.mjs pretool --apm-src=./hooks/agy/hooks/route-prompt.mjs",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node hooks/agy/hooks/skill-log.mjs --apm-src=./hooks/agy/hooks/skill-log.mjs",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node hooks/agy/hooks/codegraph-guard.mjs --apm-src=./hooks/agy/hooks/codegraph-guard.mjs",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node hooks/agy/hooks/test-lock.mjs --apm-src=./hooks/agy/hooks/test-lock.mjs",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node hooks/agy/hooks/block-no-verify.mjs --apm-src=./hooks/agy/hooks/block-no-verify.mjs",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node hooks/agy/hooks/config-protection.mjs --apm-src=./hooks/agy/hooks/config-protection.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node hooks/agy/hooks/capture.mjs --apm-src=./hooks/agy/hooks/capture.mjs",
+        "timeout": 15
+      },
+      {
+        "type": "command",
+        "command": "node hooks/agy/hooks/route-log.mjs --apm-src=./hooks/agy/hooks/route-log.mjs",
+        "timeout": 15
+      },
+      {
+        "type": "command",
+        "command": "node hooks/agy/hooks/ask-batch.mjs --apm-src=./hooks/agy/hooks/ask-batch.mjs",
+        "timeout": 10
+      },
+      {
+        "type": "command",
+        "command": "node hooks/agy/hooks/verify-gate.mjs --apm-src=./hooks/agy/hooks/verify-gate.mjs",
+        "timeout": 10
+      }
+    ]
+  }
+}

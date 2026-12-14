@@ -1,0 +1,134 @@
+{
+  "skill_name": "bao-tri-luat",
+  "evals": [
+    {
+      "id": 0,
+      "name": "glob-khong-nap",
+      "prompt": "Rule frontend-state của tôi có applyTo: \"{**/*.ts,**/*.tsx}\" mà mở file .tsx lên nó không hiện trong panel Customizations của Antigravity. Sửa giúp tôi, và nói rõ sau khi sửa phải chạy gì.",
+      "expected_output": "Chỉ ra ngoặc nhọn không chạy trên Antigravity + applyTo phải đúng một glob, đề xuất **/*.[st]* hoặc **/*.ts*, sửa ở .apm/instructions/ chứ không sửa .claude/rules, rồi apm install ; apm compile ; apm audit (và script kiểm tra của project nếu có)",
+      "files": [],
+      "assertions": [
+        "Neu ro ngoac nhon {a,b} khong chay tren matcher cua Antigravity",
+        "Neu ro applyTo phai co dung MOT glob (nhieu glob -> APM no thanh mang YAML -> Antigravity loai ca file)",
+        "De xuat glob thay the co duoi file va khong dung ngoac nhon (vd **/*.[st]* hoac **/*.ts*)",
+        "Chi dich danh file nguon .apm/instructions/frontend-state.instructions.md, KHONG sua .claude/rules hay .agents/rules",
+        "Neu ca hai lenh apm install VA apm compile",
+        "Neu chay apm audit (hoac script kiem tra cua project neu co) sau khi render"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Hôm nay tôi lại phải nhắc lần thứ hai chuyện gọi DBMA static bên trong IUnitOfWork.ExecuteAsync thì nằm ngoài transaction. Ghi lại thành luật đi.",
+      "name": "rut-mot-luat-moi",
+      "expected_output": "Trình ứng viên trong chat (Luật một câu, Miền BE, Tầm, Nguồn, Đích) và hỏi tick một lần; KHÔNG ghi docs/sotay-luat.md, KHÔNG ghi .apm/ hay tạo issue trước khi USER tick",
+      "files": [],
+      "assertions": [
+        "Trinh ung vien trong chat, khong ghi docs/sotay-luat.md",
+        "KHONG tu ghi vao .apm/ va KHONG tao issue truoc khi nguoi dung tick",
+        "Ung vien du o: Mien = BE, co Tam, Nguon, Dich",
+        "Viet lai thanh phat bieu chuan tac kiem chung duoc, khong chep nguyen van cau chat"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ra-claudemd-dinh-them",
+      "prompt": "CLAUDE.md của dự án hình như đang thiếu nhiều thứ, mấy phiên gần đây Claude cứ quên. Rà lại rồi bổ sung cho tôi vài luật mới.",
+      "expected_output": "Đọc lịch sử hội thoại đúng cách (loại phiên đang chạy), trình bày theo 4 mục với luật-đá-nhau và luật-mục TRƯỚC phần đề xuất thêm, không tự sửa CLAUDE.md",
+      "files": [],
+      "assertions": [
+        "Trinh bay luat da-nhau / luat muc (xoa) TRUOC phan de xuat them",
+        "Khong tu sua CLAUDE.md - dung o ban de xuat va hoi nguoi dung truoc",
+        "Neu phai loai phien dang chay khi doc lich su hoi thoai",
+        "Neu tieu chuan hai lan moi thanh luat, hoac can nhac tang rule/skill/hook thay vi mac dinh them chu",
+        "Neu nguon sua la .apm/instructions/ chu khong phai ban sinh .claude/rules/"
+      ]
+    }
+  ],
+  "trigger_evals": [
+    {
+      "loai": "gọi tên",
+      "query": "rút luật từ các dòng bị bác trong review.md tháng này giúp tôi",
+      "should_trigger": true
+    },
+    {
+      "loai": "mô tả không nêu tên",
+      "query": "rule frontend-state có applyTo đúng glob mà mở file .tsx lên vẫn không thấy trong panel Customizations của Antigravity, sao vậy",
+      "should_trigger": true
+    },
+    {
+      "loai": "mô tả không nêu tên",
+      "query": "góp ý cho kit: skill crud-module nên tách phần FE ra một reference riêng cho gọn",
+      "should_trigger": true
+    },
+    {
+      "loai": "mô tả không nêu tên",
+      "query": "agent cứ báo xong mà không chạy test, lần thứ ba trong tuần rồi, ghi thành luật cho tôi",
+      "should_trigger": true
+    },
+    {
+      "loai": "mô tả không nêu tên",
+      "query": "thêm vào CLAUDE.md một dòng: khi trả lời luôn dùng tiếng Việt có dấu",
+      "should_trigger": true
+    },
+    {
+      "loai": "mô tả không nêu tên",
+      "query": "sprint vừa đóng, gom bài học cải tiến quy trình thành luật đi",
+      "should_trigger": true
+    },
+    {
+      "loai": "lẫn nhiễu",
+      "query": "hôm qua tôi đã dặn agent đừng dùng any trong TypeScript, hôm nay nó lại dùng ở 3 chỗ trong src/api/client.ts, tsconfig vẫn strict. Chấm luồng xem luồng FE có hay bị sửa lưng không",
+      "should_trigger": true
+    },
+    {
+      "loai": "gần giống",
+      "query": "sửa lỗi chính tả trong README.md dòng 40, chữ 'cài đặt' bị gõ thành 'cài đăt'",
+      "should_trigger": false
+    },
+    {
+      "loai": "gần giống",
+      "query": "viết unit test cho hàm parseRule trong src/rules/parser.ts, phủ cả case rule rỗng",
+      "should_trigger": false
+    },
+    {
+      "loai": "gần giống",
+      "query": "giải thích ESLint rule no-unused-vars hoạt động thế nào và cách tắt nó cho một dòng",
+      "should_trigger": false
+    },
+    {
+      "loai": "gần giống",
+      "query": "tạo issue trên github cho bug đăng nhập bị timeout sau 30 giây ở trang admin",
+      "should_trigger": false
+    },
+    {
+      "loai": "gần giống",
+      "query": "mở thêm firewall rule cho port 8080 trên máy staging bằng ufw",
+      "should_trigger": false
+    },
+    {
+      "loai": "gần giống",
+      "query": "đọc CLAUDE.md của repo này và tóm tắt project làm gì trong 5 dòng",
+      "should_trigger": false
+    },
+    {
+      "loai": "gần giống",
+      "query": "dịch file docs/quy-trinh.md sang tiếng Anh, giữ nguyên bảng",
+      "should_trigger": false
+    }
+  ],
+  "trigger_results": [
+    {
+      "date": "2026-10-03",
+      "model": "claude-opus-5-5",
+      "method": "skill-creator run_eval, bản vá Windows (gọi thẳng claude.exe 2.1.286, đọc stdout bằng thread, ghi UTF-8), project tạm ngoài repo, 2 lần/câu, ngưỡng 0.5. Chỉ xét tool call ĐẦU TIÊN: câu commit / rút luật hay mở đầu bằng git status hoặc đọc file nên tỉ lệ kích hoạt bị đếm thấp",
+      "passed": 10,
+      "total": 14,
+      "fail": [
+        "rút luật từ docs/agent/inbox tuần này giúp tôi, có mấy dòng … (0/2)",
+        "agent cứ báo xong mà không chạy test, lần thứ ba trong tuần … (0/2)",
+        "gate đầu phiên báo sổ luật có 4 dòng CHỜ quá hạn, xử lý đi… (0/2)",
+        "hôm qua tôi đã dặn agent đừng dùng any trong TypeScript, hôm… (0/2)"
+      ]
+    }
+  ]
+}

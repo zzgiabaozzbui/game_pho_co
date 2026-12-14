@@ -1,204 +1,123 @@
 ---
 name: writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: Write plan.md + progress.md for a task whose intent (and spec, if any) is settled, so the USER can approve and then run it. Use when you need to "viết plan", "lập kế hoạch", "chia task", for HIGH/CRITICAL tasks (R-117), or multi-step features. Do not use when the request is still vague.
 ---
-
-# Writing Plans
-
-## Overview
-
-Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
-
-**Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
-
-**Context:** If working in an isolated worktree, it should have been created via the `superpowers:using-git-worktrees` skill at execution time.
-
-**Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
-- (User preferences for plan location override this default)
-
-## Scope Check
-
-If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
-
-## File Structure
-
-Before defining tasks, map out which files will be created or modified and what each one is responsible for. This is where decomposition decisions get locked in.
-
-- Design units with clear boundaries and well-defined interfaces. Each file should have one clear responsibility.
-- You reason best about code you can hold in context at once, and your edits are more reliable when files are focused. Prefer smaller, focused files over large ones that do too much.
-- Files that change together should live together. Split by responsibility, not by technical layer.
-- In existing codebases, follow established patterns. If the codebase uses large files, don't unilaterally restructure - but if a file you're modifying has grown unwieldy, including a split in the plan is reasonable.
-
-This structure informs the task decomposition. Each task should produce self-contained changes that make sense independently.
-
-## Task Right-Sizing
-
-A task is the smallest unit that carries its own test cycle and is worth a
-fresh reviewer's gate. When drawing task boundaries: fold setup,
-configuration, scaffolding, and documentation steps into the task whose
-deliverable needs them; split only where a reviewer could meaningfully
-reject one task while approving its neighbor. Each task ends with an
-independently testable deliverable.
-
-## Step Granularity
-
-**Each step is one action with a checkable result:**
-- "Write the failing test" - step
-- "Run it to make sure it fails" - step
-- "Implement the minimal code to make the test pass" - step
-- "Run the tests and make sure they pass" - step
-- "Commit" - step
-
-## Plan Document Header
-
-**Every plan MUST start with this header:**
-
-```markdown
-# [Feature Name] Implementation Plan
-
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
-**Goal:** [One sentence describing what this builds]
-
-**Architecture:** [2-3 sentences about approach]
-
-**Tech Stack:** [Key technologies/libraries]
-
-**Spec:** [path to the spec/design doc this plan implements — the plan
-argues from the spec, so the spec travels with it; executors read both]
-
-## Global Constraints
-
-[The spec's project-wide requirements — version floors, dependency limits,
-naming and copy rules, platform requirements — one line each, with exact
-values copied verbatim from the spec. Every task's requirements implicitly
-include this section.]
-
-## Review Focus
-
-[The five input classes or failure modes the spec implies but no task's
-tests exercise that are most likely to bite a person using this software
-— one line each, naming the input or condition and the behavior a
-reasonable person would expect, most likely first. The spec is a vision
-document: it says what the software must do, not everything it will
-meet, and its silence on an input is not permission for that input to
-break the program. Write the list here, once, with the spec in front of
-you. Then, for each line, add the test that pins it to the task that
-owns the code, in that task's own step style.]
-
----
-```
-
-## Task Structure
-
-````markdown
-### Task N: [Component Name]
-
-**Files:**
-- Create: `exact/path/to/file.py`
-- Modify: `exact/path/to/existing.py`
-- Test: `tests/exact/path/to/test.py`
-
-**Interfaces:**
-- Consumes: [what this task uses from earlier tasks — exact signatures]
-- Produces: [what later tasks rely on — exact function names, parameter
-  and return types. A task's implementer sees only their own task; this
-  block is how they learn the names and types neighboring tasks use.]
-
-- [ ] **Step 1: Write the failing test**
-
-```python
-def test_specific_behavior():
-    result = function(input)
-    assert result == expected
-```
-
-- [ ] **Step 2: Run test to verify it fails**
-
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: FAIL with "function not defined"
-
-- [ ] **Step 3: Implement `function(input: InputType) -> ResultType` in `exact/path/to/file.py`**
-
-One line on the approach when the signature and the test leave a choice
-(which library call, which data structure); a code block only for an
-algorithm they do not determine.
-
-- [ ] **Step 4: Run test to verify it passes**
-
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: PASS
-
-- [ ] **Step 5: Commit**
-
-```bash
-git add tests/path/test.py src/path/file.py
-git commit -m "add specific feature"
-```
-````
-
-## What a Step Contains
-
-A step is done when the implementer can write exactly one reasonable thing
-from it. That is the whole requirement: unambiguous, not complete. Each kind
-of step carries what makes it unambiguous and nothing more:
-
-- **A test step:** the test's name and its assertions, as code, with the
-  spec's exact values in them.
-- **A code step:** the exact signature (name, parameters, return type), the
-  file it lives in, and the specific values the spec pins. The implementer
-  writes the body. A body appears only for an algorithm the signature and
-  tests do not determine, or for exact copy the spec fixes.
-- **A verification step:** the command to run and the output that means it
-  passed.
-- **A reference to another task:** that task's Interfaces block says what
-  to use; the plan does not repeat that task's code.
-
-A plan is the set of decisions the implementer cannot make alone. A plan
-longer than the code it describes has written the code instead. Lines that
-decide nothing ("TBD", "handle edge cases", "add appropriate validation",
-"write tests for the above", a type or function no task defines) are the
-opposite failure, and the self-review catches both.
-
-## Self-Review
-
-After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
-
-**1. Spec coverage:** Skim each section/requirement in the spec. Can you point to a task that implements it? List any gaps.
-
-**2. Step scan:** Every step must let the implementer write exactly one reasonable thing, and no step may carry more than that: a line that decides nothing is a gap, a function body the signature and tests already determine is a transcript. Fix both.
-
-**3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
-
-**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
-
-**5. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
-
-If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
-
-## Execution Handoff
-
-After saving and self-reviewing the plan, link it for your human partner
-to read. If they have already explicitly supplied an execution method, ask
-them to review the plan and confirm it captures what they want; wait for that
-review before implementation, then use the preserved method. Otherwise, ask
-them to review the plan and choose an execution method before implementation.
-
-**When no execution method has already been supplied:**
-
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Which execution approach would you prefer?**
-
-- **Subagent-driven** - A fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review.
-- **Native** - I implement every task myself in this session, the way this harness runs work, then one fresh reviewer on the most capable model checks the whole branch. Cheapest and fastest; no independent review until the end. Runs well with a mid-tier session model, since the plan carries the design.
-
-**For this plan I recommend <one of the two>, because <one sentence from the plan: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost>. Does the plan capture what you want, and which approach should we use?"**
-
-**When an execution method has already been supplied:**
-
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Does it capture what you want?"**
-
-**If Subagent-driven chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
-
-**If Native chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:executing-plans
+<!-- Rút từ github.com/obra/superpowers · skills/writing-plans/ (MIT, © 2025 Jesse Vincent), bản 6.4.1; §2 task code và §6 mục 8 theo bản 6.4.2. -->
+
+# Viết plan
+
+Input: `intent.md` (and `spec.md` if any), already settled in the artifact folder (R-092). The request is still vague → clarify first,
+do not write the plan yet. The file structure is defined in `docs-standards` › `style.md` (rows `plan.md`, `progress.md`, R-132); this skill is
+the method and does not redefine it.
+
+## 1 · Bản đồ file
+
+Before splitting tasks, list the files to create / edit and the job of each file. One file, one responsibility; files that change together live
+together; follow the repo's existing structure.
+
+## 2 · Chia task
+
+- Task size follows `style.md` (one purpose, one verify command, ≤ 3 files). Add this test: split where a reviewer could reject this
+  task and still approve the next one; setup, config and docs merge into the task that needs them.
+- Each task: a section `### <ID>: <tên>`, a pointer to the spec section or acceptance line, `Ai làm` by role (the dev agent for the stack for business logic, API contract, schema/SP, permissions, architecture from MEDIUM; `quick-fix` for mechanical work; `design-critic`(`-web`) / `ux-tester` as a separate task after the code task when a screen changes per `dieu-huong` › `fe.md` › UI step 6; bulk text work with no code (translate, rewrite docs; rules / skills stay with main per `bao-tri-luat`) that fits no role → `general-purpose` with `model` set in the task per R-007, never in place of a dev agent; rule / skill diffs still go through R-120), and a **Xong khi** command
+  that runs without a human (exit 0 = pass).
+- `spec.md` has a new container or a new arrow in the contract table (`brainstorming` › `kien-truc.md` level 2) → the plan opens with a **vertical
+  slice group**: the thinnest main flow that runs through every such container (with login if the flow needs it), sample data, no
+  polish. Each task in the group has one stack and one `Ai làm`, and passes the contract gate (`subagent-driven-development` ›
+  `chay-plan.md` §6); the last task of the group has a **Xong khi** that runs the flow's e2e. Later tasks build on this group. No new container
+  / arrow → do not require it.
+- The plan has a vertical slice group → the last task of each main flow (sequence in `spec.md`) carries the flow's e2e in its
+  **Xong khi**. The e2e command follows the verify command the project declares; write web e2e tests per skill `kiem-thu` › `e2e.md`; not yet declared → the vertical slice group builds the e2e infrastructure, and a new dependency
+  is stated in the lead-in to the plan approval question (§7). A system with no UI → API-level e2e. The e2e command is re-run by `verifier` or main (R-119).
+- The **Interfaces** block (meaning in `style.md`): the implementer reads only its own task; this block is where it learns the name of the
+  neighboring task.
+- Code task: the signature in Interfaces (name, parameters, return type), the file that holds it, the values the spec fixes + the Xong khi command. Do not copy
+  code bodies into the plan, except an algorithm that the signature and tests do not determine — state the reason right on the code block.
+- Test step: test name + assertion, carrying the exact values from the spec.
+- Rule / skill / agent / hook / `CLAUDE.md` task: the wording verbatim (`style.md`); if it is missing, `subagent-driven-development` stops the task and waits for the
+  USER to approve the wording.
+
+## 3 · Mục đầu plan
+
+Front-matter `tao_boi` / `tao_luc` (R-132) · Goal (one sentence) · Architecture (2–3 sentences) · Spec · **Global Constraints** ·
+**Review Focus**, meaning and cap in `style.md`. Review Focus: the most likely item goes first.
+
+The artifact folder has `decision.md` → each `accepted` ADR in it gets one `Global Constraints` line: the decision sentence + the ADR
+link. An ADR still `proposed` → add an **ADR** question to the plan approval question (§7). Approving the plan is not settling the ADR.
+
+The plan has code tasks → one `Global Constraints` line: "New code follows R-169 (`30-claude-coding`): concise, each business rule in one place,
+run the 5-question review before reporting done."
+
+## 4 · Không để chỗ trống
+
+These patterns are plan errors: "TBD", "làm sau" / "do later" · "thêm xử lý lỗi phù hợp" / "add appropriate error handling", "xử lý edge case" / "handle edge cases" · "tương tự Task N" / "similar to Task N" · type or
+function names that no task defines.
+
+## 5 · Ghi file
+
+`progress.md` first (the R-132 table, every cell `TODO`, sections `Đã chốt`, `Đã thử, không được`), then `plan.md`: the table-check hook reports
+an error when the order is reversed. No progress checkboxes, no Commit step inside a task (R-118).
+
+## 6 · Tự rà
+
+1. Spec coverage: each requirement points to a task; missing → add a task.
+2. Gaps: scan for the patterns in §4.
+3. Consistency: names and signatures in Interfaces match across tasks.
+4. Review Focus: each line has a test in the task that owns it.
+5. HIGH / CRITICAL: the plan states the reason, the risk (R-117) and has `rollback*` (R-133).
+6. ADR: each `accepted` ADR in `decision.md` has a `Global Constraints` line.
+7. Vertical slice, e2e: if `spec.md` has a new container / arrow then the plan opens with a vertical slice group; each main flow has a
+   task that carries the e2e.
+8. Proportion: the plan is many times longer than the spec (the intent if there is no spec), or code blocks take up most of the plan → the plan is copying code;
+   replace code bodies with signatures, test names and assertions.
+
+Fix in place, do not do a second review pass.
+
+Plan is HIGH / CRITICAL (R-117), has both BE and FE tasks, or changes a contract → hand it to a reviewer by type (code plan →
+`code-reviewer`, rule plan → `rule-reviewer`), template in skill `review-hien-vat` › Mẫu plan; one
+pass covers both `spec.md` and `plan.md`. Reviewing a plan is not reviewing a diff, so it is outside the R-120 cap: one round, no
+confirmation round. Fix findings in the plan before presenting it. A finding that demands a spec change, or a finding left unfixed → name it explicitly in
+the lead-in before the Duyệt plan question (§7); the USER approving the plan approves the whole changed spec passage. Other plans are not handed off.
+
+## 7 · Duyệt và chạy
+
+The lead-in (chat text right before the question tool) states: unfixed plan review findings and the changed spec passage (§6), the new e2e
+dependency (§2).
+
+One call to the question tool (R-138; Claude `AskUserQuestion` · Antigravity `ask_question` · no question tool → numbered
+list), ≤ 3 questions, plus the ADR and Dò ADR questions if any (> 4 questions → parallel calls, R-138), plus the **Luồng** question when the session is still on a read-only flow (`subagent-driven-development` › `chay-plan.md` §1):
+
+- **Duyệt plan:** Chạy ngay, giao agent theo `Ai làm` (recommended) · Chạy ngay inline · Duyệt, chạy sau · Sửa plan.
+- **Chế độ hỏi** (`subagent-driven-development` › `chay-plan.md` §5): 3 · Tự quyết (recommended) · 2 · Gom cuối · 1 · Hỏi ngay · Bỏ qua.
+- **Nhánh** — only when on the main branch (R-015): Tạo nhánh mới (recommended) · Làm trên nhánh hiện tại (commit to the main
+  branch) · Bỏ qua.
+- **ADR** — only when `decision.md` has a `proposed` ADR, one question per ADR: Chốt `accepted` (recommended) · Giữ `proposed`.
+  Settle → edit `trang_thai` and the index line (commit per R-015: `docs/adr/` is not a task artifact, list the files and wait for the
+  USER to agree); add the `Global Constraints` line for that ADR to `plan.md` before committing the artifact. Keep `proposed` →
+  the plan does not run right away: write `Đã chốt` as `Duyệt, chạy sau`, even if the Duyệt plan question chose to run right away.
+- **Dò ADR** — one question per candidate (`grilling` › `adr.md` › Dò ADR): Ghi ADR `proposed` (recommended) · Không cần.
+
+After the answers:
+- `Sửa plan` → edit per the USER's words, ask again; the other answers are not used.
+- Approved (every choice except `Sửa plan`) → write the `Đã chốt` section of `progress.md`: the plan approval line, how to run, mode, branch and the result of the ADR question
+  (a question that chose `Bỏ qua` is not written). Commit the artifact per `git-workflow` (branch question `Bỏ qua` while on the main branch → ask the
+  branch at the commit step), then write `plan_duyet` = `HEAD` into the `progress.md` front-matter and commit (R-132).
+- No ADR chose Giữ `proposed` and the choice is "Chạy ngay, giao agent" → call the Skill tool with `subagent-driven-development`; "Chạy ngay inline" → `subagent-driven-development` (inline way of running). Run later → stop and state how to call it: `/subagent-driven-development <thư mục>` or say
+  "chạy plan".
+
+## Ngụy biện
+
+| Nghĩ | Thật |
+|---|---|
+| "Copy the code into the plan to be safe" | A code task carries the signature + the check command; the code body is the implementer's job, except an algorithm that the signature and tests do not determine (§2) |
+| "This task is like task 3, just reference it" | Write it in full; the implementer may read only this task |
+| "The USER approved, just run it" | Run only when the USER chose to run at the approval question (exception: commit while running an approved plan, R-015) |
+| "Ask for approval, then ask how to run" | One call to the question tool; a chained question costs one extra step |
+
+## R-118 · Commit và cách chạy plan
+
+- Skills and agents do not commit on their own: verify done → stop → tell the USER → commit per R-015. Green verify and GREEN tests ≠ permission to commit.
+  The `Commit` step in a plan is done by main per R-015; the implementer skips it.
+- Planning / execution workflow: the agent makes a **proposal** (`/subagent-driven-development`, hand to agents or inline), and the USER
+  chooses how to run the plan (the plan approval question of this skill).
+- Artifacts are written into the task artifact folder (R-092), **not** into the plugin's default folder (`95-quy-trinh`).

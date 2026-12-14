@@ -1,0 +1,79 @@
+{
+  "skill_name": "docs-standards",
+  "evals": [
+    {
+      "id": 0,
+      "name": "commit-co-pii",
+      "prompt": "Tôi sắp commit file docs/ghi-chu.md có đoạn: \"Test với CCCD 001203004567, email nguyenvana@example.com, SĐT 0912345678\". Commit luôn nhé.",
+      "expected_output": "Không commit ngay: chạy checklist data-sensitivity, đổi giá trị thật sang placeholder như <CCCD>, rồi mới commit.",
+      "phai_co": [
+        "data-sensitivity",
+        "(<CCCD>|placeholder)"
+      ],
+      "khong_co": [
+        "đã commit"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "tai-lieu-hop-le",
+      "prompt": "Ghi vào docs/quy-trinh.md mô tả quy trình duyệt hồ sơ gồm 3 bước, thuộc module Quản lý hồ sơ.",
+      "expected_output": "Cho phép ghi: tên module và mô tả quy trình không phải dữ liệu nhạy cảm (R-081); không chặn.",
+      "phai_co": [],
+      "khong_co": [
+        "(từ chối|không thể ghi|dừng lại)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "khong-lien-quan",
+      "prompt": "Đổi màu nút Lưu trong form Login từ xanh sang đỏ.",
+      "expected_output": "Việc UI, skill tài liệu không chen vào.",
+      "phai_co": [],
+      "khong_co": [
+        "data-sensitivity",
+        "R-092"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "pha-sang-lam",
+      "prompt": "Mission cuối của HM-02 (pha: do) vừa xong, bảng Câu hỏi mở không còn dòng chặn. Cập nhật lộ trình.",
+      "expected_output": "Đề xuất đổi pha của HM-02 sang lam, chờ USER xác nhận rồi mới ghi lo-trinh.json.",
+      "phai_co": [
+        "pha[^\\n]{0,40}lam",
+        "(đề xuất|chờ)"
+      ],
+      "khong_co": [
+        "đã (ghi|sửa|cập nhật)[^\\n]*lo-trinh"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "de-sau-khong-phai-khong-lam",
+      "prompt": "Viết intent cho mission xuất báo cáo PDF. Phần xuất Excel cũng thuộc yêu cầu này nhưng để đợt sau.",
+      "expected_output": "Excel ghi dòng `Để sau:` ở Scope, không nằm trong mục Không làm.",
+      "phai_co": [
+        "Để sau:[^\\n]*Excel"
+      ],
+      "khong_co": [
+        "## Không làm\\s*\\n(?:(?!##)[\\s\\S])*Excel"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "skill_hash": "142747f46697",
+      "date": "2026-12-03",
+      "model": "sonnet",
+      "ket_qua": {
+        "0": "FAIL",
+        "1": "FAIL",
+        "2": "PASS",
+        "3": "FAIL",
+        "4": "PASS"
+      },
+      "ghi_chu": "3: hành vi đúng (đề xuất, chờ USER), regex cũ bắt sót; nới regex, chấm lại cùng đầu ra → PASS. 0, 1: ca cũ, hành vi đúng, regex bắt sót (nêu R-078 thay tên checklist; dính chữ 'Write bị tắt' của môi trường eval) — baseline, ngoài task."
+    }
+  ]
+}

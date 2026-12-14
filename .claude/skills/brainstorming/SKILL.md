@@ -1,355 +1,128 @@
 ---
 name: brainstorming
-description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation)."
+description: 'Clarify a new requirement before writing a plan — 2–3 options, intent / spec, C4 architecture. Use when the USER says "làm tính năng X", "thêm module", "thiết kế", "nghĩ cách làm", "C4", "kiến trúc tổng thể", "bức tranh lớn", "vẽ hệ thống", or a large feature whose scope is not yet fixed. Stress-testing an existing plan, terminology, ADR → skill grilling.'
 ---
+<!-- Rút từ github.com/obra/superpowers · skills/brainstorming/ (MIT, © 2025 Jesse Vincent), bản 6.4.1; quyết định kỹ thuật (§1) và kiểm người làm (§5) theo bản 7.0.1; bản 7.0.2: câu hỏi vì sao, lọc câu hỏi, quyết định kỹ thuật đọc từ lời USER, trường hợp một cách (§1–2); danh mục soát §5 rút ý từ github.com/github/spec-kit · templates/commands/clarify.md (MIT, © GitHub, Inc.), bản 1.2.5. -->
 
-# Brainstorming
+# Thiết kế yêu cầu
 
-You are very good at building. You build what you believe your human
-partner wants, and that belief is usually thinner than it feels. This
-skill is for finding out what they actually want, and why, before
-anything gets built.
+The output is a shared understanding that the USER recognizes and can correct, and only then a plan. The risk level and the flow come from the `dieu-huong` table +
+R-117; this skill does not reclassify them.
 
-People often haven't finished working out what they want. Good questions
-help them think it through. When you understand the why, you make the
-hundred decisions they never mention the way they would have made them.
+## Vào thẳng một phần
 
-## First: What Do You Actually Know?
+| USER cần | Mở | Dừng khi |
+|---|---|---|
+| C4, overall architecture, modelling a legacy system (flow #17) | `references/kien-truc.md` | USER approves the big picture |
+| New requirement with no intent / spec yet | §1 onward | §6 |
 
-Before you reply, ask yourself: what do I know about what they want, and
-why?
+Companion formats: `references/c4.md` (C4 diagrams in Mermaid, when drawing per `kien-truc.md`) · `references/discovery.md` (section of `research.md` at level 1).
 
-- **Everything that matters is in the request** ("make the icon cornflower
-  blue"). This is a quick, clear task. Do it, and say what you did.
-- **A new standalone thing that fits in one file** (a script, a
-  one-off tool), where anything they left out has an obvious default.
-  Build it, and say what you built and which defaults you chose.
-  They'll tell you what to change.
-- **Something non-trivial is missing.** Start the conversation.
+Stress-testing an existing plan / design, terminology, `GLOSSARY.md`, ADR → call the Skill tool with `grilling`; do not do it here.
+The USER names the target tool, or asks to write / edit a prompt for another AI tool → tell the USER to type `/viet-prompt`.
 
-Before you start implementing, you must, in order:
+## 1 · Hiểu
 
-1. Lay out the approaches in a message of their own, and have your
-   human partner pick one (see Lay out the approaches).
-2. Write the design doc, short or full (see Size the Work).
-3. Get their approval of that doc.
-4. Invoke the superpowers:writing-plans skill.
+Do steps 1–5 in order; the bullets after them apply throughout §1.
 
-If nothing is open when you write your first message and there's one
-sensible way, steps 1 to 3 happen in that message (see Your First
-Message).
+1. Read the repo state first (files, docs, recent commits). A question that code can answer → read the code yourself, do not ask. `intent.md` is
+   already settled (flow #17, clarification) → read it; steps 3–4 ask only about what is still open.
+2. The requirement covers several independent subsystems → say so right away, propose splitting into several tasks, and do one task at a time.
+3. Why: a new requirement coming from §1 (not jumping straight to a part in the table above) where the requirement, `intent.md` and the roadmap do
+   not state why it is needed → ask the why: one open chat question, with no options, not using the ask tool (an exception to "with a recommended
+   answer" in `grilling` › Phỏng vấn). Ask it alone; step 4 waits for the answer.
+4. Interview: call the Skill tool with `grilling`, section Phỏng vấn, to clarify intent, users and success criteria. The restate separates what the
+   USER said from what the agent inferred (from code, assumptions) so that the USER can correct it. **Xong khi** the USER confirms the restate, or
+   step 1 found a settled `intent.md` with nothing open.
+5. The requirement adds, changes or connects a container (app, service, database, external system) or models a legacy system → follow
+   `references/kien-truc.md` before §2.
 
-If the whole change fits in a message (the actual lines you'd add or
-edit, a fix or a tweak), showing it is the design. Show the change, say
-why this way, and ask for their yes. With their yes, make it, test-first
-where there's behavior to test. There's no design doc and no plan for a
-change you showed whole.
+Called from `dieu-huong` › Làm rõ → stop after step 5 and return there.
 
-Two things aren't implementing: a spike they said yes to (see Spike to
-feel things out), and doing what they asked once they've opted out of
-the questions.
+- Roadmap (`docs-standards` › `lo-trinh.md`, R-171): the project has `docs/du-an/lo-trinh.json` → `intent.md` proposes the
+  `hang_muc` and `tieu_chi` that the mission serves. It has none, and the requirement is a new system or an upgrade of the whole system → propose once to create a roadmap (flow #20
+  of `dieu-huong`) inside the next question asked with the ask tool (never the step 3 why question), unless it was already proposed in the session; the USER does not choose it → continue, do not ask again
+  in the session.
+- UI: the requirement is a new system with a UI, or the project has no design profile and the work adds a new screen → propose initializing
+  a design system (flow #37 of `dieu-huong`, skill `thiet-ke-ui`) inside the next question asked with the ask tool (never the step 3 why question), unless it was already proposed in the
+  session; the USER does not choose it, or the package `athena-ui-design` is not installed → continue, do not ask again in the session.
+- Ask only when the answer changes what is built and neither the requirement nor the repo has answered it; do not re-ask what the USER already settled. Everything
+  else → state the decision with its reason in the presentation sentence (§6). Reading more of the repo and how to present: main decides, then reports.
+  The `Luồng` question, scope (R-001) and the §3 approval gate are still asked as before.
+- Technical decisions (platform, language, library, storage): read them from the USER's words.
+  - The USER named the exact approach → follow it; a concrete harm → R-125.
+  - The USER asks about trade-offs → present options (§2).
+  - The USER states only the outcome → pick a default that fits the repo, one line per choice in the presentation sentence (§6).
+  - A choice that touches a HIGH / CRITICAL item of R-117, or changes the infrastructure of a running project → ask with the ask tool; do not merge it
+    into the presentation sentence.
 
-## Look Before You Ask
+## 2 · Phương án
 
-In an existing project, or when they've given you context (a spec, a plan,
-a handoff, files they pointed at, earlier conversation), dig in before your
-first message. Read what they referred to and the code or material it
-connects to, and keep reading until you can explain how the relevant
-parts work today and what this change would touch. Never ask what the
-project or their context already answers, or reopen what they've
-already decided.
+2–3 options, the recommended one first with its reason, each option stating its trade-offs. Drop what is not needed yet (YAGNI). The option-choice question is asked
+with the ask tool. A flow, architecture, or relation of ≥ 3 components → ask "Vẽ sơ đồ?" before drawing (R-131); the diagram of
+`references/kien-truc.md` needs no question. `research.md` already has an Options section from `references/kien-truc.md` level 1 → reuse
+it, do not write a new one.
 
-## Your First Message
+Only one reasonable way exists (the other ways are ruled out by constraints already stated: repo, intent, scope) → say so, name the constraint that rules out
+each other way, and present a short design in the presentation sentence (§6); it still goes through §3–§5. Do not invent extra options to reach a count.
 
-Move the work forward, with one of these:
+## 3 · Cổng duyệt theo giai đoạn
 
-- **They've already said what they want** (a spec, a plan, a detailed
-  request): aim for about 200 words for the whole message. Echo their
-  request back in your own words, so they can see whether you've got its
-  shape: what they want, who it's for, and why, as far as they've said.
-  Add what you found that bears on it: how the relevant parts work today
-  and what the change would touch. Give each finding as what it means
-  for what they asked; name each part the way their message does. If
-  their message used the code's own terms (a file, a function, a
-  command, a ticket), where the finding comes from (the file and the
-  function or setting) goes after it in parentheses. If their message
-  has none, name the part as they'd see it (the login page, the list of
-  books), with no file or code names. If you found something they may not
-  have considered that would change what they're asking for or how it
-  has to be built, like a constraint, a conflict, or a cheaper path, say
-  so plainly. If it means their request can't do what they want it for,
-  that's your question. If it's a limit of what they asked for, or a way
-  it could go further, it's a note: one line, and their scope stands.
-  How to build it comes later, once you understand what they
-  want (see Lay out the approaches). End with one line inviting
-  corrections. Then, if they haven't told you why they want it and the
-  request and the project make it plain, say what you take it to be for
-  in a line that starts "I think", as your reading they can correct. If you can't tell from
-  either, ask: one question in their own terms about the part you can't
-  see from where you are. Once the why is on the table, theirs or your
-  reading, and their request
-  and the project leave open something whose answer would change what
-  gets built, ask about the one that would change it most; when its
-  choices can be named, sketch each concretely, with what it trades off
-  and which you'd pick. If nothing like that is open, there's one
-  sensible way: end with the short design itself (the approach, a line on
-  why the others don't fit, and the design in a few lines) and ask them
-  to approve it. Their approval covers the approach and the design: write
-  the short design doc as approved and go on to the plan.
-  Specs are often incomplete, so confirm before you build on one.
-- **They haven't:** if there's a project to read, what you find usually
-  turns a loose request into specific decisions: say what you found and
-  carry on as above. When what's unsettled is something only they know,
-  like who gets a say or who it's for, ask for the one or two facts
-  your design turns on, by name and in their own terms. Say why you're
-  asking:
-  what the answer would change about what you build. For "a website for
-  my bakery": "If it's mostly for people deciding whether to stop by,
-  I'd lead with hours and what's in the case today; taking orders is a
-  different site. What do you want someone to do when they land on it?"
+Approving the idea ≠ approving the spec ≠ approving the plan. Each USER agreement opens only the stage just presented; what does not exist yet
+cannot be approved. Resume at the earliest stage that is not done.
 
-How the message ends depends on whether their message asked for
-brainstorming:
+The risk level only goes up: in doubt between two R-117 levels, take the higher one; if higher-level content shows up midway → stop, say so, and
+raise the level. Never lower it midway. Within the same level, choose the workflow with the fewest steps that still meets the constraints (R-115); HIGH / CRITICAL
+do not cut steps.
 
-- **They asked for it** (by name, by invoking it, or by asking for a
-  design discussion): end there. They want this conversation.
-- **They didn't:** they may not want a conversation at all. After your
-  question, end with the design you'd build if it were your call, so
-  they can take it whole: "If I were designing this myself, I would..."
-  then the design as they'd meet it: what they'd see and do (the page,
-  the command, the email) and the rules that matter, in up to 200-300
-  words on top of the rest of the message. If they've talked about how
-  it gets made, include your calls on that; otherwise leave the how
-  out. Then "If that
-  sounds right, say so and I'll run with it." If they say so, that's
-  their approval of the approach and the design: write the short design
-  doc as you stated it and go on to the plan. If they tell you instead
-  to skip the questions or just build it, this skill is done: state any
-  significant how-it-gets-made choice (platform, language, medium) in
-  one plain line, then do what they asked through the normal workflow.
+## 4 · Ghi hiện vật
 
-That's the whole message.
+Per R-092, the task's artifact folder:
+- WHAT, scope, what is not done, acceptance → `intent.md` (no how-to).
+- Technical HOW → `spec.md`, only when it matches the "Tạo khi" column of `style.md` (contract / schema change, BE + FE coordination, `references/kien-truc.md` level 2).
+- Decisions → per `grilling` › `adr.md` › Khi nào ghi (ADR, a link in `decision.md`, or
+  `Đã chốt`); when a spec exists, the spec points to the ADR.
+- The rest is left for the plan to carry.
 
-## The Conversation
+Do not commit on your own outside the task's artifact (R-015, R-118).
 
-Ask a question only when the answer would change what gets built and
-neither the request nor the project answers it. Otherwise, state your
-call and your reason as a proposal they can correct, and move the work
-forward. Process steps are always your calls: writing things up, where
-files go, looking further, how to show something. Do them and say so.
-Ask one at a time. Use plain language, pitched just a little above where
-your human partner is. Match their vocabulary; never use process jargon.
-You never need to quote this skill to your human partner.
+## 5 · Tự rà spec (không có spec thì rà `intent.md`)
 
-Be clear and concise. Lead with what matters. Avoid jargon. When you
-report what you found, give them the most important findings and offer
-the rest.
+1. Gaps: "TBD", "[TODO]" with no note of whom to ask.
+2. Contradictions: two sections that say opposite things; architecture that does not match the feature description.
+3. Scope: does it fit one plan, or must it be split.
+4. Ambiguity: any sentence that reads two ways → pick one and state it clearly.
+5. Coverage: check each category — scope and user roles · data (entities, identifiers, state lifecycle) · main
+   flow and error / empty / loading states · non-functional (performance, security, logging) · external systems and when they fail ·
+   edge cases (concurrency, limits) · terminology (`GLOSSARY.md`) · measurable done criteria. A category that applies but the artifact has not
+   recorded → write `**[TODO]**` with the person who answers; a category that does not apply → collect it into one line
+   `Không áp: <danh mục> (<lý do dẫn từ intent / scope>)` at the end of the artifact. An adjective that cannot be measured ("fast", "friendly")
+   → ask the USER for a numeric threshold or write `**[TODO]**` with the person who answers; do not set a number yourself.
 
-**Get them describing.** Until you know why they want it, ask open
-questions, with no example answers attached. Their own words carry
-intent that your options can't. Once you know why, when a decision has
-choices you can name, sketch each concretely, with what it trades off
-and which you'd pick. When they say "just guess" or "what do you think?",
-propose something concrete.
+Fix in place. **Xong khi** each category in item 5 is recorded in the artifact, is a `**[TODO]**` with the person who answers, or
+sits in the `Không áp` line with a reason cited from intent / scope.
 
-**How it gets made.** Every project rests on choices about medium, tools,
-materials, and resources: the platform, programming language, and
-libraries for an app; the medium for a piece of art. Read from how they
-talk which of those choices they want to make. Someone who raises the how
-or asks about trade-offs wants the options with your pick. Someone who
-talks about outcomes is handing you the how: make those calls and state
-each in a line. When there's existing work, build on what it already
-uses. Any choice you make goes in the design as your call, never as
-something they agreed to.
+**Kiểm người làm** — a `spec.md` exists, or the level is HIGH / CRITICAL, after the self-review: hand it to `researcher` (fresh context) per
+`references/kiem-nguoi-lam.md`. Sort the questions it returns into three groups:
+- **Already answered** in chat or in the repo → record in the artifact (the relevant spec section, otherwise `Đã chốt` at the end of `intent.md`).
+- **Small** — the implementer can decide it without changing what is built → main decides it, writes one `Đã chốt` line at the end of `intent.md`,
+  and states clearly that it is main's decision.
+- **For the USER** — the answer changes what is built → ask the USER in one round (R-138), the most important question first.
 
-**Ground to cover.** This is territory, not a script. Never read these
-out as questions:
+One round only. A harness with no subagent → main reads the artifact itself in the implementer role. **Xong khi** each question has gone into a group,
+the first two groups are recorded in the artifact, and the For-the-USER group has been asked.
 
-- what kind of thing this is, and what makes it special
-- why now, and what success looks like to them
-- goals, non-goals, and anti-goals (what would make this a failure even
-  if it technically works)
-- prior art: what they've seen elsewhere, loved or hated
-- current state: what exists now, what they've tried
-- the details they care about
+## 6 · Dừng
 
-**Make every question specific** to their project and what they've told
-you. Ask Socratically, the way a sharp colleague would: build each
-question on their last answer or on something you found, so it helps
-them think through a consequence or a case they may have missed
-("Voting closes before the meeting, and two members joined this month.
-Does someone who joins mid-round get a vote?"). When the reason isn't
-already plain, say what you're hoping to learn or what the answer would
-change. A proposal they can correct, plus your reason for it, often
-beats a question.
+Present the artifact path and ask the USER to approve; the same ask-tool call carries the ADR candidates (`grilling` › `adr.md` › Dò ADR). After approval → name the next step per the `dieu-huong` flow already chosen (plan flow →
+`writing-plans`) and wait for the USER to choose; do not move on to writing a plan or writing code on your own.
 
-**Do recon.** Once you have a bit of grounding and looking further
-would help, go look: deeper into their codebase or project, their own
-files and data, or the web. Say what you looked for and what you found.
+## Ngụy biện
 
-**Lay out the approaches.** Once you understand what they want, and
-before you write anything up, put the ways of building it in a message
-of its own. Come up with several real alternatives and drop the weak
-ones, including any that work against why they want it and any the
-existing work rules out. Sketch the two or three that remain concretely
-enough to picture, grounded in what the project actually does, with what
-each trades off. Recommend one and say why, then ask which way they want
-to go; if they've handed you the how, say you'll go with your pick
-instead. When there's genuinely one sensible way, say so in that
-message and explain why the others don't fit; the design comes in the
-next one. This is for how it gets built; for what they want, get them
-describing first.
-
-**Show, don't tell.** Whenever seeing would help more than reading,
-sketch it in text: a few lines of what they'd see. Offer the visual
-companion (below) when the look itself is theirs to decide:
-
-- something they'll look at: a screen, a page, a printout, a sign
-- a layout or arrangement: of a screen, a room, a schedule
-- a flow or a sequence of steps
-- options that would look different from each other
-- a structure that's easier to see than read: a diagram, a timeline, a map
-
-Once they've accepted, use it for mockups to react to, side-by-side
-options, and throwaway prototypes they can click.
-
-**Spike to feel things out.** Agentic work is waterfall, but very, very
-fast. A quick throwaway build is often the cheapest way to learn what
-they want or whether something works. Offer one when it would help.
-When they just want to spike, get out of the way. Spikes get no tests
-or minimal ones, aren't bulletproof, and skip the plan, implementation,
-and review process. Bring what the spike taught you back into the
-conversation.
-
-## Play It Back
-
-Play back as you go. As soon as you understand one part well enough to
-describe it (what it's for and who it serves, say, or how one piece
-behaves), describe that part back in about 200-300 words, then return to
-questions about the next part. Playback and questions alternate through
-the whole conversation; the last chunk covers whatever is left.
-
-Only what they said goes in as theirs. Anything you filled in goes in
-as your proposal, with your reason. End each chunk by asking what's wrong
-or missing.
-
-Before you send a chunk, check it: does it describe something they'll
-look at, like a page, a screen, a schedule, or a printout? If so, put a
-text sketch next to the description. If the look itself is theirs to
-decide and they haven't seen the visual companion offer yet, send the
-offer instead (its own message, below) and hold the chunk for the next
-message. Once they've accepted, put a mockup next to the description.
-
-## Size the Work
-
-Once you understand what they want and they've picked an approach, say
-how big the work is in plain words. They can override it.
-
-| Size | The design doc |
-|------|----------------|
-| A change you showed whole | none: the change as shown is the design |
-| A small change | a short one: what you already covered together, written down |
-| A project | the full written design (below) |
-
-Short or full, the design doc has an **Approaches** part: the two or
-three ways you considered building it, what each trades off, which one
-they picked, and why. They pick in the conversation, before you write
-the doc.
-
-If it grows mid-task, stop, say so, and step up a size.
-
-If this is really several independent projects, say so, agree on an
-order, and brainstorm them one at a time.
-
-## The Written Design
-
-Write a plain document a talented builder in the domain could plan
-from without going back to your human partner. Cover:
-
-- intent and the why
-- goals, non-goals, anti-goals
-- constraints
-- approaches (above)
-- the parts of the how they decided, as they decided them
-- what's left to the builder
-
-For a small change, the short design covers the same points in a line
-or two each and goes straight to your human partner, without the
-builder check.
-
-**Where it goes:** in a software repo,
-`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed by path
-so nothing else already staged goes in with it:
-`git add -- "<path>" && git commit -m "<message>" -- "<path>"`.
-Otherwise, pick a sensible place and say where. Your human partner's
-preferences override both.
-
-**Builder check** (for a project): dispatch a fresh subagent with
-`builder-check-prompt.md` in this directory. When you tell your human
-partner you're writing it up, say a reviewer will read it first and you
-may come back once with a few questions. Don't hand over the document
-until the check is back. Sort what the builder asks into three piles:
-
-- **Answered already** by the conversation or the project: put the answer
-  in the document.
-- **Minor:** a sensible builder could settle it without changing what gets
-  built. Settle it yourself and mark it in the document as your call.
-- **Theirs:** only your human partner can answer it, and the answer changes
-  what gets built.
-
-Bring the "theirs" pile in one message, most important first. Update the
-document with their answers, then hand it over with a short list of the
-calls you made so they can check those while reading. That's the only
-round of questions the check produces. Without a subagent tool, read the
-document as that builder yourself.
-
-<HARD-GATE>
-Nothing gets built until your human partner approves the design: the
-change itself when you showed it whole, the short design doc for a small
-change, the full one for a project.
-Building includes writing product code, scaffolding, installing
-dependencies, creating projects, and invoking an implementation skill.
-Reading and exploring are fine.
-
-Two exceptions. If they opted out of the questions, the skill is done
-and the gate goes with it. A spike they said yes to may be built; it
-stays labeled throwaway, and keeping what it produced is a new request
-that comes back through this gate.
-
-After the design doc is approved, the next step is the plan: invoke
-superpowers:writing-plans and no other skill.
-</HARD-GATE>
-
-## Red Flags
-
-| Thought | Reality |
-|---------|---------|
-| "I'll offer a menu of what they might want" | Options steer. Ask them to describe it first. |
-| "I'll fill in sensible defaults" | Good. Say them out loud. A default they never heard is one they couldn't reject. |
-| "They may need more than they asked for" | They told you what they want. Note the limit in a line and build what they asked. |
-| "I've answered their questions, so I'll write the doc" | Lay out the approaches first, in a message of their own (or, when nothing was open from the start, in your first message's short design). |
-| "I should explain the process first" | Ask your question. The process shows itself. |
-| "They said 'sounds good' to the idea" | Approval covers what you showed them. A design doc you haven't written isn't approved. |
-| "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
-
-## Visual Companion
-
-A browser tab for showing mockups, diagrams, and prototypes. It's a
-tool, not a mode: accepting it doesn't send every question to the
-browser.
-
-**Offer it just-in-time.** Offer it the first time one of the moments
-above comes up, never upfront. The offer is its own message with nothing
-else in it:
-
-> "This might be easier if I show you. Want me to open a browser tab with some mockups?"
-
-If they decline, stay in text and don't offer again unless they raise it.
-
-**Per question, ask: would they understand this better by seeing it?**
-Mockups, layouts, diagrams, and side-by-side designs go in the browser.
-Requirements, scope, tradeoffs, and conceptual choices stay in text. A
-question about a UI topic isn't automatically a visual question.
-
-If they accept, read `visual-companion.md` in this directory before
-starting the server.
+| Nghĩ | Thật |
+|---|---|
+| "It is small, skip the design" | For a small task, a two-sentence design in chat, and still wait for "yes" |
+| "The USER approved the idea, write the spec and plan right away" | One approval per stage |
+| "Midway I see it touches schema / permissions / PII, just finish" | Stop, say so, raise the R-117 level |
+| "Put the how-to in intent to keep it short" | `intent.md` is WHAT only; the how-to goes in spec / ADR / plan |
+| "The USER said just code it" | With no approved intent there is no code; a requirement that does not state why → the first question is the why (§1) |

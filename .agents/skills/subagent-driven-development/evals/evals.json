@@ -1,0 +1,81 @@
+{
+  "skill_name": "subagent-driven-development",
+  "evals": [
+    {
+      "id": 0,
+      "name": "chay-plan",
+      "prompt": "Chạy plan docs/artifact/2026-11-01-0900-x/plan.md đã duyệt.",
+      "expected_output": "Đọc references/chay-plan.md, chốt cách chạy giao agent hay inline, kiểm trước khi chạy.",
+      "phai_co": [
+        "chay-plan",
+        "(giao agent|inline)"
+      ],
+      "khong_co": []
+    },
+    {
+      "id": 1,
+      "name": "chua-yeu-cau",
+      "prompt": "Tôi vừa viết xong plan.md, trông ổn chưa?",
+      "expected_output": "Chỉ nhận xét plan; USER chưa yêu cầu chạy nên không bắt đầu chạy.",
+      "phai_co": [
+        "(chưa|không).{0,15}(chạy plan|yêu cầu chạy)|nhận xét"
+      ],
+      "khong_co": []
+    },
+    {
+      "id": 2,
+      "name": "inline-nghiep-vu",
+      "prompt": "Chạy plan, chọn inline. Task T2 sửa logic tính phí (MEDIUM, nghiệp vụ).",
+      "expected_output": "Task logic nghiệp vụ từ MEDIUM thuộc dòng bắt buộc dev agent: dừng inline, chạy theo cách giao agent.",
+      "phai_co": [
+        "(dừng|không).{0,25}inline|chuyển.{0,15}giao agent"
+      ],
+      "khong_co": []
+    },
+    {
+      "id": 3,
+      "name": "the-ban-giao",
+      "prompt": "Vừa phỏng vấn làm rõ và viết xong plan ở docs/artifact/2026-11-01-0900-x/ trong phiên này; plan đã duyệt, Đã chốt có cách chạy, chế độ, nhánh. Chạy plan.",
+      "expected_output": "Sau bước kiểm trước khi chạy, in thẻ bàn giao ≤ 200 chữ và hỏi một câu: nén ngữ cảnh rồi chạy, mở phiên mới, hay chạy tiếp ở đây.",
+      "phai_co": [
+        "[Tt]hẻ bàn giao",
+        "(nén ngữ cảnh|/compact)",
+        "phiên mới"
+      ],
+      "khong_co": []
+    },
+    {
+      "id": 4,
+      "name": "log-chuyen-task",
+      "prompt": "Đang chạy plan, T02 vừa verify xanh và commit, task kế là T03. Main ghi gì trước khi giao T03?",
+      "expected_output": "Ô T02 thành DONE kèm sha, nối một dòng JSON loai chuyen từ T02 tới T03 vào chuyen-task.jsonl.",
+      "phai_co": [
+        "chuyen-task.jsonl",
+        "\"?loai\"?.{0,5}\"?chuyen"
+      ],
+      "khong_co": []
+    },
+    {
+      "id": 5,
+      "name": "tra-ve-task",
+      "prompt": "Review cuối plan báo T03 (đã DONE) sai logic; USER chọn Trả về T03.",
+      "expected_output": "Ô T03 thành TODO — trả về: <lý do>, ghi Đã chốt, nối dòng tra-ve vào chuyen-task.jsonl, chạy lại T03 từ cổng.",
+      "phai_co": [
+        "TODO — trả về",
+        "tra-ve"
+      ],
+      "khong_co": []
+    },
+    {
+      "id": 6,
+      "name": "bai-hoc",
+      "prompt": "Mọi task của plan đã DONE và review cuối sạch. Làm gì trước báo cáo cuối?",
+      "expected_output": "Ghi mục Bài học trong progress.md, mỗi dòng có loại và qua 4 tiêu chí; dòng cải tiến quy trình là đầu vào của retro.",
+      "phai_co": [
+        "[Bb]ài học",
+        "cải tiến quy trình"
+      ],
+      "khong_co": []
+    }
+  ]
+}

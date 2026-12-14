@@ -1,0 +1,158 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Athena: ki\u1ec3m b\u1ea3ng plan",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/plan-table.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Athena: c\u1eadp nh\u1eadt index artifact",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/artifact-index.mjs\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Athena: ki\u1ec3m \u0111\u00e3 ch\u1ecdn lu\u1ed3ng",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/route-prompt.mjs\" pretool",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Athena: ghi log skill",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/skill-log.mjs\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Athena: ki\u1ec3m d\u00f9ng CodeGraph",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/codegraph-guard.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Athena: ch\u1eb7n b\u1ecf qua git hook",
+            "onFailure": "block",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/block-no-verify.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Athena: ki\u1ec3m kho\u00e1 test",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/test-lock.mjs\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "statusMessage": "Athena: b\u1ea3o v\u1ec7 c\u1ea5u h\u00ecnh lint",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/config-protection.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Athena: gate \u0111\u1ea7u phi\u00ean",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/gate.mjs\" claude",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "startup|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Athena: \u0111i\u1ec1u h\u01b0\u1edbng lu\u1ed3ng",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/route-prompt.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Athena: \u0111i\u1ec1u h\u01b0\u1edbng lu\u1ed3ng sau n\u00e9n",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/route-prompt.mjs\" compact",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Athena: ghi t\u00edn hi\u1ec7u s\u1eeda-b\u00e1c",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/capture.mjs\"",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "statusMessage": "Athena: ghi log lu\u1ed3ng",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/route-log.mjs\"",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "statusMessage": "Athena: ki\u1ec3m h\u1ecfi gom",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/ask-batch.mjs\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "statusMessage": "Athena: ki\u1ec3m \u0111\u00e3 verify",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/claude/hooks/verify-gate.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

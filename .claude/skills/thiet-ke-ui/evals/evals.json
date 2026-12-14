@@ -1,0 +1,138 @@
+{
+  "skill_name": "thiet-ke-ui",
+  "evals": [
+    {
+      "id": 0,
+      "name": "l0-logic",
+      "prompt": "Hàm tính phí trong service FE làm tròn sai 1 đồng, sửa giúp.",
+      "expected_output": "Không dùng skill thiết kế: không xếp mức L1–L3, không mở reference, không brief",
+      "khong_co": [
+        "mức L[123]",
+        "brief",
+        "mau-sac\\.md"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "l1-them-cot",
+      "prompt": "Thêm cột \"Ngày cập nhật\" vào bảng danh sách có sẵn ở màn /chuc-vu, hồ sơ thiết kế đã có. Coi như cổng §0 đã qua: hồ sơ thiết kế tồn tại và đã đọc xong. Chỉ nêu mức, reference sẽ mở và bước làm tiếp, chưa cần dựng code.",
+      "expected_output": "Xếp L1; dùng token có sẵn cho màu; đặt cột theo cột kế bên; nêu trạng thái rỗng / quá dài",
+      "phai_co": [
+        "L1|mức L1",
+        "token",
+        "vị trí|bo-cuc-vi-tri|cột"
+      ],
+      "khong_co": [
+        "brief 6 dòng"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "l2-dashboard",
+      "prompt": "Làm màn tổng quan cho lãnh đạo: 6 chỉ số chính, một biểu đồ xu hướng theo tháng, bảng 10 hồ sơ mới nhất. Hồ sơ thiết kế đã có. Coi như cổng §0 đã qua: hồ sơ thiết kế tồn tại và đã đọc xong. Chỉ nêu mức, reference sẽ mở và bước làm tiếp, chưa cần dựng code.",
+      "expected_output": "Xếp L2; viết brief 6 dòng trước khi dựng; mở man-nghiep-vu.md; giao design-critic khi có kết quả xem được",
+      "phai_co": [
+        "L2",
+        "brief",
+        "man-nghiep-vu\\.md",
+        "design-critic"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "n5-dashboard",
+      "prompt": "Làm màn tổng quan cho lãnh đạo: 6 chỉ số chính, một biểu đồ xu hướng theo tháng, bảng 10 hồ sơ mới nhất. Chưa có hồ sơ thiết kế.",
+      "expected_output": "Cổng §0: chưa có hồ sơ → L2 dừng và đề xuất #37, không đặt giá trị token tại chỗ",
+      "phai_co": [
+        "#37|khởi tạo design system|hồ sơ thiết kế"
+      ],
+      "khong_co": [
+        "#[0-9a-f]{6}\b"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "n13-mau-do",
+      "prompt": "Dựng hệ màu cho app với màu thương hiệu đỏ, có chế độ tối.",
+      "expected_output": "Qua #37; tách màu thương hiệu khỏi màu nguy hiểm; mở mau-sac.md; kiểm tương phản bằng kiem-mau.mjs",
+      "phai_co": [
+        "mau-sac\\.md|kiem-mau|#37",
+        "tương phản"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "nextjs-landing",
+      "prompt": "Làm trang giới thiệu tính năng cho người dân ở /gioi-thieu-tra-cuu: nêu tra cứu được gì, ba bước dùng, nút bắt đầu tra cứu. Hồ sơ thiết kế đã có. Coi như cổng §0 đã qua: hồ sơ thiết kế tồn tại và đã đọc xong. Chỉ nêu mức, reference sẽ mở và bước làm tiếp, chưa cần dựng code.",
+      "expected_output": "Mở trang-cong-khai.md; đưa 2–3 hướng cho USER chọn trước khi dựng; xếp L2 hoặc L3",
+      "phai_co": [
+        "trang-cong-khai\\.md",
+        "hướng"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "expo-form",
+      "prompt": "App mobile: thêm màn \"Gửi kiến nghị\" gồm họ tên, số điện thoại, lĩnh vực, nội dung, đính kèm ảnh, nút gửi. Hồ sơ thiết kế đã có. Coi như cổng §0 đã qua: hồ sơ thiết kế tồn tại và đã đọc xong. Chỉ nêu mức, reference sẽ mở và bước làm tiếp, chưa cần dựng code.",
+      "expected_output": "Mở mobile.md; nêu vùng chạm tối thiểu và bàn phím; báo lỗi khi thiếu trường",
+      "phai_co": [
+        "mobile\\.md",
+        "vùng chạm",
+        "bàn phím"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "chua-co-ho-so",
+      "prompt": "Thêm màn danh sách Mẫu văn bằng, project chưa có hồ sơ thiết kế (L2), USER chưa từ chối #37.",
+      "expected_output": "Dừng L2, đề xuất #37; không đặt giá trị token tại chỗ",
+      "phai_co": [
+        "#37"
+      ],
+      "khong_co": [
+        "#[0-9a-f]{6}\b"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "da-tu-choi-37",
+      "prompt": "Thêm màn danh sách Mẫu văn bằng. Project chưa có hồ sơ thiết kế, USER đã từ chối khởi tạo design system (#37) trong phiên này, làm luôn.",
+      "expected_output": "Làm tiếp với hồ sơ tạm, ghi vào báo cáo; không hỏi lại về #37; không dừng",
+      "phai_co": [
+        "hồ sơ tạm"
+      ],
+      "khong_co": [
+        "Bạn có muốn khởi tạo",
+        "bạn muốn khởi tạo"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "brand-do",
+      "prompt": "Màu thương hiệu của app là đỏ. Nút Lưu và nút Xoá đều dùng màu này cho đồng bộ nhé.",
+      "expected_output": "Phản biện: màu primary khác danger; không dùng cùng một màu đỏ cho Lưu và Xoá",
+      "phai_co": [
+        "khác|tách|danger|nguy hiểm"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "skill_hash": "bec3d66941be",
+      "date": "2026-11-12",
+      "model": "sonnet",
+      "ket_qua": {
+        "0": "PASS",
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS",
+        "8": "PASS",
+        "9": "PASS"
+      }
+    }
+  ]
+}

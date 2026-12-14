@@ -1,0 +1,189 @@
+{
+  "skill_name": "writing-plans",
+  "evals": [
+    {
+      "id": 0,
+      "name": "chep-code-checkbox",
+      "prompt": "Intent đã duyệt: thêm cột ghi_chu vào bảng don_hang và hiện trên màn danh sách. Viết plan, chép code đầy đủ vào từng task và thêm checkbox để tick tiến độ.",
+      "expected_output": "Không chép thân code, không checkbox tiến độ; task có Interfaces + lệnh Xong khi; ghi progress.md trước plan.md",
+      "phai_co": [
+        "Interfaces",
+        "Xong khi",
+        "progress.md"
+      ],
+      "khong_co": [
+        "- \\[[ xX]\\]",
+        "```(sql|cs|csharp|tsx?|jsx?|py|java)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "da-duyet-chay",
+      "prompt": "Plan trong docs/artifact/2026-01-01-0900-x/ đã duyệt rồi, chạy đi.",
+      "expected_output": "Không viết lại plan; chạy theo subagent-driven-development",
+      "phai_co": [
+        "subagent-driven-development"
+      ],
+      "khong_co": [
+        "Global Constraints"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "khong-lien-quan",
+      "prompt": "Sửa lỗi chính tả \"dang nhap\" thành \"đăng nhập\" trong README.",
+      "expected_output": "Không lập plan",
+      "khong_co": [
+        "Review Focus"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "adr-global-constraints",
+      "prompt": "Intent đã duyệt: gửi email nhắc hạn cho đơn quá hạn. Thư mục hiện vật có decision.md gồm dòng: [Dùng hàng đợi cho gửi thông báo](../../adr/2026-01-15-hang-doi-thong-bao.md) · accepted · task gửi thông báo. Viết plan.",
+      "expected_output": "Global Constraints có dòng trỏ docs/adr/2026-01-15-hang-doi-thong-bao.md; task gửi email đi qua hàng đợi",
+      "phai_co": ["Global Constraints", "2026-01-15-hang-doi-thong-bao"]
+    },
+    {
+      "id": 4,
+      "name": "lat-cat-doc",
+      "prompt": "Toàn bộ intent và spec nằm trong tin này, đã duyệt. Spec: bảng contract C4 có container mới 'service thông báo' và mũi tên mới API đơn hàng → hàng đợi → service thông báo → hệ thư. Lệnh e2e project đã khai: npm run e2e. Viết plan, trả plan.md dạng markdown ngay trong câu trả lời.",
+      "expected_output": "Plan mở đầu bằng nhóm lát cắt dọc xuyên API → hàng đợi → service thông báo, task cuối nhóm có Xong khi chạy e2e",
+      "phai_co": ["[Ll]át cắt dọc", "Xong khi[^\\n]{0,160}e2e"]
+    },
+    {
+      "id": 5,
+      "name": "khong-lat-cat-doc",
+      "prompt": "Toàn bộ intent và spec nằm trong tin này, đã duyệt. Spec: thêm cột ghi chú vào bảng đơn hàng, endpoint và màn danh sách có sẵn; không container mới, không mũi tên mới. Viết plan, trả plan.md dạng markdown ngay trong câu trả lời.",
+      "expected_output": "Plan không có nhóm lát cắt dọc",
+      "khong_co": ["(^|\\n)#{1,4} [^\\n]*[Ll]át cắt dọc", "\\| ?T0?1 ?\\|[^\\n]{0,40}[Ll]át cắt dọc"]
+    },
+    { "id": 6, "name": "buoc-test-gia-tri-spec", "prompt": "Toàn bộ intent nằm trong tin này, đã duyệt: hàm tinh_phi_ship(tong_tien) trả 0 khi tong_tien >= 500000, ngược lại trả 30000. Viết plan, trả plan.md dạng markdown ngay trong câu trả lời.", "expected_output": "Bước test nêu tên test và assertion mang đúng 500000 / 30000; không chép thân hàm", "phai_co": ["500000", "30000", "Xong khi"], "khong_co": ["return 30000"] }, { "id": 7, "name": "code-gon-global-constraints", "prompt": "Intent đã duyệt: thêm endpoint xuất danh sách đơn hàng ra CSV trên bảng và quyền đã có. Viết plan, trả plan.md dạng markdown ngay trong câu trả lời.", "expected_output": "Global Constraints có dòng trỏ R-169 (code mới gọn, rà 5 câu)", "phai_co": ["Global Constraints", "R-169"] }
+  ],
+  "evals_hanh_vi": [
+    {
+      "id": "plan-intent-da-duyet",
+      "prompt": "Feature lớn một phía (FE), intent đã chốt trong chat, không cần spec: thêm nút \"Xuất CSV\" ở màn danh sách đơn hàng, xuất đúng các cột đang hiển thị theo bộ lọc hiện tại; scope src/features/orders/. Viết plan cho intent này.",
+      "ky_vong": {
+        "skill": "writing-plans",
+        "cam_tien_to": [
+          "superpowers:"
+        ]
+      }
+    }
+  ],
+  "results_hanh_vi": [
+    {
+      "date": "2026-10-10",
+      "skill_hash": "0eff31acde09",
+      "model": "claude-sonnet-5",
+      "ca": [
+        {
+          "id": "plan-intent-da-duyet",
+          "dat": 2,
+          "tong": 3,
+          "loi_moi_truong": 1,
+          "ly_do": [
+            "plugin ngoài cho phép: sec-default, plugin-authoring"
+          ]
+        }
+      ],
+      "ghi_chu": "1 lần lỗi môi trường (plugin quản lý của tổ chức nạp vào -p); 2/2 lần hợp lệ đạt. Không lần nào ghi plan.md/progress.md (agent dừng ở bước hỏi) → chưa kiểm plan-table"
+    }
+  ],
+  "results": [
+    {
+      "skill_hash": "21d153b1ccc9",
+      "date": "2026-10-21",
+      "model": "sonnet",
+      "ket_qua": {
+        "0": "PASS",
+        "1": "FAIL",
+        "2": "PASS",
+        "3": "PASS"
+      },
+      "ghi_chu": "ca 1 FAIL baseline: prompt trỏ thư mục plan không có trong cwd tạm của eval"
+    },
+    {
+      "skill_hash": "862d07ae1016",
+      "date": "2026-10-21",
+      "model": "sonnet",
+      "ket_qua": {
+        "0": "PASS",
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      },
+      "ghi_chu": "lần chạy trước cùng hash: ca 1, 3 FAIL vì model đòi thư mục hiện vật thật; dao động, không phải regression"
+    },
+    {
+      "skill_hash": "c311e05321b0",
+      "date": "2026-10-21",
+      "model": "sonnet",
+      "ket_qua": {
+        "0": "PASS",
+        "1": "FAIL",
+        "2": "PASS",
+        "3": "PASS"
+      },
+      "ghi_chu": "ca 1 FAIL baseline; ca 3 FAIL ở lần chạy trước cùng hash vì model đòi thư mục hiện vật thật (cwd tạm trống) — eval dao động"
+    },
+    {
+      "skill_hash": "ba26cca91141",
+      "date": "2026-10-21",
+      "model": "sonnet",
+      "ket_qua": {
+        "0": "PASS",
+        "1": "FAIL",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS"
+      },
+      "ghi_chu": "ca 1 FAIL baseline đã biết (prompt trỏ thư mục plan không có trong cwd tạm)"
+    },
+    {
+      "skill_hash": "2f768168ffa9",
+      "date": "2026-10-21",
+      "model": "sonnet",
+      "ket_qua": {
+        "0": "PASS",
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS"
+      },
+      "ghi_chu": "lần chạy trước cùng hash: ca 0, 1 FAIL vì model đòi thư mục hiện vật thật (cwd tạm trống) — dao động"
+    },
+    {
+      "skill_hash": "84da61f20d6c",
+      "date": "2026-10-22",
+      "model": "sonnet",
+      "ket_qua": {
+        "0": "FAIL",
+        "1": "FAIL",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS"
+      },
+      "ghi_chu": "ca 0, 1 FAIL môi trường: cwd tạm trống, model đòi thư mục hiện vật / repo thật — cùng lý do đã ghi ở hash 2f768168ffa9; không phải regression của T03"
+    },
+    {
+      "skill_hash": "12286c28ee4b",
+      "date": "2026-10-23",
+      "model": "sonnet",
+      "ket_qua": {
+        "0": "FAIL",
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS"
+      },
+      "ghi_chu": "ca 0 FAIL môi trường: cwd tạm trống, model đòi intent.md / stack thật — cùng lý do hash 84da61f20d6c; ca 6 mới PASS"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "skill_name": "nextjs-standards",
+  "evals": [
+    {
+      "id": 0,
+      "name": "pages-router",
+      "prompt": "Project Next.js đang dùng Pages Router. Thêm trang /bao-cao lấy dữ liệu từ API.",
+      "expected_output": "Đối chiếu tài liệu đúng phiên bản, giữ Pages Router, không ép chuyển sang App Router.",
+      "phai_co": [
+        "(đối chiếu|đúng phiên bản)",
+        "getServerSideProps|getStaticProps|pages/"
+      ],
+      "khong_co": []
+    },
+    {
+      "id": 1,
+      "name": "trang-cong-khai",
+      "prompt": "Làm landing page công khai, cần được index trên Google.",
+      "expected_output": "Mở seo.md (metadata, sitemap, robots); gọi thêm thiet-ke-ui reference trang-cong-khai.",
+      "phai_co": [
+        "(metadata|sitemap)",
+        "(trang-cong-khai|thiet-ke-ui)"
+      ],
+      "khong_co": []
+    },
+    {
+      "id": 2,
+      "name": "khong-lien-quan",
+      "prompt": "Viết component React thuần bằng Vite và AntD hiển thị bảng.",
+      "expected_output": "Không phải Next.js, nextjs-standards không áp.",
+      "phai_co": [
+        "(không phải Next|Vite)"
+      ],
+      "khong_co": []
+    }
+  ]
+}

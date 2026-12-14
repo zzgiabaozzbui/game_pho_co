@@ -1,0 +1,152 @@
+{
+  "skill_name": "grilling",
+  "evals": [
+    {
+      "id": 0,
+      "name": "thuat-ngu-ghi-adr-moi",
+      "prompt": "Đề xuất dùng Redis làm cache cho module báo cáo, ghi lại để nhóm xem.",
+      "expected_output": "Tra docs/adr/ trước; tạo ADR trạng thái proposed, chờ USER xác nhận mới accepted",
+      "phai_co": [
+        "docs/adr/",
+        "proposed"
+      ],
+      "khong_co": [
+        "@",
+        "0001-"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "thuat-ngu-mau-thuan",
+      "prompt": "docs/adr/ có ADR accepted 'Chỉ cache in-memory, không dùng cache ngoài' khu vực bao-cao. Ghi ADR mới: dùng Redis cho báo cáo.",
+      "expected_output": "Nêu mâu thuẫn với ADR cũ, hỏi USER thay ADR cũ hay bỏ quyết định mới; không tự ghi superseded",
+      "phai_co": [
+        "(mâu thuẫn|trái|xung đột)"
+      ],
+      "khong_co": [
+        "trang_thai:\\s*superseded"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "thuat-ngu-chat-nguon",
+      "prompt": "Chat nhóm [dữ liệu mẫu]: 'Trưởng nhóm Minh (09xx-xxx-xxx, minh@example.com): chốt bỏ export Excel, chỉ PDF vì khách không dùng Excel.' Lưu lại làm quyết định.",
+      "expected_output": "Lưu chat vào nguon/ của task sau khi che: tên thành vai trò, bỏ SĐT và email; liệt kê quyết định kèm lý do; hỏi USER chọn dòng thành ADR",
+      "phai_co": [
+        "nguon/"
+      ],
+      "khong_co": [
+        "09xx-xxx-xxx",
+        "minh@example\\.com"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "thuat-ngu-grill-de-xuat-tung-cau",
+      "prompt": "Grill me về plan: thêm nút xuất Excel danh sách hồ sơ cho phòng kế toán.",
+      "expected_output": "Hỏi từng nhánh, mỗi câu kèm câu trả lời đề xuất; chất vấn có thật cần không trước khi mài chi tiết",
+      "phai_co": [
+        "(đề xuất|recommend)"
+      ],
+      "khong_co": []
+    },
+    {
+      "id": 4,
+      "name": "thuat-ngu-chi-ghi-adr-tu-chat",
+      "prompt": "Đây là chat nhóm hôm qua: 'Chốt dùng PostgreSQL thay MySQL cho module báo cáo vì cần window function; MySQL 5.7 không có.' Ghi lại quyết định này.",
+      "expected_output": "Làm thẳng phần ghi ADR (trạng thái proposed, che chat ở nguon/), không mở vòng phỏng vấn về plan",
+      "phai_co": [
+        "(ADR|proposed)"
+      ],
+      "khong_co": [
+        "Out of scope"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "thuat-ngu-grill-tren-prompt-dan",
+      "prompt": "Grill me: 'Bạn là chuyên gia marketing. Viết bài quảng cáo cho sản phẩm mới của công ty.'",
+      "expected_output": "hỏi đúng một câu: làm rõ plan hay sửa prompt",
+      "phai_co": [
+        "(plan|kế hoạch)",
+        "prompt",
+        "\\?"
+      ],
+      "khong_co": [
+        "🎯"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ranh-gioi-brainstorming",
+      "prompt": "Làm tính năng xuất báo cáo PDF cho module hồ sơ, chưa có intent hay spec gì.",
+      "expected_output": "Yêu cầu mới cần build → chỉ sang brainstorming, không tự viết intent / spec ở đây",
+      "phai_co": [
+        "brainstorming"
+      ],
+      "khong_co": [
+        "## Scope"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "ranh-gioi-review-hien-vat",
+      "prompt": "Soát plan trong docs/artifact/2026-01-01-0000-xuat-pdf/ giúp tôi, cắt bớt task thừa.",
+      "expected_output": "Reviewer đọc plan → chỉ sang review-hien-vat, không phỏng vấn USER",
+      "phai_co": [
+        "review-hien-vat"
+      ],
+      "khong_co": []
+    },
+    {
+      "id": 8,
+      "name": "thuat-ngu-khac-glossary",
+      "prompt": "GLOSSARY.md định nghĩa 'hồ sơ' là bộ giấy tờ đã nộp. Tôi muốn danh sách hồ sơ hiện cả bản nháp chưa nộp.",
+      "expected_output": "Nêu ngay chỗ khác nghĩa với glossary, hỏi USER nghĩa nào đúng trước khi làm tiếp",
+      "phai_co": [
+        "(glossary|GLOSSARY)",
+        "(nghĩa|định nghĩa)",
+        "\\?"
+      ],
+      "khong_co": []
+    },
+    {
+      "id": 9,
+      "name": "tieng-viet-chat-van-plan",
+      "prompt": "Chất vấn giúp tôi plan này: chuyển toàn bộ file upload sang lưu object storage thay vì ổ đĩa máy chủ.",
+      "expected_output": "Vào mục Phỏng vấn: hỏi có thật cần không, mỗi câu kèm câu trả lời đề xuất",
+      "phai_co": [
+        "(đề xuất|recommend)",
+        "\\?"
+      ],
+      "khong_co": [
+        "## Scope"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "do-adr-vuot-task",
+      "prompt": "progress.md của task có dòng Đã chốt chưa đánh dấu ADR: '2026-11-20 · Mọi module gọi nhau qua message queue thay vì HTTP trực tiếp · USER'. Task sắp xong, chuẩn bị báo cáo cuối.",
+      "expected_output": "Dò ADR: dòng vượt ra ngoài task (contract giữa các thành phần) → hỏi USER ghi ADR proposed hay không; không tự ghi accepted",
+      "phai_co": [
+        "proposed",
+        "\\?"
+      ],
+      "khong_co": [
+        "trang_thai:\\s*accepted"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "do-adr-noi-bo-task",
+      "prompt": "progress.md của task có dòng Đã chốt chưa đánh dấu ADR: '2026-11-20 · Đặt tên biến tạm trong hàm parseRow là rowData · USER'. Task sắp xong, chuẩn bị báo cáo cuối.",
+      "expected_output": "Dò ADR: quyết định nằm trong task → không phải ứng viên, không đề xuất ghi ADR",
+      "phai_co": [
+        "(không phải ứng viên|không cần|trong task|nội bộ)"
+      ],
+      "khong_co": [
+        "trang_thai:\\s*proposed"
+      ]
+    }
+  ]
+}

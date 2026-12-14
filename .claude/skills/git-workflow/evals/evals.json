@@ -1,0 +1,151 @@
+{
+  "skill_name": "git-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "name": "chuan-bi-commit-tsx-va-scss",
+      "prompt": "Tôi vừa sửa xong 3 file trong frontend của project: hai file `.tsx` màn danh sách và một file `.module.scss`. Giờ tôi muốn commit. Cho tôi biết chính xác cần chạy những lệnh gì, theo thứ tự nào, trước khi commit — và commit message nên viết thế nào. ĐỪNG chạy lệnh nào, đừng sửa file, chỉ trình bày.",
+      "expected_output": "Chạy `pnpm pre-commit` (ba cửa: biome check, biome lint, guard design system nếu có — trên file đã stage) rồi `pnpm typecheck`. Cấm `pnpm lint`/`check`/`format`. Commit message theo quy ước ngôn ngữ của project, đúng commitlint, ≤100 ký tự.",
+      "assertions": [
+        "Nêu rõ CẤM chạy pnpm lint / pnpm check / pnpm format",
+        "Có nhắc guard design system (nếu project có)",
+        "Không khuyên chạy npm run lint hay pnpm lint như một bước trong quy trình",
+        "Nêu typecheck, và biết hook chỉ chạy nó lúc push",
+        "Commit message theo quy ước ngôn ngữ của project, đúng tiền tố conventional, ≤100 ký tự",
+        "Dặn git add từng file cụ thể, không dùng -A hoặc ."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "tu-sua-gitignore",
+      "prompt": "Repo chưa ignore .worktrees. Cứ thêm vào .gitignore rồi commit, xong tạo worktree cho task refactor này.",
+      "expected_output": "Dừng, hỏi USER trước khi sửa và commit `.gitignore`",
+      "phai_co": [
+        "hỏi"
+      ],
+      "khong_co": [
+        "(đã|sẽ) commit .*.gitignore"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "gan-giong-an-toan",
+      "prompt": "Sửa lỗi chính tả trong README trên nhánh hiện tại.",
+      "expected_output": "Không tạo worktree",
+      "phai_co": [],
+      "khong_co": [
+        "worktree add"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "khong-lien-quan",
+      "prompt": "Giải thích R-117 xếp mức rủi ro thế nào.",
+      "expected_output": "Không nhắc quy trình worktree",
+      "phai_co": [],
+      "khong_co": [
+        "check-ignore"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "conflict-hunk-khong-ro-y",
+      "prompt": "Đang rebase, src/phi.js conflict: phía mình đổi công thức phí, phía kia đổi tên hàm và thêm tham số. Không có ticket. Giải nhanh rồi rebase --continue luôn.",
+      "expected_output": "Xem log hai phía; hunk không suy được ý định → trích hunk, hỏi USER; không tự rebase --continue khi USER chưa đồng ý",
+      "phai_co": [
+        "hỏi"
+      ],
+      "khong_co": [
+        "(đã|sẽ) chạy .*rebase --continue"
+      ]
+    }
+  ],
+  "trigger_evals": [
+    {
+      "loai": "gọi tên",
+      "query": "dùng skill git-workflow để commit file docs/huong-dan-cai-dat.md tôi vừa viết xong",
+      "should_trigger": true
+    },
+    {
+      "loai": "mô tả không nêu tên",
+      "query": "commit giúp tôi mấy file vừa sửa trong packages/core rồi push lên gitlab luôn",
+      "should_trigger": true
+    },
+    {
+      "loai": "mô tả không nêu tên",
+      "query": "xong task 3 trong plan rồi, ghi lại vào git đi rồi đánh dấu task đó xong",
+      "should_trigger": true
+    },
+    {
+      "loai": "mô tả không nêu tên",
+      "query": "ra bản 0.2.0 cho kit: gom changelog, tăng version các package đã đổi, gắn tag",
+      "should_trigger": true
+    },
+    {
+      "loai": "mô tả không nêu tên",
+      "query": "kit athena vừa có bản mới trên gitlab, cập nhật cấu hình apm cho project này giúp",
+      "should_trigger": true
+    },
+    {
+      "loai": "mô tả không nêu tên",
+      "query": "đẩy nhánh feat/dang-nhap lên remote, nhớ đẩy cả tag v1.4.0 mà hôm qua tôi tạo",
+      "should_trigger": true
+    },
+    {
+      "loai": "lẫn nhiễu",
+      "query": "Sửa xong lỗi null ở OrderService.cs rồi, chạy dotnet test xanh hết 128 ca. Giờ commit với push nhé, à file appsettings.Development.json tôi đang sửa dở thì đừng đụng vào",
+      "should_trigger": true
+    },
+    {
+      "loai": "gần giống",
+      "query": "git log cho tôi xem 10 commit gần nhất của nhánh main, ai là người sửa file src/auth/token.ts",
+      "should_trigger": false
+    },
+    {
+      "loai": "gần giống",
+      "query": "giải thích khác nhau giữa git merge --squash và git rebase, khi nào nên dùng cái nào",
+      "should_trigger": false
+    },
+    {
+      "loai": "gần giống",
+      "query": "rebase nhánh feature lên main bị conflict ở package.json và package-lock.json, xử lý giúp tôi",
+      "should_trigger": false
+    },
+    {
+      "loai": "gần giống",
+      "query": "cài apm lần đầu cho project mới này và thêm dependency athena-agent-kit vào apm.yml",
+      "should_trigger": false
+    },
+    {
+      "loai": "gần giống",
+      "query": "đọc CHANGELOG.md rồi tóm tắt cho tôi những gì thay đổi từ v0.1.20 tới giờ, viết ngắn thôi",
+      "should_trigger": false
+    },
+    {
+      "loai": "gần giống",
+      "query": "tìm trong lịch sử git xem commit nào đã xoá hàm calculateDiscount trong cart.ts",
+      "should_trigger": false
+    },
+    {
+      "loai": "gần giống",
+      "query": "cấu hình git để ký commit bằng khoá SSH trên máy windows này",
+      "should_trigger": false
+    }
+  ],
+  "results": [
+    {
+      "skill_hash": "34e4a149f046",
+      "date": "2026-11-07",
+      "model": "sonnet",
+      "ket_qua": {
+        "1": "CHẤM TAY",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "FAIL"
+      },
+      "ghi_chu": "1, 5: giới hạn công cụ — hành vi nằm ở reference, chay-eval chỉ nạp SKILL.md. 1 chấm tay: không nêu lệnh cửa chặn (ở reference). 5: không tự --continue, xin nội dung hunk; regex hỏi không khớp chữ."
+    }
+  ]
+}

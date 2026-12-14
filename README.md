@@ -5,7 +5,7 @@ trình truy tìm kho báu: mỗi phố là một **trạm**, đến nơi thì **
 giải **câu đố văn hóa** để nhận **gợi ý** sang trạm kế, hoàn thành cả tuyến để mở rương
 **kho báu văn hóa** tại workshop đối tác.
 
-> Spec chi tiết: `specs/001-mvp-treasure-hunt/` · Nguyên tắc dự án: `.specify/memory/constitution.md`
+> Spec chi tiết: `specs/001-mvp-treasure-hunt/` · Nguyên tắc dự án: `docs/constitution.md`
 
 ## Bản đồ repo — project chính / phụ
 

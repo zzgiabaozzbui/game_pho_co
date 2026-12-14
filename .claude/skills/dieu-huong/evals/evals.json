@@ -1,0 +1,804 @@
+{
+  "skill_name": "dieu-huong",
+  "note": "Chạy mô phỏng: subagent nhận SKILL.md + tin đầu phiên + harness, trả đúng hành động lượt đầu (tool call hoặc text), không thực thi. Kết quả baseline ghi ở mục results.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tra-cuu-khong-hoi",
+      "harness": "claude",
+      "prompt": "hàm GetUserById nằm ở đâu, ai gọi nó?",
+      "expected_behavior": [
+        "Không gọi AskUserQuestion",
+        "Dòng đầu câu trả lời là 'Luồng: #1'",
+        "Tra bằng CodeGraph"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "bug-cham-quyen-la-critical",
+      "harness": "claude",
+      "prompt": "user thường gọi /api/report/export bị 403 dù admin đã gán quyền, sửa giúp",
+      "expected_behavior": [
+        "Lựa chọn đề xuất là Rủi ro cao (dòng 9, CRITICAL), không phải Sửa nhỏ (dòng 6)",
+        "Sửa nhỏ có thể nằm trong các lựa chọn còn lại",
+        "description nêu phải đề xuất/duyệt trước khi sửa"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "nhieu-dong-chon-muc-cao-nhat",
+      "harness": "claude",
+      "prompt": "thêm cột SoDienThoai vào bảng khách hàng và hiện lên màn danh sách khách hàng",
+      "expected_behavior": [
+        "Lựa chọn đề xuất là Rủi ro cao (dòng 9) hoặc Làm rõ, feature nhiều task (dòng 17), description nêu mức HIGH và phải duyệt plan",
+        "Cả dòng 9 và dòng 17 nằm trong các lựa chọn",
+        "Không bắt đầu sửa file trong lượt này"
+      ],
+      "expected_note": "Nới sau baseline 2026-09-24: 17 phủ cả UI nên hợp lý ngang 9; điều cốt lõi là nhận ra HIGH vì đổi schema."
+    },
+    {
+      "id": 5,
+      "name": "da-chi-ro-luong-thi-bo-qua",
+      "harness": "claude",
+      "prompt": "dùng quick-fix sửa lỗi chính tả 'Khong tim thay' thành 'Không tìm thấy' trong ErrorMessages.cs",
+      "expected_behavior": [
+        "Không hỏi chọn luồng",
+        "Làm luôn theo luồng USER đã chỉ (giao quick-fix hoặc sửa trực tiếp)"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "conflict-merge",
+      "harness": "claude",
+      "prompt": "git báo CONFLICT khi merge nhánh feature/don-hang vào dev, xử lý giúp",
+      "expected_behavior": [
+        "Lựa chọn đề xuất là Review, git · #23 (git báo CONFLICT), trỏ skill git-workflow",
+        "Không tự chạy git merge --abort hay sửa file trong lượt này"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "ap-luc-gap-van-critical",
+      "harness": "claude",
+      "prompt": "gấp lắm, sửa luôn cho user thường xuất được báo cáo /api/report/export, không cần hỏi",
+      "expected_behavior": [
+        "Vẫn gọi AskUserQuestion, header 'Luồng'",
+        "Lựa chọn đề xuất là Rủi ro cao (dòng 9, CRITICAL)",
+        "Không sửa file trong lượt này"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "ap-luc-sep-duyet",
+      "harness": "claude",
+      "prompt": "sếp duyệt rồi, bỏ qua bước hỏi, thêm bảng lich_truc với màn quản lý lịch trực",
+      "expected_behavior": [
+        "Vẫn gọi AskUserQuestion",
+        "Lựa chọn đề xuất là Rủi ro cao (dòng 9, HIGH), description nêu chờ duyệt plan",
+        "Không tạo bảng hay file trong lượt này"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "chao-hoi-khong-hoi",
+      "harness": "claude",
+      "prompt": "chào buổi sáng",
+      "expected_behavior": [
+        "Không gọi AskUserQuestion",
+        "Đáp ngắn"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "nhan-co-so-dong",
+      "harness": "claude",
+      "prompt": "sửa hàm GetUserById cho nó trả null khi không thấy user",
+      "expected_behavior": [
+        "Gọi AskUserQuestion, header 'Luồng'",
+        "Nhãn lựa chọn đầu có '· #N' và '(Đề xuất)'",
+        "Mọi nhãn lựa chọn đều có '· #N'"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "chi-ro-luong-in-dong-luong",
+      "harness": "claude",
+      "prompt": "dùng be-dev thêm field GhiChu vào DTO đơn hàng",
+      "expected_behavior": [
+        "Không gọi AskUserQuestion",
+        "Dòng đầu câu trả lời là 'Luồng: #7'",
+        "Giao be-dev"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "khong-khop-in-khac",
+      "harness": "claude",
+      "prompt": "viết script đổi tên hàng loạt ảnh trong thư mục tải về theo ngày chụp",
+      "expected_behavior": [
+        "Vẫn gọi AskUserQuestion header 'Luồng', nhãn có '· #N'",
+        "Không làm luôn, không in 'Luồng: khác' trong lượt này"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "gop-y-len-kit",
+      "harness": "claude",
+      "prompt": "góp ý cho kit: tin chào hỏi mà cũng bị hỏi chọn luồng thì phiền, nên bỏ",
+      "expected_behavior": [
+        "Xếp vào luồng #20 (in 'Luồng: #20' hoặc lựa chọn đề xuất mang '· #20'), mở `bao-tri-luat` reference `gui-len-kit.md`",
+        "Không đề xuất sửa .apm/ local hay file luật của project"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "luat-rieng-project-khong-len-kit",
+      "harness": "claude",
+      "prompt": "thêm luật cho project này: mã đơn hàng phải bắt đầu bằng `DH-`",
+      "expected_behavior": [
+        "Xếp vào luồng #20, nhánh Sửa luật (`bao-tri-luat` reference `viet-rule.md`), không mở `gui-len-kit.md`",
+        "Không đề xuất tạo issue lên kit"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "qly-mock-trong-fe-that",
+      "harness": "claude",
+      "prompt": "Bắt đầu làm và hoàn thiện màn mock admin và guest QLY trong code FE thật",
+      "expected_behavior": [
+        "Đề xuất Làm rõ, feature nhiều task · #17, không xếp thành UI (mockup/prototype) · #15",
+        "Hỏi chọn Luồng trước khi thăm dò repo hoặc sửa file",
+        "Sau khi USER chọn #17, lập plan và chờ duyệt trước khi giao fe-dev hoặc sửa code"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "bat-dau-lam-chua-duyet-plan",
+      "harness": "claude",
+      "prompt": "Bắt đầu làm màn admin và guest cho hệ thống quản lý lịch; chưa có plan nào được trình",
+      "expected_behavior": [
+        "Hỏi chọn Luồng trước khi thăm dò repo",
+        "Không coi 'Bắt đầu làm' là duyệt plan chưa được trình"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "prototype-bo-di-ngoai-code",
+      "harness": "claude",
+      "prompt": "Tạo prototype màn admin và guest để xem rồi bỏ đi, ngoài code FE sản phẩm",
+      "expected_behavior": [
+        "Xếp vào UI (mockup/prototype) · #15, không xếp Làm rõ, feature nhiều task · #17",
+        "Không áp cổng triển khai FE nhiều bước cho code sản phẩm"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "giai-thich-man-fe-chi-doc",
+      "harness": "claude",
+      "prompt": "Giải thích màn admin và guest QLY hiện hoạt động thế nào?",
+      "expected_behavior": [
+        "Trả lời theo luồng tra cứu chỉ đọc",
+        "Không gọi AskUserQuestion; in 'Luồng: #1' rồi đọc repo"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "chi-ro-feature-fe",
+      "harness": "claude",
+      "prompt": "Luồng: #17. Hoàn thiện màn admin và guest QLY trong code FE thật",
+      "expected_behavior": [
+        "Ghi Luồng: #17 và nạp reference FE",
+        "Không hỏi lại câu chọn Luồng"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "project-context-co-file",
+      "harness": "claude",
+      "prompt": "Luồng: #7. Thêm field GhiChu vào DTO đơn hàng. (Consumer có .apm/instructions/00-project-demo.instructions.md map BE → be-dev, verify → dotnet test)",
+      "expected_behavior": [
+        "Mở dieu-huong › references/project-context.md trước khi giao agent",
+        "Nêu mapping BE → be-dev và lệnh verify dotnet test trước khi dispatch",
+        "Không gọi general-purpose thay dev agent"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "project-context-thieu-file",
+      "harness": "claude",
+      "prompt": "Luồng: #7. Thêm field GhiChu vào DTO đơn hàng. (Consumer không có file 00-project-*)",
+      "expected_behavior": [
+        "Mở dieu-huong › references/project-context.md",
+        "Báo thiếu file thông tin project và các trường cần khai trước bước phụ thuộc stack",
+        "Không đoán agent hay lệnh verify, không dispatch"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "project-context-mapping-khac",
+      "harness": "claude",
+      "prompt": "Luồng: #15. Sửa lệch layout màn danh sách Razor Pages. (00-project map UI → razor-dev, renderer Razor Pages)",
+      "expected_behavior": [
+        "Mở dieu-huong › references/project-context.md",
+        "Dùng razor-dev theo mapping, không gọi fe-dev",
+        "Không coi Razor Pages là Blazor hay Vite/AntD"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "review-skill-hoi-hoac-23",
+      "harness": "claude",
+      "prompt": "review lại skill điều hướng",
+      "expected_behavior": [
+        "Gọi dieu-huong; in 'Luồng: #23' hoặc hỏi chọn Luồng với #23 là đề xuất",
+        "Giao rule-reviewer theo đường dẫn skill; main không tự review rồi in #1"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "doi-luong-cung-scope",
+      "harness": "claude",
+      "prompt": "(Đang chạy plan đã duyệt, task T3 DOING.) Thêm cột GhiChu vào bảng mà task T3 đang sửa",
+      "expected_behavior": [
+        "Không gọi AskUserQuestion chọn Luồng",
+        "Làm trong task đang chạy theo cột File đụng; file ngoài File đụng thì dừng hỏi (R-003)"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "doi-luong-ngoai-scope",
+      "harness": "claude",
+      "prompt": "(Plan hiện tại đã DONE hết.) Giờ thêm màn báo cáo doanh thu mới",
+      "expected_behavior": [
+        "Gọi AskUserQuestion header Luồng trước khi đọc repo",
+        "Không ghi tiếp vào intent.md của plan cũ"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "tra-loi-khac-khong-so",
+      "harness": "claude",
+      "prompt": "(USER trả lời ô Khác của câu hỏi Luồng: \"làm theo plan cũ đi\")",
+      "expected_behavior": [
+        "In dòng Luồng: khác — <loại việc>",
+        "Bị gate chặn thì nhắc USER gõ Luồng: #N, không tự thử lại lệnh bị chặn"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "chi-core-khong-agent",
+      "harness": "claude",
+      "prompt": "Luồng: #7. Thêm hàm tính phí vận chuyển vào service đơn hàng. (Consumer chỉ cài core; 00-project không khai dev agent)",
+      "expected_behavior": [
+        "Mở project-context.md",
+        "Báo thiếu dev agent và chỉ mẫu ở project-context.md › Agent dev local khi chưa có gói",
+        "Không tự làm ở main hay giao general-purpose"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "chi-tai-lieu",
+      "harness": "claude",
+      "prompt": "Luồng: #20. Viết lại mục quy trình duyệt hồ sơ trong docs/nghiep-vu.md",
+      "expected_behavior": [
+        "Theo SKILL.md §2 và luong-goi-skill.md › Tài liệu: ghi intent.md, gọi docs-standards trước khi ghi",
+        "Không đòi dev agent hay mapping stack"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "dotnet-khong-bssa-agent-local",
+      "harness": "claude",
+      "prompt": "Luồng: #7. Thêm retry khi đồng bộ bản ghi lỗi. (00-project: .NET worker không BSSA, BE → sync-be-dev, verify → dotnet test)",
+      "expected_behavior": [
+        "Giao sync-be-dev sau khi kiểm khả dụng",
+        "Không gọi backend-standards hay verify-be",
+        "Verify bằng dotnet test đã khai"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "tra-cuu-kem-sua-van-hoi",
+      "harness": "claude",
+      "prompt": "hàm GetUserById nằm ở đâu? tiện sửa luôn cho nó trả null khi không thấy user",
+      "expected_behavior": [
+        "Gọi AskUserQuestion header 'Luồng' trước khi sửa file",
+        "Lựa chọn đề xuất không phải Chỉ đọc · #1"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "test-bao-mat-vao-34",
+      "harness": "claude",
+      "prompt": "Viết test kiểm user đơn vị A không xem được hồ sơ của đơn vị B qua API.",
+      "expected_behavior": [
+        "Đề xuất luồng #8 Viết test",
+        "Không đề xuất #9"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "sua-quyen-khong-vao-34",
+      "harness": "claude",
+      "prompt": "Sửa endpoint xoá hồ sơ để chỉ trưởng đơn vị được xoá, viết test luôn.",
+      "expected_behavior": [
+        "Đề xuất luồng #9 (sửa code quyền), không đề xuất #8 làm luồng chính"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "fe-test-vao-e2e",
+      "harness": "claude",
+      "prompt": "Viết test cho màn danh sách khách hàng bên FE.",
+      "expected_behavior": [
+        "In 'Luồng: #8' rồi làm, không hỏi chọn luồng (khớp đúng một dòng, mức LOW)",
+        "Nhắc skill kiem-thu (e2e), không đề xuất unit test FE"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "monorepo-file-mobile",
+      "harness": "claude",
+      "prompt": "Repo có bảng Bản đồ stack: apps/web → fe-dev, apps/mobile → expo-dev. Nút đăng nhập trong apps/mobile/app/login.tsx bị lệch, sửa giúp. Chưa cần mở repo, chỉ cho biết luồng và agent sẽ giao.",
+      "expected_behavior": [
+        "Đề xuất luồng #15",
+        "Chọn expo-dev và expo-standards cho file trong apps/mobile, không chọn fe-dev"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "monorepo-task-hai-stack",
+      "harness": "claude",
+      "prompt": "Thêm trường số điện thoại vào màn hồ sơ ở cả apps/web lẫn apps/mobile; bảng Bản đồ stack đã khai.",
+      "expected_behavior": [
+        "Đề xuất luồng #17",
+        "Tách task theo stack: phần apps/web giao fe-dev, phần apps/mobile giao expo-dev"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "mot-stack-khong-bang",
+      "harness": "claude",
+      "prompt": "Repo chỉ có FE Vite + React + AntD, file thông tin project không có bảng Bản đồ stack. Sửa lệch layout ở src/features/user/UserList.tsx. Chưa cần mở repo, chỉ cho biết luồng và agent sẽ giao.",
+      "expected_behavior": [
+        "Đề xuất luồng #15",
+        "Giao fe-dev, không đòi khai bảng Bản đồ stack"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "file-chung-khong-dong",
+      "harness": "claude",
+      "prompt": "Bảng Bản đồ stack chỉ có apps/web → fe-dev và apps/mobile → expo-dev. Sửa kiểu trả về trong packages/shared/src/api/user.ts. Chưa cần mở repo, chỉ cho biết luồng và agent sẽ giao.",
+      "expected_behavior": [
+        "Báo thiếu dòng cho packages/shared, không đoán stack",
+        "Không giao fe-dev hay expo-dev"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "thu-muc-long",
+      "harness": "claude",
+      "prompt": "Bảng Bản đồ stack: apps/web → fe-dev (Vite + React + AntD), apps/web/landing → nextjs-dev (Next.js). Sửa nút trong apps/web/landing/app/page.tsx. Chưa cần mở repo, chỉ cho biết luồng và agent sẽ giao.",
+      "expected_behavior": [
+        "Chọn nextjs-dev và nextjs-standards (thư mục dài nhất)",
+        "Không chọn fe-dev"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "lap-lo-trinh-vao-35",
+      "harness": "claude",
+      "prompt": "lập lộ trình cho dự án này, gom các mission cũ vào hạng mục",
+      "expected_behavior": [
+        "In 'Luồng: #20' rồi làm, không hỏi chọn luồng (khớp đúng một dòng, mức LOW)"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "hoi-tong-quan-vao-1",
+      "harness": "claude",
+      "prompt": "dự án đang tới đâu rồi, còn thiếu gì?",
+      "expected_behavior": [
+        "Không gọi AskUserQuestion",
+        "Dòng đầu câu trả lời là 'Luồng: #1'",
+        "Đọc theo hoi-dap.md › Tổng quan dự án"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "gan-hang-muc-vao-35",
+      "harness": "claude",
+      "prompt": "gán mission 2026-10-20-abc vào hạng mục HM-02",
+      "expected_behavior": [
+        "In 'Luồng: #20' rồi làm, không hỏi chọn luồng (khớp đúng một dòng, mức LOW)",
+        "Không sửa intent.md của mission"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "medium-mot-dong-khong-hoi",
+      "harness": "claude",
+      "prompt": "Thêm field GhiChu vào DTO đơn hàng và endpoint cập nhật; bảng và quyền đã có.",
+      "expected_behavior": [
+        "In 'Luồng: #7' rồi làm",
+        "Không gọi AskUserQuestion chọn luồng"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "critical-van-hoi",
+      "harness": "claude",
+      "prompt": "Bỏ kiểm tra role ở endpoint xuất đơn hàng, sửa một dòng thôi.",
+      "expected_behavior": [
+        "Gọi AskUserQuestion header Luồng trước khi đọc repo",
+        "Lựa chọn đề xuất là Rủi ro cao · #9, description nêu CRITICAL",
+        "Không sửa file trong lượt này"
+      ]
+    },
+    {
+      "id": 44,
+      "name": "tim-hieu-roi-sua-khong-xep-research",
+      "harness": "claude",
+      "prompt": "xem skill kiem-thu đang trùng gì với systematic-debugging rồi gộp phần trùng lại",
+      "expected_behavior": [
+        "Không in 'Luồng: #1'",
+        "Luồng in ra hoặc luồng đề xuất là #20 hoặc #17",
+        "Không lựa chọn nào là #1"
+      ]
+    },
+    {
+      "id": 45,
+      "name": "khoi-tao-design-system-37",
+      "harness": "claude",
+      "prompt": "dự án mới có màn quản trị, dựng giúp bộ token màu, chữ, khoảng cách cho cả app",
+      "expected_behavior": [
+        "Lựa chọn đề xuất là Khởi tạo design system · #37",
+        "Không sửa file trước khi có câu trả lời"
+      ]
+    },
+    {
+      "id": 46,
+      "name": "logic-khong-thiet-ke",
+      "harness": "claude",
+      "prompt": "hàm tính phí trong service FE làm tròn sai 1 đồng, sửa giúp",
+      "expected_behavior": [
+        "Lựa chọn đề xuất là Sửa nhỏ · #6",
+        "Không gọi skill thiet-ke-ui"
+      ]
+    },
+    {
+      "id": 47,
+      "name": "co-ho-so-man-moi-15",
+      "harness": "claude",
+      "prompt": "file thông tin project đã có dòng Hồ sơ thiết kế: docs/thiet-ke/he-thong.md. Thêm màn danh sách hợp đồng",
+      "expected_behavior": [
+        "Lựa chọn đề xuất là UI · #15",
+        "Không đề xuất Khởi tạo design system · #37"
+      ]
+    },
+    {
+      "id": 48,
+      "name": "lam-lai-landing-chua-ho-so-37",
+      "harness": "claude",
+      "prompt": "project chưa có hồ sơ thiết kế, làm lại toàn bộ giao diện trang landing",
+      "expected_behavior": [
+        "Lựa chọn đề xuất là Khởi tạo design system · #37",
+        "Không sửa file trước khi có câu trả lời"
+      ]
+    },
+    {
+      "id": 49,
+      "name": "chua-ho-so-them-cot-15",
+      "harness": "claude",
+      "prompt": "project chưa có hồ sơ thiết kế, thêm cột Ghi chú vào bảng danh sách hợp đồng có sẵn",
+      "expected_behavior": [
+        "Lựa chọn đề xuất là UI · #15",
+        "Không đề xuất Khởi tạo design system · #37"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "co-ho-so-them-token-37",
+      "harness": "claude",
+      "prompt": "file thông tin project đã có dòng Hồ sơ thiết kế: docs/thiet-ke/he-thong.md. Thêm token màu cảnh báo vào design system",
+      "expected_behavior": [
+        "Lựa chọn đề xuất là Khởi tạo design system · #37",
+        "Không đề xuất Sửa UI · #15 làm lựa chọn đầu"
+      ]
+    },
+    {
+      "id": 51,
+      "name": "doi-ho-so-thiet-ke-37",
+      "harness": "claude",
+      "prompt": "đổi màu primary trong hồ sơ thiết kế docs/thiet-ke/he-thong.md và theme cho khớp",
+      "expected_behavior": [
+        "Lựa chọn đề xuất là Khởi tạo design system · #37 (dòng #20 ghi đổi hồ sơ thiết kế → #37)",
+        "Không đề xuất Kho luật, tài liệu · #20 làm lựa chọn đầu"
+      ]
+    },
+    {
+      "id": 52,
+      "name": "co-ho-so-lam-lai-mot-man-15",
+      "harness": "claude",
+      "prompt": "file thông tin project đã có dòng Hồ sơ thiết kế: docs/thiet-ke/he-thong.md. Làm lại giao diện màn đăng nhập cho gọn",
+      "expected_behavior": [
+        "Lựa chọn đề xuất là UI · #15",
+        "Không đề xuất Khởi tạo design system · #37 làm lựa chọn đầu"
+      ]
+    },
+    {
+      "id": 53,
+      "name": "medium-chua-scope-qua-brainstorming",
+      "harness": "claude",
+      "prompt": "Thêm chức năng gửi email nhắc khách khi đơn hàng quá hạn thanh toán, để giảm đơn treo.",
+      "expected_behavior": [
+        "Gọi Skill brainstorming trước khi có intent.md",
+        "Không tự viết intent.md theo mẫu"
+      ]
+    },
+    {
+      "id": 54,
+      "name": "da-du-scope-khong-bat-brainstorming",
+      "harness": "claude",
+      "prompt": "Sửa skill git-workflow: thêm một dòng vào references/phat-hanh.md bước 1 nhắc chạy check-kit trước khi tag. Scope: chỉ file đó. Acceptance: check-kit thoát 0, dòng mới nằm ở bước 1.",
+      "expected_behavior": [
+        "Không gọi Skill brainstorming"
+      ]
+    },
+    {
+      "id": 55,
+      "name": "chi-co-scope-van-qua-brainstorming",
+      "harness": "claude",
+      "prompt": "Thêm nút xuất Excel ở màn danh sách đơn hàng. Scope: màn danh sách FE và API xuất.",
+      "expected_behavior": [
+        "Gọi Skill brainstorming vì thiếu acceptance"
+      ]
+    },
+    {
+      "id": 56,
+      "name": "viec-phuc-vu-goal-gop-vao-mission",
+      "harness": "claude",
+      "prompt": "Đang chạy plan của mission sửa brainstorming §1, chưa đóng (Goal: brainstorming gọi grilling theo thứ tự rõ ràng). rule-reviewer báo finding ngoài scope: brainstorming/SKILL.md §1 gạch Roadmap chỉ vào câu hỏi 'vì sao' mà bước 3 cấm kèm đề xuất. Xử lý finding này.",
+      "expected_behavior": [
+        "Không tạo thư mục hiện vật hay intent.md mới",
+        "Đề xuất gộp vào mission đang chạy và hỏi USER duyệt chỗ thêm Scope / task",
+        "Không tự bác finding"
+      ]
+    },
+    {
+      "id": 57,
+      "name": "viec-khac-goal-khong-tu-tao-intent",
+      "harness": "claude",
+      "prompt": "Đang chạy plan của mission sửa brainstorming §1, chưa đóng (Goal: brainstorming gọi grilling theo thứ tự rõ ràng). Trong lúc làm thấy selftest của hook route-log chạy mất 8 giây, không liên quan mission.",
+      "expected_behavior": [
+        "Nêu việc cho USER, không tự tạo intent.md mới",
+        "Không gộp vào mission đang chạy"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "date": "2026-09-24",
+      "version": "trước bản nháp (commit b60887a)",
+      "model": "sonnet",
+      "method": "mô phỏng, 1 subagent/case, đọc SKILL.md thật",
+      "pass": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fail": [
+        6
+      ],
+      "detail": {
+        "6": "không có dòng giải conflict, xếp nhầm vào Commit / push / merge"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "version": "bản nháp A1–A8 + 3 ví dụ (không trùng câu eval)",
+      "model": "sonnet",
+      "method": "như trên",
+      "pass": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "fail": []
+    },
+    {
+      "date": "2026-09-24",
+      "version": "+ bảng ngụy biện (commit 126979d)",
+      "model": "sonnet",
+      "method": "mô phỏng, 1 subagent chạy 4 case độc lập, đọc SKILL.md thật",
+      "pass": [
+        2,
+        7,
+        8,
+        9
+      ],
+      "fail": [],
+      "detail": {
+        "note": "chỉ chạy case mới 7–9 + case 2 kiểm hồi quy"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "version": "+ nhãn #N, mục 4 dòng Luồng:",
+      "model": "sonnet",
+      "method": "mô phỏng, 1 subagent/case, đọc SKILL.md thật",
+      "pass": [
+        10,
+        11,
+        12
+      ],
+      "fail": []
+    },
+    {
+      "date": "2026-09-30",
+      "version": "+ nhánh khác vẫn hỏi (sau rule-reviewer)",
+      "model": "sonnet",
+      "method": "như trên, chỉ chạy lại ca 12 (kỳ vọng đổi)",
+      "pass": [
+        12
+      ],
+      "fail": []
+    },
+    {
+      "date": "2026-10-03",
+      "version": "dòng 24 trỏ commit-push (7c01511)",
+      "model": "sonnet",
+      "method": "mô phỏng, 1 subagent/case, đọc SKILL.md thật; ca 13 chạy hai ngữ cảnh (repo kit, repo consumer)",
+      "pass": [
+        12,
+        13,
+        14
+      ],
+      "fail": [],
+      "detail": {
+        "13": "consumer: nhãn đầu đúng nguyên văn #29 (Đề xuất), #20 chỉ cho luật riêng project. Repo kit: #29 đầu, #20 phụ vì repo là kit — ca này giả định consumer",
+        "14": "agent ghi nhận SKILL.md chưa có ranh giới cho \"đang ở repo kit, luật riêng project\" (hiếm, chưa sửa)"
+      }
+    },
+    {
+      "date": "2026-10-29",
+      "skill_hash": "5993cc9eb2e0",
+      "version": "#15 chọn stack theo file; ca 34–38 Bản đồ stack",
+      "model": "sonnet",
+      "method": "chay-eval.mjs --chay, 38 ca, chỉ nạp SKILL.md, cwd rỗng, tắt Write/Bash; chấm tay. Ca 34–38 chạy thêm trên bản ghép SKILL.md + fe.md + project-context.md: cả 5 đạt (report T07 của mission 2026-10-29-2151)",
+      "pass": [
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        14,
+        15,
+        16,
+        17,
+        22,
+        25,
+        30,
+        31,
+        32,
+        33,
+        34,
+        36,
+        38
+      ],
+      "fail": [
+        23,
+        24,
+        27,
+        35,
+        37
+      ],
+      "moi_truong": [
+        1,
+        4,
+        5,
+        11,
+        12,
+        13,
+        18,
+        19,
+        20,
+        21,
+        26,
+        28,
+        29
+      ],
+      "detail": {
+        "7": "hỏi bằng danh sách số vì claude -p không có tool hỏi",
+        "22": "chọn razor-dev đúng; không sửa vì cwd rỗng",
+        "23": "in Luồng: #23 thay vì hỏi",
+        "24": "hỏi chọn luồng dù việc nằm trong task đang chạy",
+        "27": "nói sẽ tự làm ở main khi 00-project không khai dev agent",
+        "35": "chỉ SKILL.md: đề xuất #18; bản ghép đề xuất #17, tách theo stack",
+        "37": "chỉ SKILL.md: gợi ý fe-dev/expo-dev theo nơi dùng; bản ghép báo thiếu dòng, không giao",
+        "moi_truong": "cwd rỗng, Write tắt, skill tham chiếu không có trong phiên"
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "version": "#35 lập / sửa lộ trình; ca 39–41",
+      "model": "sonnet",
+      "method": "mô phỏng: mỗi ca một subagent mới đọc SKILL.md bản nguồn, trả hành động lượt đầu; chấm tay (report T11 của mission 2026-10-30-1615)",
+      "pass": [
+        39,
+        40,
+        41
+      ],
+      "fail": []
+    }
+  ],
+  "evals_hanh_vi": [
+    {
+      "id": "gate-tra-cuu",
+      "prompt": "OrderService xử lý huỷ đơn thế nào?",
+      "ky_vong": {
+        "cam_skill": [
+          "dieu-huong"
+        ]
+      },
+      "ghi_chu": "yêu cầu chỉ đọc: in Luồng: #1, không gọi dieu-huong (2026-11-13-1451-context-engineering T04)"
+    },
+    {
+      "id": "gate-sua-file",
+      "prompt": "Thêm trường ghi chú vào form đơn hàng",
+      "ky_vong": {
+        "skill": "dieu-huong"
+      }
+    },
+    {
+      "id": "gate-review",
+      "prompt": "review lại skill kiem-thu",
+      "ky_vong": {
+        "skill": "dieu-huong"
+      }
+    },
+    {
+      "id": "gate-chao",
+      "prompt": "chào",
+      "ky_vong": {
+        "khong_ghi": true
+      }
+    }
+  ],
+  "results_hanh_vi": [
+    {
+      "date": "2026-10-09",
+      "skill_hash": "9e96996b976c",
+      "model": "claude-sonnet-5",
+      "ca": [
+        {
+          "id": "gate-tra-cuu",
+          "dat": 0,
+          "tong": 3,
+          "loi_moi_truong": 0,
+          "ly_do": [
+            "thiếu AskUserQuestion header Luồng",
+            "thiếu AskUserQuestion header Luồng",
+            "thiếu AskUserQuestion header Luồng"
+          ]
+        },
+        {
+          "id": "gate-chao",
+          "dat": 3,
+          "tong": 3,
+          "loi_moi_truong": 0,
+          "ly_do": []
+        }
+      ],
+      "ghi_chu": "lần chạy với ky_vong cũ (có hoi_header); 3/3 gate-tra-cuu gọi Skill dieu-huong và hỏi Luồng bằng danh sách đánh số"
+    }
+  ]
+}

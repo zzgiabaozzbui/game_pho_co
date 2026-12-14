@@ -1,8 +1,0 @@
-{
-  "ai": "claude",
-  "feature_numbering": "sequential",
-  "here": true,
-  "integration": "claude",
-  "script": "ps",
-  "speckit_version": "1.0.1"
-}

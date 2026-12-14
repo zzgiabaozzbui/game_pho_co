@@ -1,0 +1,31 @@
+name: game-pho-co
+version: 0.1.0
+targets:
+  - claude
+  - antigravity
+includes: auto
+
+dependencies:
+  apm:
+    - git: https://gitlab.com/nguyenquangbao2409/athena-agent-kit.git
+      path: packages/core
+      ref: v0.36.3
+    - git: https://gitlab.com/nguyenquangbao2409/athena-agent-kit.git
+      path: packages/agents-private/claude
+      ref: v0.36.3
+      targets: [claude]
+    - git: https://gitlab.com/nguyenquangbao2409/athena-agent-kit.git
+      path: packages/agents-private/agy
+      ref: v0.36.3
+      targets: [antigravity]
+    - git: https://gitlab.com/nguyenquangbao2409/athena-agent-kit.git
+      path: packages/nextjs
+      ref: v0.36.3
+
+compilation:
+  # Luật gói claude / agy không vào AGENTS.md; Claude đọc .claude/rules, Antigravity đọc .agents/rules.
+  exclude:
+    - "apm_modules/**/agents-private/claude/**"
+    - "apm_modules/**/agents-private/agy/**"
+  agents_md:
+    mode: managed_section
