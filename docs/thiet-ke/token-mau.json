@@ -1,0 +1,102 @@
+{
+  "themes": {
+    "light": {
+      "paper": "#faf7f2",
+      "cream": "#fffdf9",
+      "line": "#e8e2d9",
+      "ink": "#292524",
+      "ink-strong": "#1c1917",
+      "ink-soft": "#78716c",
+      "son": "#b4432f",
+      "son-deep": "#96351f",
+      "son-soft": "#f7e8e4",
+      "timber": "#2d1b12",
+      "gold": "#c9962b",
+      "gold-soft": "#f6ecd7",
+      "jade": "#3f6c51",
+      "jade-soft": "#ebf2ed",
+      "clay": "#c07a2d",
+      "clay-deep": "#7c4a12",
+      "clay-soft": "#f8efe0",
+      "wine": "#8f1d1d",
+      "wine-soft": "#f7eaea"
+    }
+  },
+  "pairs": [
+    [
+      "ink",
+      "paper",
+      "text"
+    ],
+    [
+      "ink-soft",
+      "paper",
+      "text"
+    ],
+    [
+      "ink-soft",
+      "cream",
+      "text"
+    ],
+    [
+      "paper",
+      "son",
+      "text"
+    ],
+    [
+      "paper",
+      "son-deep",
+      "text"
+    ],
+    [
+      "paper",
+      "timber",
+      "text"
+    ],
+    [
+      "gold",
+      "timber",
+      "ui"
+    ],
+    [
+      "son",
+      "son-soft",
+      "text"
+    ],
+    [
+      "jade",
+      "jade-soft",
+      "text"
+    ],
+    [
+      "wine",
+      "wine-soft",
+      "text"
+    ],
+    [
+      "clay-deep",
+      "clay-soft",
+      "text"
+    ],
+    [
+      "gold",
+      "cream",
+      "ui"
+    ],
+    [
+      "clay",
+      "paper",
+      "ui"
+    ],
+    [
+      "jade",
+      "paper",
+      "ui"
+    ],
+    [
+      "line",
+      "cream",
+      "ui"
+    ]
+  ]
+}

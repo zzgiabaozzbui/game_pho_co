@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "module": [
+    { "id": "tram-choi", "ten": "Trạm, check-in, câu đố, gợi ý" },
+    { "id": "ruong", "ten": "Rương" },
+    { "id": "doi-tac", "ten": "Đối tác, điểm đối tác, nhiệm vụ workshop" },
+    { "id": "quan-tri", "ten": "Quản trị (/admin)" },
+    { "id": "trien-khai", "ten": "Triển khai Docker" }
+  ],
+  "dich": [
+    {
+      "id": "DICH-01",
+      "ten": "Kho báu Phố cổ chạy thật với du khách",
+      "loai": "xay_moi",
+      "trang_thai": "DOING",
+      "chu": "Chủ dự án",
+      "han": null,
+      "doi_han": [],
+      "nguong": 1,
+      "thay_the": null,
+      "adr": null,
+      "ly_do_bo": null,
+      "khong_lam": [
+        { "noi_dung": "Paywall trạm (trạm trả phí, mở khoá một lần)", "ly_do": "Đã revert 2026-08-27; mọi trạm mở ngay từ đầu", "ngay": "2026-08-27", "adr": "docs/adr/2026-12-14-moi-tram-mo-tu-dau.md" }
+      ],
+      "tieu_chi": [
+        { "id": "TC-01", "noi_dung": "Luồng chơi 36 trạm (check-in, câu đố, gợi ý, rương) qua bộ test", "kiem": "npm --prefix web run test", "diem": 1, "dat_luc": "2026-08-26", "bang_chung": "df9f896" },
+        { "id": "TC-02", "noi_dung": "Nghiệm thu trên thiết bị thật: Android WebXR, iOS Quick Look, PWA qua HTTPS", "kiem": "Checklist thiết bị thật của plan M2 (docs/superpowers/plans/2026-08-26-chest-system-m2.md) đạt đủ, có biên bản", "diem": 0, "dat_luc": null, "bang_chung": null },
+        { "id": "TC-03", "noi_dung": "Marker MindAR nhận diện được tại quầy điểm đối tác", "kiem": "Checklist thiết bị thật của plan M3 (docs/superpowers/plans/2026-08-26-chest-system-m3.md) đạt đủ, có biên bản", "diem": 0, "dat_luc": null, "bang_chung": null },
+        { "id": "TC-04", "noi_dung": "Ký hợp tác với đối tác kho báu (đích cuối)", "kiem": "Hợp đồng hợp tác đã ký", "diem": 0, "dat_luc": null, "bang_chung": null }
+      ]
+    }
+  ],
+  "hang_muc": [
+    { "id": "HM-01", "dich": "DICH-01", "ten": "Lõi trò chơi 36 trạm + admin", "loai": "module", "module": "tram-choi", "trang_thai": "DONE", "pha": null, "chu": null, "han": null, "doi_han": [], "adr": "docs/adr/2026-12-14-moi-tram-mo-tu-dau.md", "ly_do_bo": null, "khong_lam": [], "tieu_chi": [] },
+    { "id": "HM-02", "dich": "DICH-01", "ten": "M1 Rương 2D", "loai": "module", "module": "ruong", "trang_thai": "DONE", "pha": null, "chu": null, "han": null, "doi_han": [], "adr": null, "ly_do_bo": null, "khong_lam": [], "tieu_chi": [] },
+    { "id": "HM-03", "dich": "DICH-01", "ten": "M2 Rương 3D (three.js, WebXR, Quick Look)", "loai": "module", "module": "ruong", "trang_thai": "DOING", "pha": "lam", "chu": "Chủ dự án", "han": null, "doi_han": [], "adr": null, "ly_do_bo": null, "khong_lam": [], "tieu_chi": [] },
+    { "id": "HM-04", "dich": "DICH-01", "ten": "M3 Marker MindAR điểm đối tác", "loai": "module", "module": "doi-tac", "trang_thai": "DOING", "pha": "lam", "chu": "Chủ dự án", "han": null, "doi_han": [], "adr": null, "ly_do_bo": null, "khong_lam": [], "tieu_chi": [] },
+    { "id": "HM-05", "dich": "DICH-01", "ten": "Đối tác + nhiệm vụ workshop", "loai": "module", "module": "doi-tac", "trang_thai": "DONE", "pha": null, "chu": null, "han": null, "doi_han": [], "adr": null, "ly_do_bo": null, "khong_lam": [], "tieu_chi": [] },
+    { "id": "HM-06", "dich": "DICH-01", "ten": "Phát hành image Docker", "loai": "module", "module": "trien-khai", "trang_thai": "DONE", "pha": null, "chu": null, "han": null, "doi_han": [], "adr": "docs/adr/2026-12-14-docker-image-standalone-seed.md", "ly_do_bo": null, "khong_lam": [], "tieu_chi": [] },
+    { "id": "HM-07", "dich": "DICH-01", "ten": "Ký hợp tác đối tác kho báu", "loai": "giai_doan", "module": "doi-tac", "trang_thai": "TODO", "pha": "do", "chu": "Chủ dự án", "han": null, "doi_han": [], "adr": null, "ly_do_bo": null, "khong_lam": [], "tieu_chi": [] },
+    { "id": "HM-08", "dich": "DICH-01", "ten": "Group tour (nhóm chơi chung qua mã 6 số)", "loai": "module", "module": "tram-choi", "trang_thai": "TODO", "pha": "do", "chu": "Chủ dự án", "han": null, "doi_han": [], "adr": null, "ly_do_bo": null, "khong_lam": [], "tieu_chi": [] }
+  ],
+  "nhip": null
+}
